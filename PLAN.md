@@ -178,3 +178,36 @@ Single contact block repeated 3× per language (→ one MDX component/constant),
 `robots: index true, follow false` and canonical must carry over. Keep the tabs (or two anchored sections). **Content issue:** the Google Web Fonts section
 describes loading fonts from Google, but `next/font` self-hosts them — after switching to Geist via `next/font`, the section is inaccurate and should be revised/removed (legal text: flag for your review, I won't rewrite it unasked).
 Also contains a personal address and phone number — it is already public today; keep as is, your call whether to keep it.
+
+## 9. Design spec for implementation (subagent extraction of `Final.dc.html`)
+
+**Tokens.** Theme vars `--bg --card --fg --muted --line --soft --dot --accent --accent-fg --grid`.
+Light: `#FAFAF9 #FFFFFF #171717 #5E5E5E #E2E2DF #EFEFEC #D6D6D2`; dark: `#0C0C0C #141414 #EDEDED #A0A0A0 #272727 #191919 #303030`.
+Mono accent = card colour. Palettes (accent light/dark, grid light/dark): paper `#FFD84D`/`#FFD84D` (grid `#D99A00`/`#FFD84D`),
+mint `#7BE0A6`/`#5FD39A` (`#1FA971`/`#5FD39A`), blueprint `#8FB8FF`/`#6EA0FF` (`#2F6BFF`/`#6EA0FF`),
+blush `#FF9E8A`/`#FF8C75` (`#F0624A`/`#FF8C75`), lilac `#C4A6FF`/`#B190FF` (`#8B5CF6`/`#B190FF`); accent-fg `#171717` light, `#0C0C0C` dark.
+Borders 2px `--fg`; hard offset shadows (nav 3px, card 5px→7px hover, peek/palette 6px, picker 4px, buttons 3px→4px, pressed = translate + no shadow).
+Radii 12 (nav/cards/panels), 6 (controls/tags), 10 (mobile nav). Single layout breakpoint **620px**. Z-index: nav 30, picker 34/35, backdrop 40, peek 44/45, palette 50.
+Home column `max-width: 640px`, section gap 72px; project page column 1040px. Fonts: Geist 400–900, Geist Mono 400–700 (global);
+Space Grotesk 700 + JetBrains Mono (Vibe tile only). Type scale: h1 56/1.05 w600 −0.04em; hero p 19/1.6; about 17/1.75; section label = mono 13px with accent pill + hairline rule.
+
+**Interactions to implement (all disabled/static under `prefers-reduced-motion`):**
+- Load-in `rise` .8s (delays nav .05 / h1 .15 / p .35 / status .5s); section reveal via scroll-driven `view()` timeline **with IntersectionObserver fallback**; nav progress bar via `scroll(root)` (CSS-only, hidden when unsupported).
+- Nav: sticky top 16px; sliding hover highlight (left/width .22s); mobile = fixed bottom dock with "Menu" instead of "⌘K". Links: About/Projects/Work/Contact (Now only in palette).
+- Name scramble: 38ms ticks ×40, char i resolves at tick ≥ 8+2i, replay on hover, `aria-label` on h1.
+- Role line typewriter: words `builds / writes it down / ships / opens the editor`, 70ms tick, hold 30 ticks initial and 34 after typing, min-height 22px, blinking caret.
+- Hero background (default **grid**): 32px grid, ~5% blinking cells (1700 cells), cursor-snapped cell outline, 6 travelling packets, scan sweep; variants spot/glyphs/stars/contours/pixels are alternates (**ship grid only**, drop the rest unless wanted).
+  Random cell data must be seeded/generated client-side after mount to avoid hydration mismatch.
+- Project cards: hover lift; hover ≥650ms (fine pointer only) with a 3px fill bar → **peek dialog** (backdrop, Esc via document listener, X, mouse-leave closes; add keyboard access since the design has none).
+- Marquee (38s linear, pauses on hover, edge mask); copy-email (clipboard, "Copied" for 1600ms).
+- Command palette: add the **global ⌘K / Ctrl+K listener** (missing in the design), arrows/enter/esc, substring match on label+group+hint, groups Go to / Projects / Elsewhere / Palette / Actions; focus input only on fine pointer; mobile bottom sheet.
+- Palette picker popover (3 cols, stays open after pick). **Persist theme + palette** (localStorage via next-themes + small palette provider, no flash) — the design doesn't.
+
+**Tiles** use `container-type: inline-size` + `cqw` units so they scale with width. indexed: 13 hard-stop blue gradient bands + grain overlay, bracket label, "Skip the 40 files. Hand it one.";
+Vibe Kit: `#0A0A0C` 16px grid, lime `#D4FF00` side panel, Space Grotesk wordmark; Shards: `#0F0E0D`, outlined shard SVG with `#E8622C` accent. Exact CSS/SVG is in the canvas file and is copied verbatim during Phase 4.
+
+**Assets still to export:** the indexed tile's grain texture (`/_blob/15c3042d…`, 160px pixelated tile) — fetch via the artifact assets API or regenerate a small noise PNG.
+
+**Copy inconsistencies to fix when porting:** the marquee's duplicated half says "Shards" where the first half says "brain"; `/legal` link points to `#` in the design; project cards for Vibe Kit/Shards link to `#` until pages exist; Work row dates `[YYYY]` are placeholders.
+
+**Not needed:** `.bg-grid`, `.gfx`, `.arrow` rules and `support.js` are unused leftovers in the design.
