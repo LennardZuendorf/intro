@@ -77,8 +77,9 @@ metadata need comes from here — one source of truth (today the design duplicat
 
 ## 5. Phases
 
-**Phase 0 — Hygiene (small PR).** Remove dead shadcn/Radix components and deps, stale `data/about.ts`,
-fix `vercel.json` to pnpm, rewrite README, decide the `/cv` file (add `public/docs/cv.pdf` or repoint).
+**Phase 0 — Hygiene (small PR).** Exact list in section 8. Remove dead components/deps and stale data, fix
+`vercel.json` to pnpm, rewrite README, decide the `/cv` file (add `public/docs/cv.pdf` or repoint),
+**bump react/react-dom to 19.2.x** (required by fumadocs peers, see section 8).
 *Done when:* `pnpm lint && pnpm build` green, no unused deps (`knip`/manual check).
 
 **Phase 1 — Fumadocs foundation.** Add `fumadocs-core`, `fumadocs-ui`, `fumadocs-mdx` (+ `@types/mdx`);
@@ -127,8 +128,7 @@ Phases 0–1 are independent of the design and can land first; 2–3 unblock 4�
 
 ## 6. Risks / things to verify early
 
-1. **Version compatibility** — Next 16.0.10 + React 19.0.0 (pinned for the RSC CVE fix) against the current
-   fumadocs major's peer ranges; pin exact versions after a spike in Phase 1.
+1. **Version compatibility (confirmed issue)** — fumadocs 16.x needs react/react-dom ^19.2.0; the repo pins 19.0.0. Bump to 19.2.x (also covers the RSC CVE fix) and pin all `fumadocs-*` packages together.
 2. **Turbopack + fumadocs-mdx** — confirm the Next plugin works with `turbopack: {}` in dev and build; fall back to the loader config if not.
 3. **Style collision** — fumadocs-ui CSS presets are opinionated; import the minimal preset only, or skip `fumadocs-ui` entirely for anything the design restyles heavily.
 4. **Canvas ≠ production** — the artboards are a demo runtime (`DCLogic`); all interaction (scramble, peek, palette, ⌘K) has to be re-implemented in React. Budget for it; it's the bulk of Phase 3–4.
@@ -144,3 +144,37 @@ Phases 0–1 are independent of the design and can land first; 2–3 unblock 4�
 - Palette default: **mono**, persisted per visitor.
 - `llms.txt`: **include** (cheap with Fumadocs, on-theme).
 - Keep a `/projects` index route: **no**, redirect to `/#projects`.
+
+## 8. Verification findings (subagent research, 2026-12-04)
+
+**Fumadocs (from npm metadata + fumadocs.dev docs; items marked *verify* were not confirmed):**
+- Latest: `fumadocs-core` / `fumadocs-ui` 16.19.11 (ui pins core exactly), `fumadocs-mdx` 15.6.6.
+  Peers: next 16.x (OK with 16.0.10), **react ^19.2.0 (repo has 19.0.0 → bump)**, zod 4 optional (use zod 4 for schemas).
+- Two setups: **Macro API** (`fumadocs-mdx/macro`, no generated `.source`, `defineCollections` in `lib/source.ts`
+  assigned to top-level consts with static `dir`) or **Config API** (`source.config.ts` → `.source/`, tsconfig alias `collections/*`).
+  Plan default: **Config API** — explicit, supports global rehype/remark plugins and `postprocess.includeProcessedMarkdown`
+  needed for llms. Fall back to macro if Turbopack gives trouble. Either way `next.config.mjs` = `createMDX()(config)`, keeping `turbopack: {}` and redirects.
+- Turbopack: supported since fumadocs-mdx v10, but no explicit dev+build statement found → **Phase 1 spike must run `next dev` and `next build`.**
+- Custom (non-docs) collection: `defineCollections({ type: 'doc', dir, schema })` + `loader({ baseUrl: '/projects', source: x.toFumadocsSource() })`;
+  extend `pageSchema` from `fumadocs-core/source/schema` to keep title/description. TOC: `page.data.toc` (sync) or `await page.data.load()` (async). *verify field names.*
+- UI CSS: `@import 'fumadocs-ui/css/neutral.css'` + `preset.css` are required for fumadocs-ui components; override `--color-fd-*`
+  (background, foreground, muted, card, border, primary, secondary, accent, ring…) with the design tokens. Import paths for `RootProvider`,
+  `Callout`, `CodeBlock` *verify against installed exports*. Because preset.css is broad, **Phase 2 includes a style-collision check; if too intrusive, build Callout/CodeBlock ourselves and use only core + mdx.**
+- llms.txt: `@fumadocs/cli feature llms` assumes `defineDocs`; for a custom collection write the routes by hand. Drafts must be filtered out;
+  `proxy.ts` (Next 16 middleware rename) only needed for Accept-header negotiation. Make this **optional / last**.
+- Postinstall `fumadocs-mdx` convention *verify*; `.source/` goes in `.gitignore`.
+
+**Repo audit → Phase 0 exact scope:**
+- Delete (unreachable): `components/pages/experience-accordion.tsx`, `components/ui/{accordion,carousel,label,menubar,navigation-menu,pagination,popover,select,skeleton,slider,tooltip}.tsx`; delete `data/about.ts` (all dead, stale CHECK24/Berlin).
+- Remove deps: `@radix-ui/react-{accordion,label,menubar,navigation-menu,popover,select,slider,tooltip}`, `embla-carousel`, `embla-carousel-react`, `embla-carousel-autoplay`, `date-fns`.
+  Keep for now: radix slot/dropdown/separator/tabs, cva, clsx, tailwind-merge, next-themes, react-icons, lucide-react, title-case, `tailwindcss-animate` (`@plugin` in globals.css). Many of these go away in Phase 2–4 when shadcn pieces are replaced; re-audit then.
+- Trim `data/site.ts`: drop `navItems`, `focusProjects`, `links.cv`, unused `siteMetadata` fields (`name`, `headerTitle`, `language`, `theme`, `siteLogo`), unused types.
+- Stale content to fix: `layout.tsx` keywords (Berlin, CHECK24), `app/sitemap.ts` lists non-existent `/about`, OG/Twitter image badge says "Currently at CHECK24 Flug"; `opengraph-image.tsx` and `twitter-image.tsx` are identical duplicates and `layout.tsx` also points at a static `socialBanner` (pick one mechanism: generated per-page OG).
+- Repo clutter: `.env` is tracked and holds unused `NEXT_PUBLIC_SANITY_*` names (remove), tracked `.idea/`, `.fleet/`, redundant `jsconfig.json`, `/.contentlayer/` in `.gitignore`/eslint ignores (replace by `.source`), `components.json` (shadcn; remove or keep minimal).
+- Prettier does not ignore `.md/.mdx`, so `format:check` will cover `content/` and `PLAN.md`; decide on MDX formatting rules (or add `content/` to `.prettierignore`).
+
+**Legal migration notes (`app/legal/page.tsx`):** bilingual (German legally binding, English machine translation), English default tab.
+Single contact block repeated 3× per language (→ one MDX component/constant), ~9 sections, activeMind AG footer credit must be kept.
+`robots: index true, follow false` and canonical must carry over. Keep the tabs (or two anchored sections). **Content issue:** the Google Web Fonts section
+describes loading fonts from Google, but `next/font` self-hosts them — after switching to Geist via `next/font`, the section is inaccurate and should be revised/removed (legal text: flag for your review, I won't rewrite it unasked).
+Also contains a personal address and phone number — it is already public today; keep as is, your call whether to keep it.
