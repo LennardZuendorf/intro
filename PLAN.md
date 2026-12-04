@@ -1,0 +1,146 @@
+# Plan: rework zuendorf.me into a Fumadocs (MDX) site
+
+Status: plan only, no code written. Source design: the "zuendorf.me — final design (E)" canvas
+(`Final.dc.html` = Home, `FinalProject.dc.html` = Project page "indexed").
+
+## 1. What the design asks for
+
+**Home (one scrolling page):** floating pill nav (About / Projects / Work / Contact, GitHub, LinkedIn,
+⌘K, palette picker, theme toggle, scroll-progress line) → hero (scramble-in name, rotating
+"Product manager who builds/…" line, interactive grid bg, "Stockholm · DIB Travel" live dot) →
+About (+ 3 numbered principles) → Now (3 bullets) → Projects (3 cards with CSS-art tiles,
+hover "peek" panel, "Also on my mind" marquee) → Work (timeline, link to LinkedIn) → Contact
+(mail + copy button) → footer (© + Legal).
+
+**Project page:** breadcrumb, tags (type/status/year), big title, lede, CTA buttons, hero tile,
+article with H2 sections (problem / what I built / how it works / decisions / learned / next),
+sticky facts card (status, role, stack, works-with, since + links), "On this page" TOC, prev/next
+project nav.
+
+**System:** neo-brutalist look (2px ink borders, hard offset shadows, dot-grid), Geist + Geist Mono,
+light/dark × 6 accent palettes (mono, paper, mint, blueprint, blush, lilac), ⌘K command menu
+(go-to, projects, external links, palette, copy email, toggle theme), reduced-motion respected,
+mobile: nav docks to the bottom, palette becomes a bottom sheet.
+
+## 2. Where we are today
+
+- Next 16.0.10 / React 19.0.0 / Tailwind v4 / pnpm / shadcn+Radix; a single "coming soon" `app/page.tsx`,
+  `Nav` returns `null`, a 527-line hand-written `app/legal/page.tsx`.
+- Stale: README (Next 13 + Contentlayer), `data/about.ts` (CHECK24 as "current", unused tech stack),
+  `data/site.ts` navItems pointing at `/projects`, `/about` which don't exist, `vercel.json`
+  (`npm install` in a pnpm repo), `sitemap.ts`, ~20 unused shadcn components + Radix deps,
+  fonts (Lato / League Spartan / Roboto Mono) that the design drops.
+- `/cv` redirects to `/docs/cv.pdf` but `public/docs/` does not exist (broken today).
+
+## 3. Key architecture decision: how to use Fumadocs
+
+Fumadocs is a docs framework; this is a portfolio. Use its **content layer, not its docs chrome**:
+
+| Use | Skip |
+|---|---|
+| `fumadocs-mdx` (typed collections, frontmatter schema via zod, `.source` generation, Next plugin) | `DocsLayout` sidebar/shell |
+| `fumadocs-core` (`loader`, `getPages`, TOC extraction, `rehype-code` shiki, heading slugs, `llms.txt` helpers) | Stock fumadocs theme as the site look |
+| `fumadocs-ui` pieces à la carte: `RootProvider` (theme), `CodeBlock`, `Callout`/`Cards`-style MDX components, TOC primitives | `DocsPage` default layout |
+
+The project page *is* a `DocsPage`-shaped thing (MDX body + TOC + metadata), but wrapped in our own layout.
+Fumadocs-ui's `--color-fd-*` variables get mapped to the design tokens so its Callout/CodeBlock/TOC inherit the look.
+
+## 4. Target structure
+
+```
+content/
+  projects/{indexed,vibe-kit,shards}.mdx   # frontmatter + article (H2 sections become TOC)
+  home/{about,now,work,contact}.mdx        # home sections as MDX → editable without touching TSX
+  legal.mdx                                # migrated from app/legal/page.tsx
+source.config.ts                           # defineCollections: projects (zod schema), home, pages
+lib/source.ts                              # loader() for projects + helpers (ordered list, prev/next)
+app/
+  layout.tsx                               # fonts, RootProvider, PaletteProvider, JSON-LD, analytics
+  page.tsx                                 # Home: composes sections
+  projects/[slug]/page.tsx                 # generateStaticParams + generateMetadata
+  projects/page.tsx                        # redirect → /#projects
+  legal/page.tsx                           # renders legal.mdx
+  llms.txt/route.ts, llms-full.txt         # optional; fits the agent-tooling story
+  sitemap.ts, robots.ts, opengraph-image.tsx   # driven by source
+components/
+  shell/   nav-pill, command-menu, palette-picker, theme-toggle, footer, scroll-progress
+  home/    hero (scramble, rotating word, grid bg), section, now-list, work-timeline, copy-email, marquee
+  project/ project-card, peek-panel, project-header, facts-card, toc, prev-next
+  tiles/   indexed-tile, vibe-tile, shards-tile + registry keyed by frontmatter `tile`
+  mdx/     mdx-components.tsx  (Callout "Why I built it", Rows/Row, Terminal, Figure, links)
+```
+
+**Project frontmatter schema** (zod): `title, description (lede), status, version?, since, kind,
+tags[], role, stack[], worksWith[], links[{label,url,primary?}], tile (indexed|vibe|shards),
+order, draft?`. Everything the facts card, card grid, peek panel, command menu, sitemap and
+metadata need comes from here — one source of truth (today the design duplicates it in 4 places).
+
+## 5. Phases
+
+**Phase 0 — Hygiene (small PR).** Remove dead shadcn/Radix components and deps, stale `data/about.ts`,
+fix `vercel.json` to pnpm, rewrite README, decide the `/cv` file (add `public/docs/cv.pdf` or repoint).
+*Done when:* `pnpm lint && pnpm build` green, no unused deps (`knip`/manual check).
+
+**Phase 1 — Fumadocs foundation.** Add `fumadocs-core`, `fumadocs-ui`, `fumadocs-mdx` (+ `@types/mdx`);
+`source.config.ts`, `next.config.mjs` wrapped with `createMDX()` (keep redirects; verify behaviour with
+the existing `turbopack: {}`), `lib/source.ts`, `mdx-components.tsx`, `postinstall: fumadocs-mdx`,
+gitignore `.source/`, eslint/prettier ignores, CI step order. Render one throw-away MDX page end to end.
+*Done when:* dev + production build render an MDX page with TOC and highlighted code.
+
+**Phase 2 — Design system port.** Replace `globals.css` tokens with the canvas variables
+(`--bg --card --fg --muted --line --soft --dot --accent --accent-fg`, radii 10/6), palette via
+`data-palette` on `<html>` + `next-themes` for dark (persisted, no flash), map to `--color-fd-*`.
+Fonts via `next/font`: Geist + Geist Mono globally; Space Grotesk and JetBrains Mono loaded only by the
+Vibe tile. Build primitives: `.btn`, `.tag`, `.media`, `.facts`, hard-shadow/press interactions.
+*Done when:* a token/primitive demo page matches the artboard in all 12 theme combos at WCAG AA.
+
+**Phase 3 — Shell.** Nav pill (sliding hover highlight, scroll-progress via `animation-timeline`
+with fallback, mobile bottom dock), palette picker popover, theme toggle, command menu (client
+component; project/page entries generated server-side from `source`, so no search index needed
+for ~3 projects; ⌘K / Ctrl-K, arrows/enter/esc, focus trap, bottom sheet on mobile), footer.
+*Done when:* keyboard-only walkthrough works; focus is returned on close.
+
+**Phase 4 — Home.** Sections as server components reading `content/home/*.mdx`; client islands only
+for hero scramble/word rotation/grid, peek panel, copy email, reveal-on-scroll (IntersectionObserver,
+disabled under `prefers-reduced-motion`). Tiles ported as React/CSS (replace the `/_blob/…` grain
+image with a small committed PNG/SVG in `public/img/tiles/`). Move project card data to frontmatter.
+*Done when:* page is fully readable with JS disabled; CLS ≈ 0; matches artboard at 1280 and 390.
+
+**Phase 5 — Project pages.** `projects/[slug]` with header, hero tile, MDX article (Callout, Rows,
+Terminal block with copy), sticky facts card, TOC with scroll-spy (desktop left rail ≥1140px as in the
+design / "On this page" in aside), prev/next ordered by `order`. Write the three articles from the
+design copy (indexed is complete; Vibe Kit and Shards are stubs in the design, so they ship as
+`draft: true` until written, and cards link only to published ones).
+*Done when:* `/projects/indexed` matches `FinalProject`; drafts excluded from sitemap/menu/cards.
+
+**Phase 6 — Legal, SEO, extras.** Migrate legal to MDX (keep the content, drop the 527 lines of JSX);
+sitemap from `source`; per-project metadata + OG image (reuse `opengraph-image.tsx` with tile colour);
+JSON-LD `Person` on home (already there) + `CreativeWork`/`SoftwareApplication` on projects;
+optional `/llms.txt` and raw-MDX endpoints. Keep Vercel Analytics/Speed Insights and existing
+redirects (`/github`, `/linkd`, `/linkedin`, `/cv`).
+
+**Phase 7 — QA & cutover.** Playwright screenshots vs. the canvas (1280/768/390, light+dark, 2–3
+palettes), axe a11y pass, Lighthouse ≥ 95 on all four, reduced-motion pass, Node 20/22/24 CI matrix,
+Vercel preview review, then merge. Remove the "New website coming soon" state.
+
+Phases 0–1 are independent of the design and can land first; 2–3 unblock 4–5 (which can then run in parallel).
+
+## 6. Risks / things to verify early
+
+1. **Version compatibility** — Next 16.0.10 + React 19.0.0 (pinned for the RSC CVE fix) against the current
+   fumadocs major's peer ranges; pin exact versions after a spike in Phase 1.
+2. **Turbopack + fumadocs-mdx** — confirm the Next plugin works with `turbopack: {}` in dev and build; fall back to the loader config if not.
+3. **Style collision** — fumadocs-ui CSS presets are opinionated; import the minimal preset only, or skip `fumadocs-ui` entirely for anything the design restyles heavily.
+4. **Canvas ≠ production** — the artboards are a demo runtime (`DCLogic`); all interaction (scramble, peek, palette, ⌘K) has to be re-implemented in React. Budget for it; it's the bulk of Phase 3–4.
+5. **Font licensing/weights** — Geist is OFL via `next/font`; keep the number of weights low for performance.
+6. **Husky `prepare: husky install`** is deprecated in v9 (`husky`); fix in Phase 0.
+
+## 7. Open questions (defaults in bold)
+
+- Placeholders in the design (`[Your story…]`, `[A line about life outside work]`, two "What I learned"
+  paragraphs, work entries `[YYYY]`, `[Earlier role]`) need **your** words; I will ship them as `draft`/hidden rather than invent copy. OK?
+- Old CHECK24/Hypoport/Heyer history: **keep a short Work timeline + LinkedIn link** (as designed) vs. migrating the full role detail.
+- Vibe Kit and Shards articles: **hide until written** vs. publish stubs.
+- Palette default: **mono**, persisted per visitor.
+- `llms.txt`: **include** (cheap with Fumadocs, on-theme).
+- Keep a `/projects` index route: **no**, redirect to `/#projects`.
