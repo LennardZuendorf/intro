@@ -206,7 +206,7 @@ Space Grotesk 700 + JetBrains Mono (Vibe tile only). Type scale: h1 56/1.05 w600
 **Tiles** use `container-type: inline-size` + `cqw` units so they scale with width. indexed: 13 hard-stop blue gradient bands + grain overlay, bracket label, "Skip the 40 files. Hand it one.";
 Vibe Kit: `#0A0A0C` 16px grid, lime `#D4FF00` side panel, Space Grotesk wordmark; Shards: `#0F0E0D`, outlined shard SVG with `#E8622C` accent. Exact CSS/SVG is in the canvas file and is copied verbatim during Phase 4.
 
-**Assets still to export:** the indexed tile's grain texture (`/_blob/15c3042d…`, 160px pixelated tile) — fetch via the artifact assets API or regenerate a small noise PNG.
+**Assets:** the canvas has exactly one uploaded asset, the indexed tile's grain texture (160px pixelated tile). It is exported and committed at `public/img/tiles/grain.png` (sha256 `720b841d…`); use it as `background-image: url(/img/tiles/grain.png)`. Everything else in the design (tiles, logos, icons) is CSS/inline SVG.
 
 **Copy inconsistencies to fix when porting:** the marquee's duplicated half says "Shards" where the first half says "brain"; `/legal` link points to `#` in the design; project cards for Vibe Kit/Shards link to `#` until pages exist; Work row dates `[YYYY]` are placeholders.
 
