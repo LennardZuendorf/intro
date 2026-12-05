@@ -1,23 +1,42 @@
-# intro v2
+# intro
 
-#### Intro V2 is the next generation of my personal website, merging my personal website and portfolio page.
+My personal site and portfolio: **https://zuendorf.me**.
 
-#### Build using Next.js 13 and shadcn/ui components (powered by tailwindcss and radix primitives). Uses a completely custom layout using Contentlayer for mdx based content.
+A single page — hero, about, experience, selected work, contact — plus the legal
+page. Built with Next.js (app router), React, Tailwind CSS 4 and shadcn/ui
+components, deployed on Vercel.
 
-## 🏗️ Tech Stack:
+## Content lives in `data/`
 
-**Languages:** Typescript, Javascript, CSS, MDX
+| File               | What it holds                              |
+| ------------------ | ------------------------------------------ |
+| `data/site.ts`     | site metadata, nav items, external links   |
+| `data/about.ts`    | intro copy, skills, experience, tech stack |
+| `data/projects.ts` | the selected-work cards                    |
 
-**Frameworks:** Next.js, TailwindCSS, Contentlayer
+Editing a job, project or link is a change to those files and nothing else.
 
-**Hosting:** Vercel
+## Local development
 
-## 🗳️ Status (Main):
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm lint
+pnpm build
+```
 
-[![Check NextJs build](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml/badge.svg)](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml)
+`pnpm build` plus a look at the rendered page is the bar for every change; CI runs
+the same build on push and PR.
 
-## 👨‍💻 Author and Credits:
+## Structure
 
-**Author:** [@LennardZuendorf](https://github.com/LennardZuendorf)
+```
+app/         routes: / (page.tsx), /legal, sitemap, robots, manifest, OG images
+components/  nav, footer, experience accordion, project card, shadcn/ui primitives
+data/        all site content
+public/      fonts and images
+```
 
-Based on [shadcn/ui](https://ui.shadcn.com) from [@shadcn](https://twitter.com/shadcn)
+## Author
+
+Lennard Zündorf — [zuendorf.me](https://zuendorf.me) · [GitHub](https://github.com/LennardZuendorf)

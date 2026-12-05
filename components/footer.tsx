@@ -6,24 +6,15 @@ import { cn } from '@/lib/utils';
 import { siteConfig } from '@/data/site';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
-import { ToggleColor } from '@/components/custom/toggle-color';
 import { Button } from '@/components/ui/button';
-import { usePathname } from 'next/navigation';
 
 interface FooterProps {
   className?: string;
 }
 
 export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
-  const pathname = usePathname();
-  const shouldStick = pathname === '/' || pathname === '/projects';
-
   return (
-    <footer
-      className={cn('flex flex-col items-center pt-4 w-full pb-4', className, {
-        '2xl:absolute 2xl:bottom-0': shouldStick
-      })}
-    >
+    <footer className={cn('flex flex-col items-center pt-4 w-full pb-4', className)}>
       <div className='container flex flex-row items-center justify-between gap-4 px-4 sm:px-6 xl:px-8 2xl:max-w-screen-xl'>
         <div className='flex items-start gap-x-2 sm:gap-x-4'>
           <Link href={siteConfig.links.mail}>
@@ -46,15 +37,11 @@ export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
             </Button>
           </Link>
         </div>
-        <div className='flex items-end'>
-          <ToggleColor />
-        </div>
       </div>
       <Separator className='my-4' />
       <div>
         <div className='flex items-center gap-x-2 text-sm'>
-          <div>Build by Lennard Zündorf</div>
-          <div>{`© ${new Date().getFullYear()}`}</div>
+          <div>{`© ${new Date().getFullYear()} Lennard Zündorf`}</div>
           <div>{` | `}</div>
 
           <Link href='/legal'>
