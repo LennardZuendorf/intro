@@ -13,7 +13,7 @@ interface VariantTypographyProps extends TypographyProps {
 const H1: React.FC<TypographyProps> = ({ className = '', children }) => (
   <h1
     className={cn(
-      'scroll-m-20 font-title text-4xl font-black tracking-tight text-balance lg:text-5xl',
+      'scroll-m-20 text-4xl font-semibold tracking-tight text-balance lg:text-5xl',
       className
     )}
   >
@@ -22,12 +22,7 @@ const H1: React.FC<TypographyProps> = ({ className = '', children }) => (
 );
 
 const H2: React.FC<TypographyProps> = ({ className = '', children }) => (
-  <h2
-    className={cn(
-      'scroll-m-20 font-title text-2xl font-black tracking-tight lg:text-3xl',
-      className
-    )}
-  >
+  <h2 className={cn('scroll-m-20 text-2xl font-semibold tracking-tight lg:text-3xl', className)}>
     {children}
   </h2>
 );

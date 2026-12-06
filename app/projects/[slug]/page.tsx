@@ -1,0 +1,163 @@
+import * as React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ProjectMark, ProjectTile } from '@/components/project-tile';
+import { Button } from '@/components/ui/button';
+import { allSlugs, getAllProjects, isDev, loadProject } from '@/lib/projects';
+import { site } from '@/content/home';
+
+type Params = { slug: string };
+
+export async function generateStaticParams(): Promise<Params[]> {
+  return (await getAllProjects()).filter((p) => p.published).map((p) => ({ slug: p.slug }));
+}
+
+/** A project page is on when `published` is true. Unpublished pages preview in `next dev` only. */
+async function find(slug: string) {
+  if (!allSlugs().includes(slug)) return null;
+  const project = await loadProject(slug);
+  return project.published || isDev() ? project : null;
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const project = await find((await params).slug);
+  if (!project) return {};
+  return {
+    title: project.name,
+    description: project.tagline,
+    alternates: { canonical: `${site.url}/projects/${project.slug}` }
+  };
+}
+
+export default async function ProjectPage({ params }: { params: Promise<Params> }) {
+  const project = await find((await params).slug);
+  if (!project) notFound();
+
+  const list = (await getAllProjects()).filter((p) => p.published || isDev());
+  const at = list.findIndex((p) => p.slug === project.slug);
+  const prev = list[(at - 1 + list.length) % list.length];
+  const next = list[(at + 1) % list.length];
+  const Body = project.Body;
+
+  const facts: [string, string][] = [
+    ['Status', project.status],
+    ['Role', project.role],
+    ['Stack', project.stack],
+    ['Works with', project.worksWith],
+    ['Since', project.since]
+  ];
+
+  return (
+    <div className='mx-auto flex w-full max-w-[1080px] flex-col gap-10 px-5 pt-28 pb-20'>
+      <header id='top' className='flex max-w-[780px] flex-col gap-4'>
+        <div className='ld mono-label' style={{ ['--d' as string]: '.05s' }}>
+          <Link href='/#projects'>Projects</Link> / {project.name}
+        </div>
+        <div className='ld flex flex-wrap gap-2' style={{ ['--d' as string]: '.1s' }}>
+          <span className='tag'>indie project</span>
+          <span className='tag'>{project.kind}</span>
+          <span className='tag'>{project.since}–</span>
+        </div>
+        <h1
+          className='ld m-0 text-[48px] leading-none font-semibold tracking-[-0.035em] max-[619px]:text-[40px]'
+          style={{ ['--d' as string]: '.15s' }}
+        >
+          {project.name}
+        </h1>
+        <p
+          className='ld m-0 text-xl leading-[1.6] text-pretty'
+          style={{ ['--d' as string]: '.25s' }}
+        >
+          {project.lede}
+        </p>
+        <div className='ld flex flex-wrap gap-3 pt-1' style={{ ['--d' as string]: '.35s' }}>
+          {project.repo ? (
+            <Button asChild>
+              <a href={project.repo}>GitHub</a>
+            </Button>
+          ) : null}
+          {project.site ? (
+            <Button asChild variant='neutral'>
+              <a href={project.site}>{new URL(project.site).host} ↗</a>
+            </Button>
+          ) : null}
+          {project.extra.map((e) => (
+            <Button key={e.href} asChild variant='neutral'>
+              <a href={e.href}>{e.label} ↗</a>
+            </Button>
+          ))}
+        </div>
+      </header>
+
+      <figure className='m-0'>
+        {/* the only figure with a shadow: the hero banner */}
+        <div className='overflow-hidden rounded-xl border-2 border-border shadow-lg'>
+          <ProjectTile
+            tile={project.tile}
+            className='w-full'
+            style={{ aspectRatio: '2 / 1', fontSize: 10 }}
+          />
+        </div>
+      </figure>
+
+      <div className='grid items-start gap-12 [grid-template-columns:minmax(0,680px)_minmax(240px,1fr)] max-[860px]:grid-cols-1'>
+        <article className='article'>
+          <Body />
+        </article>
+
+        <aside className='sticky top-24 flex flex-col gap-6 max-[860px]:static'>
+          <div className='overflow-hidden rounded-xl border-2 border-border bg-card shadow-md'>
+            <div className='flex items-center gap-3 border-b-2 border-border bg-muted px-5 py-3.5'>
+              <ProjectMark tile={project.tile} />
+              <span className='font-semibold'>{project.name}</span>
+            </div>
+            <dl className='m-0 grid grid-cols-[84px_1fr] gap-x-2.5 gap-y-[11px] px-5 py-[18px] text-sm leading-[1.45]'>
+              {facts.map(([k, v]) => (
+                <React.Fragment key={k}>
+                  <dt className='pt-px font-mono text-xs text-muted-foreground'>{k}</dt>
+                  <dd className='m-0'>{v}</dd>
+                </React.Fragment>
+              ))}
+            </dl>
+            <div className='flex flex-col gap-2 border-t border-line px-5 py-4 text-sm'>
+              {project.repo ? <a href={project.repo}>View on GitHub →</a> : null}
+              {project.site ? <a href={project.site}>{new URL(project.site).host}</a> : null}
+            </div>
+          </div>
+          <nav aria-label='On this page' className='flex flex-col'>
+            <span className='mono-label pb-1.5'>On this page</span>
+            {project.headings.map((h) => (
+              <a
+                key={h.id}
+                href={`#${h.id}`}
+                className='py-[5px] text-sm text-muted-foreground no-underline hover:text-foreground'
+              >
+                {h.label}
+              </a>
+            ))}
+          </nav>
+        </aside>
+      </div>
+
+      <nav
+        aria-label='Projects'
+        className='grid max-w-[1080px] grid-cols-2 gap-4 border-t-2 border-border pt-6 max-[619px]:grid-cols-1'
+      >
+        {[
+          { p: prev, dir: '←', label: 'Previous' },
+          { p: next, dir: '→', label: 'Next' }
+        ].map(({ p, dir, label }) => (
+          <Link
+            key={label}
+            href={`/projects/${p.slug}`}
+            className='lift-sm flex flex-col gap-1 rounded-[10px] border-2 border-border bg-card px-[18px] py-3.5 no-underline'
+          >
+            <span className='mono-label'>{dir === '←' ? `← ${label}` : `${label} →`}</span>
+            <span className='flex items-center gap-2 font-semibold'>{p.name}</span>
+          </Link>
+        ))}
+      </nav>
+    </div>
+  );
+}

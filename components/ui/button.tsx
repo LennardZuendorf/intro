@@ -1,34 +1,26 @@
 import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
-
 import { cn } from '@/lib/utils';
 
+/** Neobrutalism button: 2px border, 3px hard shadow, lifts on hover, presses into the shadow. */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-base border-2 border-border text-sm font-base transition-all [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
+  'lift-sm inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-border font-semibold no-underline transition-[transform,box-shadow] duration-150 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default:
-          'bg-main text-main-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none',
-        neutral:
-          'bg-secondary-background text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none',
-        outline:
-          'bg-transparent text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none',
-        ghost: 'border-transparent bg-transparent hover:bg-main/20',
-        link: 'border-transparent bg-transparent text-foreground underline-offset-4 hover:underline'
+        default: 'bg-primary text-primary-foreground',
+        neutral: 'bg-card text-foreground',
+        accent: 'bg-accent text-accent-foreground'
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-9 px-3',
-        lg: 'h-12 px-6 text-base',
-        icon: 'h-10 w-10 p-0'
+        default: 'h-10 px-4 text-sm',
+        sm: 'h-8 px-3 text-sm',
+        lg: 'h-11 px-5 text-base',
+        icon: 'size-9 border-0 shadow-none hover:translate-0 hover:shadow-none active:translate-0'
       }
     },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default'
-    }
+    defaultVariants: { variant: 'default', size: 'default' }
   }
 );
 
@@ -41,7 +33,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';
     return (
-      <Comp className={cn(buttonVariants({ variant, size }), className)} ref={ref} {...props} />
+      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     );
   }
 );

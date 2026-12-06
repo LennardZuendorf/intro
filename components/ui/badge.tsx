@@ -1,23 +1,18 @@
 import * as React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-
 import { cn } from '@/lib/utils';
 
+/** Accent-filled label. Accent text is always the dark foreground. */
 const badgeVariants = cva(
-  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-base border-2 border-border px-2.5 py-0.5 text-xs font-base [&>svg]:size-3 [&>svg]:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+  'inline-flex items-center rounded-md border-2 border-border px-2.5 py-0.5 font-mono text-xs font-medium',
   {
     variants: {
       variant: {
-        default: 'bg-main text-main-foreground',
-        neutral: 'bg-secondary-background text-foreground',
-        secondary: 'bg-muted text-foreground',
-        destructive: 'bg-destructive text-destructive-foreground',
-        outline: 'bg-background text-foreground'
+        default: 'bg-accent text-accent-foreground',
+        neutral: 'bg-card text-foreground'
       }
     },
-    defaultVariants: {
-      variant: 'default'
-    }
+    defaultVariants: { variant: 'default' }
   }
 );
 

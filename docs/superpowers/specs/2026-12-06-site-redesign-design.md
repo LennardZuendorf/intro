@@ -4,15 +4,18 @@ Source of truth: "zuendorf.me — Design brief (E)" (Claude Doc ALrBWjus1UdYph1g
 `Final.dc.html` / `FinalProject.dc.html` (artifact 247cc756…). This doc only records how the repo gets there from PR #22 (`17aa19d`).
 
 ## Gap (PR #22 vs brief)
+
 PR #22 ships a different skin: blue page tint, Lato/League Spartan/Roboto Mono, full-width header, accordion CV,
 4-card 2-col grid, 1024px column, system theme, no palettes, no ⌘K, no project pages, no peek.
 
 ## Keep from PR #22
+
 Next 16.5 / React 19.3 / Tailwind 4.3 / tw-animate-css, dead-code and image purge, `/legal`, 404, canvas grid idea
 (`pixel-grid.tsx`, rewritten), Vercel analytics, lint/format/husky.
 TypeScript stays 5.9 (eslint-config-next peers `<6.1`); revisit when it lifts.
 
 ## Decisions
+
 1. **Tokens** live once in `app/globals.css`: neutral base (bg/card/fg/muted/line/soft/dot, light+dark) mapped to shadcn vars
    (`--background, --card, --foreground, --border, --muted-foreground, --input, --muted`). Palettes are classes
    `.p-paper|mint|blueprint|blush|lilac` overriding only `--accent, --accent-fg, --grid`. Mono = default.
@@ -45,6 +48,7 @@ TypeScript stays 5.9 (eslint-config-next peers `<6.1`); revisit when it lifts.
     Update `README`; the brief mentions `.spec` on `spec/redesign-2026` — port to `docs/spec` via vibe after merge.
 
 ## Open items needing the user (from brief)
+
 Palettes that ship (suggest Mono + Paper + Mint + Blueprint), keyboard peek, `/cv` target (LinkedIn vs PDF), launch with only indexed live,
 and content: About personal line, CHECK24 end/title, Vibe Kit stack and copy, indexed start year/story/third decision/learnings,
 images (4:3 cover + 16:9 hero per project), typing phrases. Implementation uses clearly marked `[…]` placeholders, unpublished until filled.

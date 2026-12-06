@@ -4,14 +4,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { H3, H4, H5, M } from '@/components/ui/typography';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { siteMetadata } from '@/data/site';
+import { site } from '@/content/home';
 
 export const metadata: Metadata = {
   title: 'Legal & Privacy',
   description:
     'Legal information, privacy policy, and data protection declaration for zuendorf.me - GDPR compliant data protection information.',
   alternates: {
-    canonical: `${siteMetadata.siteUrl}/legal`
+    canonical: `${site.url}/legal`
   },
   robots: {
     index: true,
@@ -45,7 +45,7 @@ export default function Legal() {
       <div className='flex items-center justify-between'>
         <H4>Legal</H4>
         <Link href='/'>
-          <Button variant='outline'>Back to Main</Button>
+          <Button variant='neutral'>Back to Main</Button>
         </Link>
       </div>
       <Tabs defaultValue='english' className='w-full'>

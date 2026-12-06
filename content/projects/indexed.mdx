@@ -1,0 +1,63 @@
+export const frontmatter = {
+  name: 'indexed',
+  summary: 'Local-first search over your code, docs and tickets, for agents.',
+  tagline: 'A local index over code, docs and tickets, served to coding agents over MCP.',
+  highlights: [
+    'One index over code, docs, Jira, Confluence, Outline and GitHub',
+    'Git-based tracking re-indexes only what moved',
+    'Answers come with a ref, so an agent opens one file instead of forty'
+  ],
+  stack: 'Python · LlamaIndex · FAISS · FastMCP',
+  since: '2025',
+  status: 'Alpha, v0.0.11',
+  kind: 'alpha · v0.0.11',
+  tags: ['python', 'mcp'],
+  role: 'Solo: product, design, build',
+  worksWith: 'Claude Code, Codex, OpenCode, any MCP client',
+  lede: 'A local semantic index over code, docs, issues and wikis, served to coding agents over MCP.',
+  tile: 'indexed',
+  site: 'https://indexed.sh',
+  repo: 'https://github.com/LennardZuendorf/indexed',
+  extra: [],
+  order: 1,
+  published: false
+};
+
+## The problem
+
+Coding agents find context with grep: open a file, read it, open the next. On a large repo that burns tokens, and the reason behind the code usually lives in a ticket or a wiki page the agent never sees.
+
+<Callout tile='indexed' title='Why I built it'>
+  [Your story: the moment you needed this and what kept going wrong.]
+</Callout>
+
+## What I built
+
+- **One index, every source.** Code, docs, Jira, Confluence, Outline and GitHub are indexed on your machine, with a local embedding model and FAISS.
+- **Always current.** Git-based change tracking re-indexes only what moved.
+- **Answers with a ref.** A CLI and an MCP server return the exact chunk, so an agent opens one file instead of forty.
+
+## How it works
+
+Code is split along its syntax tree with tree-sitter, documents with Docling. Queries run semantic retrieval with optional reranking, and two structural tools answer “what touches what”.
+
+```bash
+$ uv tool install indexed-sh
+$ indexed index create files --collection my-project --path ./src
+$ indexed index search "where do we refresh tokens"
+```
+
+## Decisions
+
+- **Vector search first.** The graph only provides pre-computed orientation, not the main retrieval path.
+- **Local by default.** A local embedding model and FAISS, so nothing leaves the machine.
+- **Scope per request.** MCP roots and a committed indexed.toml let one server serve several repos correctly.
+- **Installers over docs.** One command wires it into Claude Code, Codex or OpenCode.
+
+## What I learned
+
+[Two or three paragraphs in your voice: what building this taught you about retrieval, agents, or working as a PM who builds.]
+
+## What’s next
+
+Finish the move to LlamaIndex v2, split the docs into a Guide and a Reference, then graph-aware retrieval across sources.
