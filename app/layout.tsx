@@ -30,13 +30,13 @@ export const metadata: Metadata = {
   keywords: [
     'Lennard Zündorf',
     'Product Manager',
+    'Fullstack Product Manager',
     'Software Engineer',
-    'Fullstack Developer',
-    'Berlin',
-    'CHECK24',
-    'Portfolio',
-    'Product Management',
-    'Web Development'
+    'Stockholm',
+    'DIB Travel',
+    'Developer Tooling',
+    'Agentic AI',
+    'Portfolio'
   ],
   authors: [{ name: 'Lennard Zündorf', url: siteMetadata.siteUrl }],
   creator: 'Lennard Zündorf',
@@ -96,11 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <Provider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange>
           <Nav />
-          <main
-            className={cn(
-              'container mx-auto flex items-center justify-center w-full md:w-9/12 min-h-screen py-8'
-            )}
-          >
+          <main className={cn('mx-auto flex w-full max-w-5xl flex-col px-4 pb-8 pt-0')}>
             {children}
           </main>
           <Footer />

@@ -1,23 +1,52 @@
-# intro v2
+# intro
 
-#### Intro V2 is the next generation of my personal website, merging my personal website and portfolio page.
+My personal site and portfolio: **https://zuendorf.me**.
 
-#### Build using Next.js 13 and shadcn/ui components (powered by tailwindcss and radix primitives). Uses a completely custom layout using Contentlayer for mdx based content.
+A single page — hero, about, experience, selected work, contact — plus the legal
+page, in a neobrutalist skin: hard 2px borders, offset shadows, bold type, one loud
+accent. The header carries a pixel-grid animation (canvas, ~30fps, disabled under
+`prefers-reduced-motion`).
 
-## 🏗️ Tech Stack:
+## Stack
 
-**Languages:** Typescript, Javascript, CSS, MDX
+- Next.js 16.5 (app router, Turbopack) · React 19.3
+- Tailwind CSS 4.3 with design tokens only — no component theme package
+- shadcn-style primitives on Radix (`button`, `card`, `badge`, `accordion`,
+  `dropdown-menu`, `separator`, `tabs`), styled from the neobrutalism token set
+- next-themes for light/dark, deployed on Vercel
 
-**Frameworks:** Next.js, TailwindCSS, Contentlayer
+## Content lives in `data/`
 
-**Hosting:** Vercel
+| File               | What it holds                              |
+| ------------------ | ------------------------------------------ |
+| `data/site.ts`     | site metadata, nav items, external links   |
+| `data/about.ts`    | intro copy, skills, experience, tech stack |
+| `data/projects.ts` | the selected-work cards                    |
 
-## 🗳️ Status (Main):
+Editing a job, project or link is a change to those files and nothing else.
 
-[![Check NextJs build](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml/badge.svg)](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml)
+## Local development
 
-## 👨‍💻 Author and Credits:
+```bash
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm lint
+pnpm run format:check
+pnpm build
+```
 
-**Author:** [@LennardZuendorf](https://github.com/LennardZuendorf)
+`pnpm build` plus a look at the rendered page is the bar for every change; CI runs
+lint, format check and build on push and PR.
 
-Based on [shadcn/ui](https://ui.shadcn.com) from [@shadcn](https://twitter.com/shadcn)
+## Structure
+
+```
+app/         routes: / (page.tsx), /legal, 404, sitemap, robots, manifest, OG images
+components/  nav, footer, pixel-grid, experience accordion, project card, ui/*
+data/        all site content
+public/      fonts and images
+```
+
+## Author
+
+Lennard Zündorf — [zuendorf.me](https://zuendorf.me) · [GitHub](https://github.com/LennardZuendorf)

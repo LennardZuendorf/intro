@@ -1,10 +1,10 @@
 import * as React from 'react';
 import type { Metadata } from 'next';
+import { ArrowLeft } from 'lucide-react';
 import { H4, Muted, M } from '@/components/ui/typography';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { IconButton } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { RxArrowLeft } from 'react-icons/rx';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
@@ -15,31 +15,26 @@ export const metadata: Metadata = {
   }
 };
 
-export default function Home() {
+export default function NotFound() {
   return (
-    <section className='flex flex-col items-center gap-2 sm:gap-4 lg:gap-8 py-4 h-full w-full'>
-      <div>
-        <Card className='border-0'>
-          <CardHeader className='justify-end'>
-            <Muted>404</Muted>
-          </CardHeader>
-          <CardContent className='justify-start'>
-            <H4>Page Not Found</H4>
-            <M>The page your requested could not be found...</M>
-          </CardContent>
-          <CardFooter>
+    <section className='flex w-full flex-col items-start py-16'>
+      <Card className='w-full max-w-md'>
+        <CardHeader>
+          <Muted className='font-mono uppercase tracking-widest'>404</Muted>
+          <H4>Page not found</H4>
+        </CardHeader>
+        <CardContent>
+          <M>The page you requested could not be found.</M>
+        </CardContent>
+        <CardFooter>
+          <Button asChild variant='neutral'>
             <Link href='/'>
-              <IconButton
-                variant='outline'
-                icon={<RxArrowLeft className='w-4 h-4' />}
-                animationType='scale'
-              >
-                <span className='ml-2'>Return Home</span>
-              </IconButton>
+              <ArrowLeft className='h-4 w-4' aria-hidden='true' />
+              <span>Return home</span>
             </Link>
-          </CardFooter>
-        </Card>
-      </div>
+          </Button>
+        </CardFooter>
+      </Card>
     </section>
   );
 }

@@ -1,34 +1,29 @@
-export type CalloutData = typeof calloutData;
+export type AboutData = typeof aboutData;
 
-export const calloutData = {
-  introCallout: "Hi! I'm Lennard!",
-  secondCallout: 'I',
-  skills: [
-    'Product Management',
-    'Software Engineering',
-    'Digital Innovation',
-    'Machine Learning',
-    'Data Science',
-    'Scrum & Kanban',
-    'Software Architecture',
-    'Product Strategy'
-  ],
-  tech: ['Python', 'Java', 'Typescript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'AWS'],
-  focusProject: {
-    desc: 'tempus productivity',
-    link: '/tempus',
-    category: 'Fullstack Product',
-    text: 'a time based ToDo App inspired by GTD and Pomodoro.'
-  },
-  focusJob: {
-    desc: 'Senior Product Manager',
-    link: '/about#work-experiences',
-    text: 'a Senior Product Manager at CHECK24 Flug in Berlin, where I focus on payment topics.',
-    category: 'Product Management'
-  },
-  news: '',
-  spotify: 'https://open.spotify.com/playlist/4yJfh8Pp3A5qdYuzKmQZlV?si=1723654c72014989'
+export const aboutData = {
+  intro: "Hi! I'm Lennard!",
+  headline: 'Fullstack Product Manager',
+  tagline:
+    'I turn user needs into real products and features that just work - along the entire product development lifecycle.',
+  about: [
+    'I am a fullstack product manager: I take a problem from research through spec, build and launch, and I still write the code when that is the fastest way to learn what is true.',
+    'Day to day I build product at DIB Travel, a business travel platform in Stockholm. Before that I owned payment and backend products at CHECK24 Flug in Berlin, and started out in innovation management at the Hypoport group.',
+    'On the side I build developer tools — local-first search for coding agents, a spec-driven workflow kit, a Markdown task manager agents can work out of. Most of them are open source, all of them are in the projects below.'
+  ]
 };
+
+export type SkillsData = typeof skillsData;
+
+export const skillsData = [
+  'Product Management',
+  'Product Strategy',
+  'Software Engineering',
+  'Payments',
+  'Developer Tooling',
+  'Agentic AI',
+  'Machine Learning',
+  'Digital Innovation'
+];
 
 interface Role {
   title: string;
@@ -46,7 +41,22 @@ interface Experience {
 }
 
 export type ExperienceData = typeof experienceData;
+
 export const experienceData: Experience[] = [
+  {
+    company: 'DIB Travel',
+    location: 'Stockholm, Sweden',
+    url: 'https://dibtravel.com',
+    desc: 'DIB Travel is a digital travel agency for businesses: book flights, hotels and rail, manage travel policies and approvals, and reach a travel agent around the clock.',
+    roles: [
+      {
+        title: 'Product Manager',
+        range: '2026 - present',
+        text: ['Product management for a Nordic-focused business travel platform.'],
+        skills: ['Product Management', 'B2B SaaS', 'Travel Tech']
+      }
+    ]
+  },
   {
     company: 'CHECK24 - Flug',
     location: 'Berlin, Germany',
@@ -55,7 +65,7 @@ export const experienceData: Experience[] = [
     roles: [
       {
         title: 'Senior Product Manager Payment | Backend',
-        range: 'April 2025 - ...',
+        range: 'April 2025 - 2026',
         text: [
           'Driving the product strategy and development for payment and backend systems.',
           'Leading cross-functional teams to deliver high-impact payment features and architectural improvements.',
@@ -119,7 +129,7 @@ export const experienceData: Experience[] = [
     roles: [
       {
         title: 'Product Strategy Intern',
-        range: 'August 2022 - Februar 2023',
+        range: 'August 2022 - February 2023',
         text: [
           'Supported product management of a subsidiaries new software development project.',
           'Led product analysis for the next software generation.',
@@ -171,70 +181,17 @@ export const experienceData: Experience[] = [
   }
 ];
 
-export type techStackData = typeof techStackData;
+export type TechStackData = typeof techStackData;
+
 export const techStackData = [
-  {
-    name: 'Java',
-    icon: 'java',
-    link: 'https://www.java.com/en/'
-  },
-  {
-    name: 'Python',
-    icon: 'python',
-    link: 'https://www.python.org/'
-  },
-  {
-    name: 'Typescript',
-    icon: 'typescript',
-    link: 'https://www.typescriptlang.org/'
-  },
-  {
-    name: 'Spring Boot',
-    icon: 'springboot',
-    link: 'https://spring.io/projects/spring-boot'
-  },
-  {
-    name: 'React.js',
-    icon: 'reactjs',
-    link: 'https://reactjs.org/'
-  },
-  {
-    name: 'Huggingface Ecosystem',
-    icon: 'huggingface',
-    link: 'https://huggingface.co/'
-  },
-  {
-    name: 'PostgreSQL',
-    icon: 'postgresql',
-    link: 'https://www.postgresql.org/'
-  },
-  {
-    name: 'AWS',
-    icon: 'aws',
-    link: 'https://aws.amazon.com/'
-  },
-  {
-    name: 'Docker',
-    icon: 'docker',
-    link: 'https://www.docker.com/'
-  },
-  {
-    name: 'IntelliJ',
-    icon: 'intellij',
-    link: 'https://www.jetbrains.com/idea/'
-  },
-  {
-    name: 'Jira',
-    icon: 'jira',
-    link: 'https://www.atlassian.com/software/jira'
-  },
-  {
-    name: 'Figma',
-    icon: 'figma',
-    link: 'https://www.figma.com/'
-  }
+  { name: 'TypeScript', link: 'https://www.typescriptlang.org/' },
+  { name: 'Rust', link: 'https://www.rust-lang.org/' },
+  { name: 'Python', link: 'https://www.python.org/' },
+  { name: 'React / Next.js', link: 'https://nextjs.org/' },
+  { name: 'Java / Spring Boot', link: 'https://spring.io/projects/spring-boot' },
+  { name: 'PostgreSQL', link: 'https://www.postgresql.org/' },
+  { name: 'MCP', link: 'https://modelcontextprotocol.io/' },
+  { name: 'AWS', link: 'https://aws.amazon.com/' },
+  { name: 'Docker', link: 'https://www.docker.com/' },
+  { name: 'Figma', link: 'https://www.figma.com/' }
 ];
-
-export type softSkillsData = typeof softSkillsData;
-
-export const softSkillsData = {};
