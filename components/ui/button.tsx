@@ -5,24 +5,24 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:scale-105 active:scale-95',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-base border-2 border-border text-sm font-base transition-all [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/80 hover:shadow-lg',
-        destructive:
-          'bg-destructive text-destructive-foreground hover:bg-destructive/80 hover:shadow-lg',
+        default:
+          'bg-main text-main-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none',
+        neutral:
+          'bg-secondary-background text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none',
         outline:
-          'border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-accent-foreground/20 hover:shadow-md',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70 hover:shadow-md',
-        ghost: 'hover:bg-accent hover:text-accent-foreground hover:shadow-sm',
-        link: 'text-primary underline-offset-4 hover:underline hover:text-primary/80'
+          'bg-transparent text-foreground shadow-shadow hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none',
+        ghost: 'border-transparent bg-transparent hover:bg-main/20',
+        link: 'border-transparent bg-transparent text-foreground underline-offset-4 hover:underline'
       },
       size: {
         default: 'h-10 px-4 py-2',
-        sm: 'h-9 rounded-md px-3',
-        lg: 'h-11 rounded-md px-8',
-        icon: 'h-10 w-10'
+        sm: 'h-9 px-3',
+        lg: 'h-12 px-6 text-base',
+        icon: 'h-10 w-10 p-0'
       }
     },
     defaultVariants: {
@@ -47,31 +47,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = 'Button';
 
-// Wrapper for icon buttons with animated icons
-export interface IconButtonProps extends ButtonProps {
-  icon: React.ReactNode;
-  animationType?: 'rotate' | 'bounce' | 'scale' | 'none';
-}
-
-const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
-  ({ icon, animationType = 'scale', className, children, ...props }, ref) => {
-    const iconAnimationClass = {
-      rotate: 'group-hover:rotate-12 transition-transform duration-200',
-      bounce: 'group-hover:animate-bounce',
-      scale: 'group-hover:scale-110 transition-transform duration-200',
-      none: ''
-    }[animationType];
-
-    return (
-      <Button className={cn('group', className)} ref={ref} {...props}>
-        <span className={cn('inline-flex items-center justify-center', iconAnimationClass)}>
-          {icon}
-        </span>
-        {children}
-      </Button>
-    );
-  }
-);
-IconButton.displayName = 'IconButton';
-
-export { Button, IconButton, buttonVariants };
+export { Button, buttonVariants };

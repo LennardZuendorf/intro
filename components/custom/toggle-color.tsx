@@ -2,15 +2,22 @@
 
 import * as React from 'react';
 import { useTheme } from 'next-themes';
-import { IoSunny, IoMoon } from 'react-icons/io5';
-import { S } from '@/components/ui/typography';
+import { Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
+
+const options = [
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'system', label: 'System' }
+];
 
 export function ToggleColor() {
   const { setTheme } = useTheme();
@@ -18,22 +25,21 @@ export function ToggleColor() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant='outline' size='icon'>
-          <IoSunny className='h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0' />
-          <IoMoon className='absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100' />
-          <span className='sr-only'>Toggle theme</span>
+        <Button variant='neutral' size='icon' aria-label='Toggle theme'>
+          {/* swapped by the .dark class, so there is nothing to hydrate */}
+          <Sun className='h-4 w-4 dark:hidden' aria-hidden='true' />
+          <Moon className='hidden h-4 w-4 dark:block' aria-hidden='true' />
         </Button>
       </DropdownMenuTrigger>
+
       <DropdownMenuContent align='end'>
-        <DropdownMenuItem onClick={() => setTheme('light')}>
-          <S>Light</S>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
-          <S>Dark</S>
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
-          <S>System</S>
-        </DropdownMenuItem>
+        <DropdownMenuLabel>Theme</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {options.map((option) => (
+          <DropdownMenuItem key={option.value} onClick={() => setTheme(option.value)}>
+            {option.label}
+          </DropdownMenuItem>
+        ))}
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <Provider attribute='class' defaultTheme='system' enableSystem disableTransitionOnChange>
           <Nav />
-          <main className={cn('container mx-auto flex w-full max-w-5xl flex-col px-4 pb-8 pt-4')}>
+          <main className={cn('mx-auto flex w-full max-w-5xl flex-col px-4 pb-8 pt-0')}>
             {children}
           </main>
           <Footer />

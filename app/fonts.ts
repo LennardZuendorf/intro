@@ -2,10 +2,10 @@ import { Lato } from 'next/font/google';
 import localFont from 'next/font/local';
 
 export const lato = Lato({
-  weight: ['100', '300', '400', '700', '900'],
+  weight: ['400', '700', '900'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-sans'
+  variable: '--font-lato'
 });
 
 export const spartan = localFont({
@@ -18,5 +18,5 @@ export const spartan = localFont({
 export const roboto_mono = localFont({
   src: '../public/fonts/roboto_mono.ttf',
   display: 'swap',
-  variable: '--font-mono'
+  variable: '--font-roboto-mono'
 });

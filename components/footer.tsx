@@ -12,43 +12,35 @@ interface FooterProps {
   className?: string;
 }
 
+const links = [
+  { label: 'Mail', href: siteConfig.links.mail },
+  { label: 'LinkedIn', href: siteConfig.links.linkedin },
+  { label: 'GitHub', href: siteConfig.links.github }
+];
+
 export const Footer: React.FC<FooterProps> = ({ className = '' }) => {
   return (
-    <footer className={cn('flex flex-col items-center pt-4 w-full pb-4', className)}>
-      <div className='container flex flex-row items-center justify-between gap-4 px-4 sm:px-6 xl:px-8 2xl:max-w-screen-xl'>
-        <div className='flex items-start gap-x-2 sm:gap-x-4'>
-          <Link href={siteConfig.links.mail}>
-            <Button
-              variant='link'
-              size='icon'
-              className={cn('justify-center items-center h-auto p-0')}
-            >
-              <h4 className='text-xs sm:text-sm'>Mail</h4>
-            </Button>
-          </Link>
-          <Link href={siteConfig.links.linkedin}>
-            <Button variant='link' size='icon' className='justify-center items-center h-auto p-0'>
-              <h4 className='text-xs sm:text-sm'>LinkedIn</h4>
-            </Button>
-          </Link>
-          <Link href={siteConfig.links.github}>
-            <Button variant='link' size='icon' className='justify-center items-center h-auto p-0'>
-              <h4 className='text-xs sm:text-sm'>Github</h4>
-            </Button>
-          </Link>
+    <footer className={cn('mt-8 w-full border-t-2 border-border bg-background', className)}>
+      <div className='mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between'>
+        <div className='flex flex-wrap items-center gap-2'>
+          {links.map((link) => (
+            <Link key={link.label} href={link.href} target='_blank' rel='noopener noreferrer'>
+              <Button variant='neutral' size='sm' className='px-3 py-1'>
+                {link.label}
+              </Button>
+            </Link>
+          ))}
         </div>
-      </div>
-      <Separator className='my-4' />
-      <div>
-        <div className='flex items-center gap-x-2 text-sm'>
-          <div>{`© ${new Date().getFullYear()} Lennard Zündorf`}</div>
-          <div>{` | `}</div>
 
-          <Link href='/legal'>
-            <h4 className='text-sm font-medium leading-none hover:underline'>legal</h4>
+        <div className='flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-widest text-muted-foreground'>
+          <span>{`© ${new Date().getFullYear()} Lennard Zündorf`}</span>
+          <span aria-hidden='true'>/</span>
+          <Link href='/legal' className='underline underline-offset-4 hover:text-foreground'>
+            legal
           </Link>
         </div>
       </div>
+      <Separator className='h-0.5' />
     </footer>
   );
 };
