@@ -72,7 +72,9 @@ export { slugify };
 /** Plain-data view of a project, safe to hand to client components. */
 export type ProjectSummary = Omit<Project, 'Body' | 'headings'> & { linkable: boolean };
 
-export const isDev = () => process.env.NODE_ENV !== 'production';
+/** Unpublished projects are visible in dev and on Vercel preview deployments, never in production. */
+export const isDev = () =>
+  process.env.NODE_ENV !== 'production' || process.env.VERCEL_ENV === 'preview';
 
 export const toSummary = (project: Project): ProjectSummary => {
   const { Body, headings, ...rest } = project;

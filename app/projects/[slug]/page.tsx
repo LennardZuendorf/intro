@@ -13,7 +13,7 @@ export async function generateStaticParams(): Promise<Params[]> {
   return (await getAllProjects()).filter((p) => p.published).map((p) => ({ slug: p.slug }));
 }
 
-/** A project page is on when `published` is true. Unpublished pages preview in `next dev` only. */
+/** A project page is on when `published` is true. Unpublished pages preview in `next dev` and on Vercel previews. */
 async function find(slug: string) {
   if (!allSlugs().includes(slug)) return null;
   const project = await loadProject(slug);
