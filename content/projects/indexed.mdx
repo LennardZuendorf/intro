@@ -4,16 +4,16 @@ export const frontmatter = {
   tagline: 'A local index over code, docs and tickets, served to coding agents over MCP.',
   highlights: [
     'One index over code, docs, Jira, Confluence, Outline and GitHub',
-    'Git-based tracking re-indexes only what moved',
-    'Answers come with a ref, so an agent opens one file instead of forty'
+    'Incremental, git-tracked updates and an opt-in file watcher',
+    'Every hit carries a ref an agent can expand into nearby context'
   ],
-  stack: 'Python · LlamaIndex · FAISS · FastMCP',
+  stack: 'Python · FAISS · LlamaIndex · Docling · tree-sitter · FastMCP',
   since: '2025',
   status: 'Alpha, v0.0.11',
   kind: 'alpha · v0.0.11',
-  tags: ['python', 'mcp'],
+  tags: ['python', 'mcp', 'search'],
   role: 'Solo: product, design, build',
-  worksWith: 'Claude Code, Codex, OpenCode, any MCP client',
+  worksWith: 'Claude Code, Codex, OpenCode, Cursor, any MCP client',
   lede: 'A local semantic index over code, docs, issues and wikis, served to coding agents over MCP.',
   tile: 'indexed',
   site: 'https://indexed.sh',
@@ -25,39 +25,56 @@ export const frontmatter = {
 
 ## The problem
 
-Coding agents find context with grep: open a file, read it, open the next. On a large repo that burns tokens, and the reason behind the code usually lives in a ticket or a wiki page the agent never sees.
+Coding agents find context with grep: search, open a file, read it, open the next. That is fine on a small repo. On a large one every file read costs tokens and every broad search eats context window. And the reason behind a piece of code usually sits in a ticket or a wiki page the agent never opens.
 
 <Callout tile='indexed' title='Why I built it'>
-  [Your story: the moment you needed this and what kept going wrong.]
+  No single source has the answer. Code does not explain why a decision was made, a Jira ticket does
+  not show what shipped, and git history does not say whether something is still true. I wanted one
+  local index per project that an agent can query once, with evidence from all of those sources in
+  the same result list.
 </Callout>
 
 ## What I built
 
-- **One index, every source.** Code, docs, Jira, Confluence, Outline and GitHub are indexed on your machine, with a local embedding model and FAISS.
-- **Always current.** Git-based change tracking re-indexes only what moved.
-- **Answers with a ref.** A CLI and an MCP server return the exact chunk, so an agent opens one file instead of forty.
+- **One index across sources.** Local files in 25+ formats, Jira and Confluence (Cloud and Server/Data Center), Outline, and GitHub issues, PR threads and Projects v2 boards. Embeddings come from a local model, sentence-transformers/all-MiniLM-L6-v2, and nothing is sent to a third party.
+- **One payload for people and agents.** `indexed index search --json` and the MCP tools `search` and `search_collection` return the same `indexed.search/1` object, grouped by document, with a locator per hit.
+- **Hits you can follow.** Each hit carries a `ref`. The `expand` command and MCP tool turn it into the match plus a bounded window of neighbouring chunks, and refuse a ref whose chunk no longer holds the text it was issued for.
+- **The same index in the editor.** `indexed lsp` serves it over the Language Server Protocol: symbol search, hover, go to definition, references and diagnostics in VS Code, Neovim, Zed and Helix.
+- **An index that stays current.** `indexed index update` re-indexes incrementally with git-based change tracking. `indexed index watch` refreshes a local-files collection in the foreground while you work, and the MCP server can run the same watcher behind an opt-in config switch.
+- **Installers for three agent hosts.** `indexed install` registers the MCP server, an `index-use` skill and a nudge hook for Claude Code, Codex or OpenCode, and `--remove` undoes exactly what it wrote.
 
 ## How it works
 
-Code is split along its syntax tree with tree-sitter, documents with Docling. Queries run semantic retrieval with optional reranking, and two structural tools answer “what touches what”.
+Every source goes through the same pipeline: read, convert, chunk, embed, index, persist. Code is chunked along its syntax tree with tree-sitter, and documents are converted with Docling. There are two engines. The original v1 engine stores vectors in FAISS and is still the default for new collections. The v2 engine is built on LlamaIndex and fuses dense retrieval with a BM25 list over the same chunks, with an optional cross-encoder reranker.
+
+A committed `indexed.toml` at the repository root lists which collections a project searches. The collections themselves live once in `~/.indexed`, so two clones of a repo read the same index instead of building it twice.
 
 ```bash
 $ uv tool install indexed-sh
+$ indexed init
 $ indexed index create files --collection my-project --path ./src
-$ indexed index search "where do we refresh tokens"
+$ indexed index search "your query" --json
+$ indexed install claude-code
 ```
 
 ## Decisions
 
-- **Vector search first.** The graph only provides pre-computed orientation, not the main retrieval path.
-- **Local by default.** A local embedding model and FAISS, so nothing leaves the machine.
-- **Scope per request.** MCP roots and a committed indexed.toml let one server serve several repos correctly.
-- **Installers over docs.** One command wires it into Claude Code, Codex or OpenCode.
+- **A second engine next to the first, not a rewrite.** The LlamaIndex engine runs beside the frozen v1 engine. Each collection's manifest decides which engine reads it, a conflicting engine flag on an existing collection fails loudly, and `indexed index migrate` moves a collection to v2 with a backup and a rollback.
+- **No FAISS in v2.** LlamaIndex's FAISS integration lacks delete and filters, so v2 uses LlamaIndex's own vector store and records the store per collection.
+- **Local only, for now.** Remote embedding providers and Qdrant were scoped out of the v2 work. No API keys are needed to index or search.
+- **Hybrid as the default ranking, measured first.** On a held-out set of 27 cases across issues, wiki pages and code, hybrid ranking matched the cross-encoder's MRR of 0.955 at 159 ms p50 instead of 2,259 ms, with no unanswerable leak. Reranking stays opt-in.
+- **Scope per request.** One MCP server can serve several agents in different repos. Scope comes from the client's MCP roots ahead of the default the installer writes, and a request that cannot be placed fails with a named error instead of searching everything.
+- **Installers edit text, not parsed config.** Codex's `config.toml` and OpenCode's JSONC are edited as text, so comments and formatting survive, and `--remove` restores the file byte for byte. The hooks only add context and never approve or block a tool call.
+- **Vector search first, graph second.** The planned knowledge graph adds structural edges alongside vector search. It does not replace it.
 
 ## What I learned
 
-[Two or three paragraphs in your voice: what building this taught you about retrieval, agents, or working as a PM who builds.]
+Most of the lessons in the repo are about retrieval details that only showed up on a real corpus. On a scope made of a wiki, the issue list and the repo itself, a three-line comment separator inside a test file came back as the top hit at relevance 0.6857, above every wiki paragraph. The chunker had emitted it as its own chunk. 220 of 9,108 code chunks were comment-only. Folding those fragments into the chunk they introduce fixed the result without touching a threshold.
+
+Latency was the second surprise. Benchmarks that looped inside one process measured searches around 100 ms. The CLI starts a new process each time, and its first search took 2.8 s on a warm cache and 16.4 s on a cold one, almost all of it one import. A number is only useful once you know which process model it was measured in.
+
+Score floors turned out to be harder than they look. On the mixed-source eval set, the local model scored an unrelated SAML question at 0.49 and a correct code answer at 0.51. No cosine cut-off separates those two, so the eval report now states what the floor costs in recall instead of treating abstention as free.
 
 ## What’s next
 
-Finish the move to LlamaIndex v2, split the docs into a Guide and a Reference, then graph-aware retrieval across sources.
+The roadmap is six readiness milestones. Shared project workspaces are partly shipped: the collection registry, `indexed.toml` selection and migration are on main, and the two-clone acceptance run is still open. Next is merged project search, one ranked list of issues, wiki pages and code for a single question. After that come git history as a searchable source and a code graph with bounded traversal, alongside installers for the remaining three of six agent clients. The longer direction is one merged index per project, with structural edges such as a PR closing an issue or a commit touching a file, and retrieval that can follow them.
