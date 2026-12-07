@@ -7,28 +7,28 @@ export const site = {
   location: 'Stockholm',
   title: 'Lennard Zündorf — Product manager who builds',
   description:
-    'Personal site of Lennard Zündorf: product manager in Stockholm, building products end to end and developer tools on the side.'
+    'Personal site of Lennard Zündorf, a product manager in Stockholm. Day job at DIB Travel, developer tools on the side.'
 };
 
 export const home = {
   // Role line under the name: "Product manager who {phrase}". Drafts, edit freely.
-  typing: ['builds', 'writes it down', 'ships', 'opens the editor'],
+  typing: ['builds', 'writes things down', 'ships', 'still opens the editor'],
   intro:
-    'I turn user needs into products that just work — from the first conversation to the last commit. Most days that means product at DIB Travel. Most evenings it means small tools for thinking, notes and coding with agents.',
-  status: 'Stockholm · currently building product at DIB Travel',
+    'I’m the first product manager at DIB Travel in Stockholm. Outside of work I build small tools, mostly for my notes and for coding with agents.',
+  status: 'Stockholm · product at DIB Travel',
   about: [
-    'I joined DIB Travel in 2025 as its first product manager and moved from Berlin to Stockholm for it. I sit between ~15 engineers and the people who book trips, and I still like being the one who opens the editor.',
+    'I joined DIB Travel in 2025 as its first product manager and moved from Berlin to Stockholm for the job. I work with about 15 engineers and with the people who actually book the trips. I still like opening the editor myself.',
     '[A line about life outside work — cooking, the city, whatever you want people to know first.]'
   ],
   beliefs: [
-    'Process first, automation second. A tool only helps once the workflow is clear.',
-    'Writing is thinking. Notes are where decisions actually get made.',
-    'Small tools that compose beat big ones that don’t.'
+    'Sort out the process before you automate it. A tool won’t fix a workflow nobody understands yet.',
+    'I write things down to figure out what I think. Most of my decisions get made in my notes.',
+    'I’d rather have a few small tools that work together than one big one that does everything.'
   ],
   now: [
-    'Shaping flights and NDC at DIB Travel',
+    'Working on flights and NDC at DIB Travel',
     'Rebuilding my notes around agents (Shards)',
-    'Moving my agent setup to OpenCode'
+    'Moving my agent setup over to OpenCode'
   ],
   ticker: [
     'Shipyard',
@@ -43,16 +43,16 @@ export const home = {
     {
       dates: '2025 – now',
       role: 'Product Manager, DIB Travel',
-      line: 'First PM. B2B corporate travel, Stockholm.'
+      line: 'First PM. B2B corporate travel in Stockholm.'
     },
     {
       dates: '2023 – [YYYY]',
       role: 'Product Manager Payment, CHECK24 Flug',
-      line: 'Payments and backend for flights. Berlin.'
+      line: 'Payments and backend for flights, in Berlin.'
     },
     { dates: '[YYYY]', role: '[Earlier role or studies]', line: '' }
   ],
-  contact: 'Happy to talk product, agent tooling or how airlines sell seats.'
+  contact: 'Write me if you want to talk about product, agent tooling or how airlines sell seats.'
 };
 
 export const navLinks = [
