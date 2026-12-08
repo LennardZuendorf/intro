@@ -37,7 +37,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <NextThemesProvider attribute='class' defaultTheme='light' enableSystem={false}>
+    <NextThemesProvider attribute='class' defaultTheme='system' enableSystem>
       <PaletteContext.Provider value={{ palette, setPalette }}>{children}</PaletteContext.Provider>
     </NextThemesProvider>
   );
