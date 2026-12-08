@@ -89,11 +89,14 @@ export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number
 export function ProjectTile({
   tile,
   className,
-  style
+  style,
+  wide
 }: {
   tile: TileKind;
   className?: string;
   style?: React.CSSProperties;
+  /** banner proportions (4:1): one-line headline */
+  wide?: boolean;
 }) {
   if (tile === 'indexed')
     return (
@@ -149,15 +152,18 @@ export function ProjectTile({
     );
   if (tile === 'ship')
     return (
-      <div className={cn('tile t-ship', className)} style={style} aria-hidden='true'>
+      <div
+        className={cn('tile t-ship', wide && 'wide', className)}
+        style={style}
+        aria-hidden='true'
+      >
         <div className='t-in'>
           <span className='b'>
             <ShipMark size={24} />
             shiplog
           </span>
           <h4>
-            Your roadmap,
-            <br />
+            Your roadmap,{wide ? ' ' : <br />}
             from <em>GitHub.</em>
           </h4>
           <span className='f'>issues → roadmap · changelog · embed</span>
@@ -171,6 +177,29 @@ export function ProjectTile({
         <span className='w'>shards</span>
         <span className='s'>app · cli · mcp</span>
       </div>
+    </div>
+  );
+}
+
+const BANNERS: Partial<Record<TileKind, { src: string; alt: string }>> = {
+  indexed: { src: '/img/projects/indexed.png', alt: 'indexed: context for coding agents' },
+  'vibe-kit': { src: '/img/projects/vibe-kit.png', alt: 'Vibe Kit: vibe coding with structure' },
+  shards: { src: '/img/projects/shards.png', alt: 'shards: tasks for humans and agents' }
+};
+
+/** Wide project banner: the project's own header image, or the CSS tile where none exists. */
+export function ProjectBanner({ tile }: { tile: TileKind }) {
+  const banner = BANNERS[tile];
+  const frame = 'relative w-full aspect-[4/1] max-[619px]:aspect-[2/1]';
+  if (!banner) return <ProjectTile tile={tile} wide className={frame} style={{ fontSize: 10 }} />;
+  return (
+    <div className={frame}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={banner.src}
+        alt={banner.alt}
+        className='absolute inset-0 size-full object-cover object-center'
+      />
     </div>
   );
 }

@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LOCALES, getUI, isLocale, localHref, type Locale } from '@/lib/i18n';
-import { ProjectMark, ProjectTile } from '@/components/project-tile';
+import { Toc } from '@/components/toc';
+import { Tag } from '@/components/tag';
+import { ProjectBanner, ProjectMark } from '@/components/project-tile';
 import { Button } from '@/components/ui/button';
 import { allSlugs, getAllProjects, isDev, loadProject } from '@/lib/projects';
 import { site } from '@/content/home';
@@ -73,6 +75,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <span className='tag'>{ui.project.indie}</span>
           <span className='tag'>{project.kind}</span>
           <span className='tag'>{project.since}–</span>
+          {project.tags.map((t) => (
+            <Tag key={t} id={t} />
+          ))}
         </div>
         <h1
           className='ld m-0 text-[48px] leading-none font-semibold tracking-[-0.035em] max-[619px]:text-[40px]'
@@ -106,13 +111,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       </header>
 
       <figure className='m-0'>
-        {/* the only figure with a shadow: the hero banner, kept compact */}
-        <div className='max-w-[560px] overflow-hidden rounded-xl border-2 border-border shadow-lg'>
-          <ProjectTile
-            tile={project.tile}
-            className='w-full'
-            style={{ aspectRatio: '16 / 9', fontSize: 10 }}
-          />
+        {/* the only figure with a shadow: the full-width banner */}
+        <div className='overflow-hidden rounded-xl border-2 border-border shadow-lg'>
+          <ProjectBanner tile={project.tile} />
         </div>
       </figure>
 
@@ -140,18 +141,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               {project.site ? <a href={project.site}>{new URL(project.site).host}</a> : null}
             </div>
           </div>
-          <nav aria-label={ui.aria.onThisPage} className='flex flex-col'>
-            <span className='mono-label pb-1.5'>{ui.project.onThisPage}</span>
-            {project.headings.map((h) => (
-              <a
-                key={h.id}
-                href={`#${h.id}`}
-                className='py-[5px] text-sm text-muted-foreground no-underline hover:text-foreground'
-              >
-                {h.label}
-              </a>
-            ))}
-          </nav>
+          <Toc title={ui.project.onThisPage} items={project.headings} />
         </aside>
       </div>
 

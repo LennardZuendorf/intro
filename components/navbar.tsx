@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Moon, Sun } from 'lucide-react';
+import { Moon, Palette, Sun } from 'lucide-react';
 import { useCommandMenu } from '@/components/command-menu';
 import { useLocale } from '@/components/locale-provider';
 import { GithubIcon, LinkedinIcon } from '@/components/icons';
@@ -15,7 +15,7 @@ import { site } from '@/content/home';
 import { cn } from '@/lib/utils';
 
 const ib =
-  'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground no-underline hover:bg-muted hover:text-foreground max-[619px]:size-8';
+  'inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-muted-foreground no-underline hover:bg-muted hover:text-foreground max-[619px]:size-11';
 
 /**
  * Floating navbar: sticky 16px from the top, fixed 12px from the bottom on phones.
@@ -29,7 +29,7 @@ export function Navbar({
   const pathname = stripLocale(usePathname());
   const { ui, href } = useLocale();
   const onProject = pathname.startsWith('/projects/');
-  const { setOpen } = useCommandMenu();
+  const { setOpen, openAt } = useCommandMenu();
   const { resolvedTheme, setTheme } = useTheme();
 
   // sliding highlight under the hovered link
@@ -68,7 +68,7 @@ export function Navbar({
     <header className='pointer-events-none sticky top-4 z-30 flex h-0 items-start justify-center px-3 max-[619px]:fixed max-[619px]:h-auto max-[619px]:top-auto max-[619px]:right-0 max-[619px]:bottom-3 max-[619px]:left-0'>
       <nav
         aria-label={ui.aria.main}
-        className='ld pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-xl border-2 border-border bg-card p-1 shadow-sm max-[619px]:gap-0.5 max-[619px]:p-[3px] max-[619px]:whitespace-nowrap'
+        className='ld pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-xl border-2 border-border bg-card p-1 shadow-sm max-[619px]:gap-0.5 max-[619px]:p-1 max-[619px]:whitespace-nowrap'
         style={{ ['--d' as string]: '.05s' }}
       >
         {onProject ? (
@@ -110,7 +110,7 @@ export function Navbar({
           type='button'
           onClick={() => setOpen(true)}
           aria-label={ui.menu.open}
-          className='mx-0.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border-2 border-border bg-background px-2.5 font-mono text-xs hover:bg-muted max-[619px]:h-7'
+          className='mx-0.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border-2 border-border bg-background px-2.5 font-mono text-xs hover:bg-muted max-[619px]:h-11 max-[619px]:px-4 max-[619px]:text-sm'
         >
           <span className='max-[619px]:hidden'>⌘K</span>
           <span className='hidden max-[619px]:inline'>{ui.menu.button}</span>
@@ -122,7 +122,7 @@ export function Navbar({
           target='_blank'
           rel='noopener noreferrer'
         >
-          <GithubIcon />
+          <GithubIcon size={18} />
         </a>
         <a
           className={ib}
@@ -131,17 +131,25 @@ export function Navbar({
           target='_blank'
           rel='noopener noreferrer'
         >
-          <LinkedinIcon />
+          <LinkedinIcon size={18} />
         </a>
 
+        <button
+          type='button'
+          className={cn(ib, 'hidden max-[619px]:inline-flex')}
+          aria-label={ui.menu.groups.palette}
+          onClick={() => openAt('palette')}
+        >
+          <Palette className='size-5' aria-hidden='true' />
+        </button>
         <button
           type='button'
           className={ib}
           aria-label={ui.aria.theme}
           onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
         >
-          <Sun className='hidden size-4 dark:block' aria-hidden='true' />
-          <Moon className='size-4 dark:hidden' aria-hidden='true' />
+          <Sun className='hidden size-4 max-[619px]:size-5 dark:block' aria-hidden='true' />
+          <Moon className='size-4 max-[619px]:size-5 dark:hidden' aria-hidden='true' />
         </button>
         <span
           aria-hidden='true'

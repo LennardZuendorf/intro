@@ -99,8 +99,8 @@ export default async function RootLayout({
         <LocaleProvider lang={lang} ui={ui}>
           <Provider>
             <CommandMenuProvider projects={links}>
-              {/* 72px bottom padding on phones keeps the fixed navbar off the footer */}
-              <div className='relative flex min-h-screen flex-col max-[619px]:pb-[72px]'>
+              {/* 92px bottom padding on phones keeps the fixed navbar off the footer */}
+              <div className='relative flex min-h-screen flex-col max-[619px]:pb-[92px]'>
                 <Navbar projects={links} />
                 <div className='relative z-10 flex-1'>{children}</div>
                 <Footer />

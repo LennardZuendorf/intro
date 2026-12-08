@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
 import type { ProjectSummary } from '@/lib/projects';
 import { useLocale } from '@/components/locale-provider';
+import { Tag } from '@/components/tag';
 import { ProjectMark, ProjectTile } from '@/components/project-tile';
 import {
   Dialog,
@@ -64,9 +65,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
                 <span className='mt-auto flex flex-wrap items-center justify-between gap-1.5 pt-1'>
                   <span className='flex flex-wrap gap-[5px]'>
                     {p.tags.map((t) => (
-                      <span key={t} className='tag'>
-                        {t}
-                      </span>
+                      <Tag key={t} id={t} />
                     ))}
                   </span>
                   {p.linkable ? (

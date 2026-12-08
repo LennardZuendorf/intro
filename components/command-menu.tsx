@@ -27,8 +27,12 @@ type Item = {
   keywords?: string;
   run: () => void;
 };
-type Ctx = { open: boolean; setOpen: (v: boolean) => void };
-const MenuContext = React.createContext<Ctx>({ open: false, setOpen: () => {} });
+type Ctx = { open: boolean; setOpen: (v: boolean) => void; openAt: (page: Page) => void };
+const MenuContext = React.createContext<Ctx>({
+  open: false,
+  setOpen: () => {},
+  openAt: () => {}
+});
 export const useCommandMenu = () => React.useContext(MenuContext);
 
 type Link = { slug: string; name: string; linkable: boolean; tile: Frontmatter['tile'] };
@@ -42,22 +46,31 @@ export function CommandMenuProvider({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = React.useState(false);
+  const [page, setPage] = React.useState<Page>('root');
+
+  const openAt = React.useCallback((p: Page) => {
+    setPage(p);
+    setOpen(true);
+  }, []);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen((o) => !o);
+        if (open) {
+          setOpen(false);
+          setPage('root');
+        } else setOpen(true);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [open]);
 
   return (
-    <MenuContext.Provider value={{ open, setOpen }}>
+    <MenuContext.Provider value={{ open, setOpen, openAt }}>
       {children}
-      <Menu open={open} setOpen={setOpen} projects={projects} />
+      <Menu open={open} setOpen={setOpen} page={page} setPage={setPage} projects={projects} />
     </MenuContext.Provider>
   );
 }
@@ -65,10 +78,14 @@ export function CommandMenuProvider({
 function Menu({
   open,
   setOpen,
+  page,
+  setPage,
   projects
 }: {
   open: boolean;
   setOpen: (v: boolean) => void;
+  page: Page;
+  setPage: (p: Page) => void;
   projects: Link[];
 }) {
   const router = useRouter();
@@ -76,7 +93,6 @@ function Menu({
   const { ui, lang, href, otherHref } = useLocale();
   const { resolvedTheme, setTheme } = useTheme();
   const { palette, setPalette } = usePalette();
-  const [page, setPage] = React.useState<Page>('root');
   const [search, setSearch] = React.useState('');
 
   // "Go to" lists this page's sections: article headings on a project page, home sections elsewhere.

@@ -46,8 +46,17 @@ Die CLI parst einen Befehl, ruft eine Domänenfunktion auf, die direkt im Ordner
 
 Ein Agent arbeitet in einer Schleife, die er selbst begrenzt: `task next --claim` nimmt sich eine bereite Aufgabe, der Agent erledigt die Arbeit, und `task finish` hält ein Ergebnis für den nächsten Leser fest. Endet `task next` mit Exit-Code 3, ist die Queue leer. Wird eine wiederkehrende Aufgabe abgeschlossen, entsteht keine neue Datei. Stattdessen rückt `due` in derselben Datei auf den nächsten Termin.
 
+<ArticleTabs>
+<Tab label='Installieren'>
+
 ```bash
 brew install LennardZuendorf/tap/shards-cli      # shards + shards-mcp
+```
+
+</Tab>
+<Tab label='Agent-Schleife'>
+
+```bash
 shards init
 shards task new "Ship the rename" --priority high
 shards --owner comet task next --claim          # ready, unclaimed, due soonest
@@ -55,6 +64,9 @@ shards task finish t-H99K --outcome "Renamed; changelog updated"
 shards memory new "operator prefers terse output" --kind preference --importance 4
 shards search terse
 ```
+
+</Tab>
+</ArticleTabs>
 
 ## Entscheidungen
 
