@@ -471,8 +471,9 @@
 .t-shards {
   background: #0f0e0d;
   color: #ece9e3;
-  display: flex;
-  flex-direction: column;
+}
+/* cqw only resolves against an ancestor container, so layout lives on an inner box */
+.t-shards .t-in {
   align-items: center;
   justify-content: center;
   gap: 4cqw;
@@ -491,6 +492,41 @@
   font-family: var(--font-mono);
   font-size: 2.6cqw;
   color: #9d988f;
+}
+
+.t-ship {
+  background: radial-gradient(120% 140% at 15% 0%, #0b2a5c 0%, #071634 45%, #050b18 100%);
+  color: #eaf2ff;
+}
+.t-ship .b {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  font-family: var(--font-mono);
+  font-size: 3.4cqw;
+  color: #9db4d9;
+}
+.t-ship .b svg {
+  width: 6cqw;
+  height: 6cqw;
+}
+.t-ship h4 {
+  margin: 0;
+  font-size: 10cqw;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.t-ship h4 em {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  color: #34d4f4;
+}
+.t-ship .f {
+  font-family: var(--font-mono);
+  font-size: 2.6cqw;
+  color: #7f97c0;
 }
 
 /* ---- article (project pages) ---- */
@@ -542,20 +578,20 @@
   font-family: var(--font-mono);
   color: var(--muted-foreground);
 }
-.article h2#what-i-built + ul {
+.article h2:nth-of-type(2) + ul {
   gap: 0;
   border: 2px solid var(--border);
   border-radius: 12px;
   background: var(--card);
   overflow: hidden;
 }
-.article h2#what-i-built + ul > li {
+.article h2:nth-of-type(2) + ul > li {
   padding: 16px 20px;
 }
-.article h2#what-i-built + ul > li + li {
+.article h2:nth-of-type(2) + ul > li + li {
   border-top: 2px solid var(--border);
 }
-.article h2#what-i-built + ul > li::before {
+.article h2:nth-of-type(2) + ul > li::before {
   content: none;
 }
 .article pre {
@@ -613,4 +649,5 @@
   font-weight: 500;
   background: var(--card);
   color: var(--foreground);
+  white-space: nowrap;
 }

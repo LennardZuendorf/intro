@@ -7,13 +7,34 @@ import { SectionHeading } from '@/components/section-heading';
 import { ProjectGrid } from '@/components/project-grid';
 import { Ticker } from '@/components/ticker';
 import { CopyButton } from '@/components/copy-button';
-import { home, site } from '@/content/home';
+import { site } from '@/content/home';
 import { getAllProjects, toSummary } from '@/lib/projects';
+import { getHome, getUI, isLocale, localHref, metaText } from '@/lib/i18n';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 
 const roman = ['i.', 'ii.', 'iii.', 'iv.', 'v.'];
 
-export default async function Home() {
-  const projects = (await getAllProjects()).map(toSummary);
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  return {
+    alternates: {
+      canonical: `${site.url}${localHref(lang, '/')}`,
+      languages: { en: site.url, de: `${site.url}/de`, 'x-default': site.url }
+    },
+    description: metaText[lang].description
+  };
+}
+
+export default async function Home({ params }: Props) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const home = getHome(lang);
+  const ui = getUI(lang);
+  const projects = (await getAllProjects(lang)).map(toSummary);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -21,7 +42,8 @@ export default async function Home() {
     name: site.name,
     url: site.url,
     jobTitle: 'Product Manager',
-    description: site.description,
+    description: metaText[lang].description,
+    inLanguage: lang,
     worksFor: { '@type': 'Organization', name: 'DIB Travel' },
     address: { '@type': 'PostalAddress', addressLocality: 'Stockholm', addressCountry: 'SE' },
     sameAs: [site.linkedin, site.github]
@@ -60,7 +82,7 @@ export default async function Home() {
         </header>
 
         <section id='about' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>About</SectionHeading>
+          <SectionHeading>{ui.sections.about}</SectionHeading>
           {home.about.map((p, i) => (
             <p
               key={p}
@@ -89,7 +111,7 @@ export default async function Home() {
         </section>
 
         <section id='now' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>Now</SectionHeading>
+          <SectionHeading>{ui.sections.now}</SectionHeading>
           <ul className='m-0 flex list-none flex-col gap-2.5 p-0 text-base leading-[1.6]'>
             {home.now.map((n) => (
               <li key={n} className='flex gap-3.5'>
@@ -101,15 +123,15 @@ export default async function Home() {
         </section>
 
         <section id='projects' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>Projects</SectionHeading>
+          <SectionHeading>{ui.sections.projects}</SectionHeading>
           <ProjectGrid projects={projects} />
           <div className='mt-2'>
-            <Ticker items={home.ticker} />
+            <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />
           </div>
         </section>
 
         <section id='work' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>Work</SectionHeading>
+          <SectionHeading>{ui.sections.work}</SectionHeading>
           <div className='flex flex-col'>
             {home.work.map((w) => (
               <div
@@ -131,12 +153,12 @@ export default async function Home() {
             ))}
           </div>
           <Link href={site.linkedin} className='self-start text-[15px]'>
-            Full history on LinkedIn ↗
+            {ui.home.fullHistory} ↗
           </Link>
         </section>
 
         <section id='contact' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>Contact</SectionHeading>
+          <SectionHeading>{ui.sections.contact}</SectionHeading>
           <p className='m-0 text-[17px] leading-[1.75] text-pretty'>{home.contact}</p>
           <div className='flex flex-wrap items-center gap-4'>
             <a href={`mailto:${site.email}`} className='text-[22px] font-medium tracking-[-0.01em]'>

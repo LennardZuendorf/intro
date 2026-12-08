@@ -8,7 +8,7 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mdx'))) {
   const src = fs.readFileSync(path.join(dir, file), 'utf8');
   if (!/published:\s*true/.test(src)) continue;
   src.split('\n').forEach((line, i) => {
-    if (/\[[^\]\n]*…[^\]\n]*\]|\[(YOUR|YYYY|TODO)[^\]]*\]|\[[A-Z][^\]\n]{12,}\]/.test(line)) {
+    if (/\[[^\]\n]*…[^\]\n]*\]|\[(YOUR|YYYY|JJJJ|TODO)[^\]]*\]|\[[A-Z][^\]\n]{12,}\]/.test(line)) {
       console.error(`content: placeholder in published project ${file}:${i + 1}: ${line.trim()}`);
       bad += 1;
     }

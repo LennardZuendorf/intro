@@ -31,6 +31,26 @@ const ShardsMark = () => (
   </svg>
 );
 
+const ShipMark = ({ size }: { size: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox='0 0 32 32'
+    aria-hidden='true'
+    style={{ borderRadius: 6, flex: 'none' }}
+  >
+    <rect width='32' height='32' fill='#071634' />
+    <path
+      d='M9 9h8.5a2 2 0 0 1 1.4.6l5.5 5.5a2 2 0 0 1 0 2.8l-4.5 4.5a2 2 0 0 1-2.8 0L11.6 17.9a2 2 0 0 1-.6-1.4V11a2 2 0 0 1-2-2Z'
+      fill='none'
+      stroke='#34D4F4'
+      strokeWidth='2'
+      strokeLinejoin='round'
+    />
+    <circle cx='14' cy='14' r='1.8' fill='#34D4F4' />
+  </svg>
+);
+
 /** Small square mark used in the facts card and the "Why I built it" callout. */
 export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number }) {
   if (tile === 'indexed')
@@ -48,6 +68,7 @@ export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number
         <rect x='14' y='14' width='4' height='4' fill='#2340FF' />
       </svg>
     );
+  if (tile === 'ship') return <ShipMark size={size} />;
   if (tile === 'vibe-kit')
     return (
       <span style={{ fontSize: size, display: 'inline-flex' }}>
@@ -126,11 +147,30 @@ export function ProjectTile({
         </div>
       </div>
     );
+  if (tile === 'ship')
+    return (
+      <div className={cn('tile t-ship', className)} style={style} aria-hidden='true'>
+        <div className='t-in'>
+          <span className='b'>
+            <ShipMark size={24} />
+            shiplog
+          </span>
+          <h4>
+            Your roadmap,
+            <br />
+            from <em>GitHub.</em>
+          </h4>
+          <span className='f'>issues → roadmap · changelog · embed</span>
+        </div>
+      </div>
+    );
   return (
     <div className={cn('tile t-shards', className)} style={style} aria-hidden='true'>
-      <ShardsMark />
-      <span className='w'>shards</span>
-      <span className='s'>app · cli · mcp</span>
+      <div className='t-in'>
+        <ShardsMark />
+        <span className='w'>shards</span>
+        <span className='s'>app · cli · mcp</span>
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { ComponentType } from 'react';
 import { z } from 'zod';
+import type { Locale } from '@/lib/i18n';
 
 export const frontmatterSchema = z.object({
   name: z.string().min(1),
@@ -16,7 +17,7 @@ export const frontmatterSchema = z.object({
   role: z.string(),
   worksWith: z.string(),
   lede: z.string(),
-  tile: z.enum(['indexed', 'vibe-kit', 'shards']),
+  tile: z.enum(['indexed', 'vibe-kit', 'shards', 'ship']),
   site: z.string().url().optional(),
   repo: z.string().url().optional(),
   extra: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
@@ -40,30 +41,33 @@ const slugify = (s: string) =>
     .replace(/(^-|-$)/g, '');
 
 /** "## The problem" in the MDX source becomes the "On this page" list. */
-function headingsOf(slug: string) {
-  const src = fs.readFileSync(path.join(DIR, `${slug}.mdx`), 'utf8');
+function headingsOf(file: string) {
+  const src = fs.readFileSync(path.join(DIR, `${file}.mdx`), 'utf8');
   return [...src.matchAll(/^## (.+)$/gm)].map((m) => ({ id: slugify(m[1]), label: m[1].trim() }));
 }
 
 export function allSlugs(): string[] {
   return fs
     .readdirSync(DIR)
-    .filter((f) => f.endsWith('.mdx'))
+    .filter((f) => f.endsWith('.mdx') && !f.endsWith('.de.mdx'))
     .map((f) => f.replace(/\.mdx$/, ''));
 }
 
-export async function loadProject(slug: string): Promise<Project> {
-  const mod = (await import(`@/content/projects/${slug}.mdx`)) as {
-    default: ComponentType;
-    frontmatter: unknown;
-  };
+/** German articles live next to the English ones as `<slug>.de.mdx`; a missing one falls back to English. */
+export async function loadProject(slug: string, lang: Locale = 'en'): Promise<Project> {
+  const german = lang === 'de' && fs.existsSync(path.join(DIR, `${slug}.de.mdx`));
+  const mod = (
+    german
+      ? await import(`@/content/projects/${slug}.de.mdx`)
+      : await import(`@/content/projects/${slug}.mdx`)
+  ) as { default: ComponentType; frontmatter: unknown };
   const fm = frontmatterSchema.parse(mod.frontmatter);
-  return { ...fm, slug, Body: mod.default, headings: headingsOf(slug) };
+  return { ...fm, slug, Body: mod.default, headings: headingsOf(german ? `${slug}.de` : slug) };
 }
 
 /** Published projects, ordered by `order`. */
-export async function getProjects(): Promise<Project[]> {
-  const all = await Promise.all(allSlugs().map(loadProject));
+export async function getProjects(lang: Locale = 'en'): Promise<Project[]> {
+  const all = await Promise.all(allSlugs().map((s) => loadProject(s, lang)));
   return all.filter((p) => p.published).sort((a, b) => a.order - b.order);
 }
 
@@ -84,7 +88,7 @@ export const toSummary = (project: Project): ProjectSummary => {
 };
 
 /** Every project (published or not) for the home grid, ordered. Unpublished ones are not linkable in production. */
-export async function getAllProjects(): Promise<Project[]> {
-  const all = await Promise.all(allSlugs().map(loadProject));
+export async function getAllProjects(lang: Locale = 'en'): Promise<Project[]> {
+  const all = await Promise.all(allSlugs().map((s) => loadProject(s, lang)));
   return all.sort((a, b) => a.order - b.order);
 }

@@ -5,13 +5,16 @@ import { H3, H4, H5, M } from '@/components/ui/typography';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { site } from '@/content/home';
+import { getUI, isLocale, localHref } from '@/lib/i18n';
+import { notFound } from 'next/navigation';
 
 export const metadata: Metadata = {
   title: 'Legal & Privacy',
   description:
     'Legal information, privacy policy, and data protection declaration for zuendorf.me - GDPR compliant data protection information.',
   alternates: {
-    canonical: `${site.url}/legal`
+    canonical: `${site.url}/legal`,
+    languages: { en: `${site.url}/legal`, de: `${site.url}/de/legal` }
   },
   robots: {
     index: true,
@@ -39,16 +42,19 @@ const legalContentEnglish = {
   }
 };
 
-export default function Legal() {
+export default async function Legal({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const ui = getUI(lang);
   return (
     <div className='flex flex-col gap-2 sm:gap-4 md:gap-8 lg:gap-16 py-2 md:py-4 lg:py-8'>
       <div className='flex items-center justify-between'>
-        <H4>Legal</H4>
-        <Link href='/'>
-          <Button variant='neutral'>Back to Main</Button>
+        <H4>{ui.footer.legal}</H4>
+        <Link href={localHref(lang, '/')}>
+          <Button variant='neutral'>{ui.notFound.home}</Button>
         </Link>
       </div>
-      <Tabs defaultValue='english' className='w-full'>
+      <Tabs defaultValue={lang === 'de' ? 'german' : 'english'} className='w-full'>
         <TabsList className='grid w-full grid-cols-2'>
           <TabsTrigger value='german'>German</TabsTrigger>
           <TabsTrigger value='english'>English</TabsTrigger>

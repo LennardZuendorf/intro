@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 /** "Also on my mind": slow loop, pauses on hover; the duplicate half is aria-hidden; static under reduced motion. */
-export function Ticker({ items }: { items: string[] }) {
+export function Ticker({ items, label }: { items: string[]; label: string }) {
   const row = (hidden: boolean) =>
     items.map((item) => (
       <React.Fragment key={`${hidden}-${item}`}>
@@ -16,7 +16,7 @@ export function Ticker({ items }: { items: string[] }) {
 
   return (
     <div className='flex flex-col gap-2.5'>
-      <span className='mono-label'>Also on my mind</span>
+      <span className='mono-label'>{label}</span>
       <div className='ticker overflow-hidden border-y border-line py-3 font-mono text-sm'>
         <div className='ticker-track whitespace-nowrap'>
           <div className='flex'>{row(false)}</div>

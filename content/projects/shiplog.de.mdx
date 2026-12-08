@@ -1,0 +1,65 @@
+export const frontmatter = {
+  name: 'Shiplog',
+  summary: 'Öffentliche Roadmaps und Changelogs aus deinen GitHub Issues.',
+  tagline:
+    'Setz ein Label auf ein GitHub Issue, und es steht auf der Roadmap. Schließ es, und es wandert in den Changelog.',
+  highlights: [
+    'Ein Label setzen, und das Issue erscheint auf der öffentlichen Roadmap',
+    'Issue schließen, und es wandert in den Changelog',
+    'Roadmap, Changelog oder neuestes Release auf jeder Website einbetten'
+  ],
+  stack: 'TypeScript · GitHub API',
+  since: '2026',
+  status: 'Live, kostenlos für ein Projekt',
+  kind: 'live',
+  tags: ['typescript', 'saas'],
+  role: 'Solo: Produkt, Design, Umsetzung',
+  worksWith: 'GitHub Issues',
+  lede: 'Shiplog macht aus GitHub Issues mit Label eine öffentliche Live-Roadmap und einen Changelog, die du überall einbetten kannst.',
+  tile: 'ship',
+  site: 'https://ship.ignitr.dev',
+  extra: [],
+  order: 4,
+  published: false
+};
+
+## Das Problem
+
+Oft gibt es zwei Backlogs. Der echte liegt in GitHub Issues, die öffentliche Roadmap liegt woanders und veraltet nach und nach. Jemand muss jedes Ticket von Hand rüberkopieren, und das macht keiner jedes Mal.
+
+<Callout tile='ship' title='Warum ich es gebaut habe'>
+  [Deine Geschichte: der Moment, in dem du zwei Roadmaps gepflegt hast und die zweite falsch war.]
+</Callout>
+
+## Was ich gebaut habe
+
+- **Ein Backlog.** GitHub bleibt das führende System, Shiplog liest nur mit. Kein Ticket wird in ein zweites Tool kopiert.
+- **Per Label veröffentlichen.** Ein Label bringt ein Issue als Backlog, Next oder In progress auf die Roadmap. Wird das Issue geschlossen, wandert es in den Changelog.
+- **Überall einbetten.** Vier Komponenten: eine Release-Pill, eine Release-Karte, die Roadmap und ein durchsuchbarer Changelog. Sie übernehmen dein Theme und bleiben synchron.
+- **Nur Lesezugriff.** Du meldest dich mit GitHub an, wählst ein Repository aus und kannst den Zugriff jederzeit widerrufen.
+
+## So funktioniert es
+
+Verbinde ein Repository, setz ein Label auf die Issues, die du ausliefern willst, und bau dann eine Komponente in deine Website, deine Doku oder deine App ein.
+
+```tsx
+<LatestReleaseEmbed layout="pill" />
+<LatestReleaseEmbed />
+<RoadmapEmbed />
+<ChangelogEmbed showSearch />
+```
+
+## Entscheidungen
+
+- **GitHub bleibt die einzige Quelle der Wahrheit.** Shiplog schreibt nie zurück, deshalb kann die Roadmap dem Backlog nicht widersprechen.
+- **Veröffentlicht wird nur über Labels.** Es gibt keinen separaten Editor, den man mit den Issues abgleichen muss.
+- **Nur Leserechte.** Der Dienst fragt nur die Rechte an, die er wirklich braucht, und du kannst sie widerrufen.
+- **Embeds, nicht nur eine gehostete Seite.** Roadmap und Changelog laufen auch auf deiner eigenen Website, in deinem eigenen Theme.
+
+## Was ich gelernt habe
+
+[Deine Stimme: was dir die Arbeit an Shiplog über Roadmaps und Changelogs beigebracht hat.]
+
+## Wie es weitergeht
+
+[Was nach dem ersten Release kommt.]

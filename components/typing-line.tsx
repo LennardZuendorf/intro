@@ -1,9 +1,11 @@
 'use client';
 
 import * as React from 'react';
+import { useLocale } from '@/components/locale-provider';
 
-/** "Product manager who …" types and deletes the phrases. Reduced motion: first phrase, static. */
+/** "Product manager who …" (localised prefix) types and deletes the phrases. Reduced motion: first phrase, static. */
 export function TypingLine({ phrases }: { phrases: string[] }) {
+  const { ui } = useLocale();
   const [text, setText] = React.useState(phrases[0] ?? '');
 
   React.useEffect(() => {
@@ -34,7 +36,7 @@ export function TypingLine({ phrases }: { phrases: string[] }) {
 
   return (
     <p className='m-0 min-h-[22px] font-mono text-sm text-muted-foreground'>
-      Product manager who <span className='text-foreground'>{text}</span>
+      {ui.home.rolePrefix} <span className='text-foreground'>{text}</span>
       <span className='caret' aria-hidden='true' />
     </p>
   );

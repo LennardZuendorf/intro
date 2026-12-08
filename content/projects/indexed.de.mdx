@@ -1,0 +1,80 @@
+export const frontmatter = {
+  name: 'indexed',
+  summary: 'Lokale Suche über Code, Doku und Tickets, für Agents.',
+  tagline: 'Ein lokaler Index über Code, Doku und Tickets, den Coding-Agents per MCP abfragen.',
+  highlights: [
+    'Ein Index über Code, Doku, Jira, Confluence, Outline und GitHub',
+    'Inkrementelle Updates mit Git-Tracking und ein optionaler File-Watcher',
+    'Jeder Treffer trägt eine Ref, die ein Agent um den umliegenden Kontext erweitern kann'
+  ],
+  stack: 'Python · FAISS · LlamaIndex · Docling · tree-sitter · FastMCP',
+  since: '2025',
+  status: 'Alpha, v0.0.11',
+  kind: 'v0.0.11',
+  tags: ['python', 'mcp', 'search'],
+  role: 'Allein: Produkt, Design, Umsetzung',
+  worksWith: 'Claude Code, Codex, OpenCode, Cursor, jeder MCP-Client',
+  lede: 'Ein lokaler semantischer Index über Code, Doku, Issues und Wikis, den Coding-Agents per MCP abfragen.',
+  tile: 'indexed',
+  site: 'https://indexed.sh',
+  repo: 'https://github.com/LennardZuendorf/indexed',
+  extra: [],
+  order: 1,
+  published: false
+};
+
+## Das Problem
+
+Coding-Agents suchen sich ihren Kontext mit grep zusammen: suchen, eine Datei öffnen, lesen, die nächste öffnen. In einem kleinen Repo geht das. In einem großen kostet jede gelesene Datei Tokens, und jede breite Suche frisst Kontextfenster. Dazu kommt, dass der Grund hinter einem Stück Code meistens in einem Ticket oder einer Wiki-Seite steht, die der Agent nie aufmacht.
+
+<Callout tile='indexed' title='Warum ich es gebaut habe'>
+  Keine einzelne Quelle hat die Antwort. Der Code erklärt nicht, warum etwas so entschieden wurde,
+  ein Jira-Ticket zeigt nicht, was tatsächlich ausgeliefert wurde, und die Git-History sagt nicht,
+  ob etwas noch stimmt. Ich wollte pro Projekt einen lokalen Index, den ein Agent einmal abfragt und
+  der Belege aus all diesen Quellen in derselben Trefferliste liefert.
+</Callout>
+
+## Was ich gebaut habe
+
+- **Ein Index über alle Quellen.** Lokale Dateien in über 25 Formaten, Jira und Confluence (Cloud und Server/Data Center), Outline sowie GitHub-Issues, PR-Threads und Projects-v2-Boards. Die Embeddings kommen von einem lokalen Modell, sentence-transformers/all-MiniLM-L6-v2, und nichts geht an Dritte.
+- **Ein Payload für Menschen und Agents.** `indexed index search --json` und die MCP-Tools `search` und `search_collection` liefern dasselbe `indexed.search/1`-Objekt, gruppiert nach Dokument, mit einem Locator pro Treffer.
+- **Treffer, denen man folgen kann.** Jeder Treffer trägt eine `ref`. Der `expand`-Befehl und das gleichnamige MCP-Tool machen daraus den Treffer plus ein begrenztes Fenster benachbarter Chunks. Eine Ref, deren Chunk den Text, für den sie ausgegeben wurde, nicht mehr enthält, lehnen sie ab.
+- **Derselbe Index im Editor.** `indexed lsp` stellt ihn über das Language Server Protocol bereit: Symbolsuche, Hover, Go to Definition, Referenzen und Diagnostics in VS Code, Neovim, Zed und Helix.
+- **Ein Index, der aktuell bleibt.** `indexed index update` indexiert inkrementell neu und erkennt Änderungen über Git. `indexed index watch` hält eine Collection aus lokalen Dateien im Vordergrund aktuell, während du arbeitest, und der MCP-Server kann denselben Watcher über einen optionalen Config-Schalter mitlaufen lassen.
+- **Installer für drei Agent-Hosts.** `indexed install` registriert den MCP-Server, einen `index-use`-Skill und einen Nudge-Hook für Claude Code, Codex oder OpenCode, und `--remove` macht genau das rückgängig, was es geschrieben hat.
+
+## So funktioniert es
+
+Jede Quelle läuft durch dieselbe Pipeline: lesen, konvertieren, chunken, embedden, indexieren, speichern. Code wird mit tree-sitter entlang seines Syntaxbaums in Chunks zerlegt, Dokumente werden mit Docling konvertiert. Es gibt zwei Engines. Die ursprüngliche v1-Engine speichert Vektoren in FAISS und ist für neue Collections weiterhin der Standard. Die v2-Engine basiert auf LlamaIndex und kombiniert Dense Retrieval mit einer BM25-Liste über dieselben Chunks, optional mit einem Cross-Encoder-Reranker.
+
+Eine eingecheckte `indexed.toml` im Root des Repositorys legt fest, welche Collections ein Projekt durchsucht. Die Collections selbst liegen nur einmal in `~/.indexed`, sodass zwei Clones eines Repos denselben Index lesen, statt ihn doppelt aufzubauen.
+
+```bash
+$ uv tool install indexed-sh
+$ indexed init
+$ indexed index create files --collection my-project --path ./src
+$ indexed index search "your query" --json
+$ indexed install claude-code
+```
+
+## Entscheidungen
+
+- **Eine zweite Engine neben der ersten statt eines Rewrites.** Die LlamaIndex-Engine läuft neben der eingefrorenen v1-Engine. Das Manifest jeder Collection bestimmt, welche Engine sie liest, ein widersprüchliches Engine-Flag bei einer bestehenden Collection führt zu einem klaren Fehler, und `indexed index migrate` zieht eine Collection mit Backup und Rollback auf v2 um.
+- **Kein FAISS in v2.** Der FAISS-Integration von LlamaIndex fehlen Löschen und Filter, deshalb nutzt v2 den eigenen Vector Store von LlamaIndex und hält den Store pro Collection fest.
+- **Vorerst nur lokal.** Remote-Embedding-Anbieter und Qdrant habe ich aus der v2-Arbeit herausgenommen. Zum Indexieren und Suchen braucht man keine API-Keys.
+- **Hybrid als Standard-Ranking, aber erst gemessen.** Auf einem zurückgehaltenen Set von 27 Fällen aus Issues, Wiki-Seiten und Code erreichte das hybride Ranking dieselbe MRR von 0.955 wie der Cross-Encoder, bei 159 ms p50 statt 2,259 ms und ohne Leak bei nicht beantwortbaren Fragen. Reranking bleibt optional.
+- **Scope pro Anfrage.** Ein MCP-Server kann mehrere Agents in verschiedenen Repos bedienen. Der Scope kommt aus den MCP-Roots des Clients, die Vorrang vor dem vom Installer geschriebenen Default haben. Eine Anfrage, die sich nicht zuordnen lässt, schlägt mit einem benannten Fehler fehl, statt alles zu durchsuchen.
+- **Installer bearbeiten Text, keine geparste Config.** Codex' `config.toml` und das JSONC von OpenCode werden als Text bearbeitet, damit Kommentare und Formatierung erhalten bleiben, und `--remove` stellt die Datei Byte für Byte wieder her. Die Hooks fügen nur Kontext hinzu und genehmigen oder blockieren nie einen Tool-Call.
+- **Erst Vektorsuche, dann Graph.** Der geplante Knowledge Graph ergänzt die Vektorsuche um strukturelle Kanten. Er ersetzt sie nicht.
+
+## Was ich gelernt habe
+
+Die meisten Lektionen im Repo drehen sich um Details beim Retrieval, die erst auf einem echten Korpus sichtbar wurden. In einem Scope aus einem Wiki, der Issue-Liste und dem Repo selbst kam ein dreizeiliger Kommentar-Trenner aus einer Testdatei als bester Treffer mit Relevanz 0.6857 zurück, vor jedem Wiki-Absatz. Der Chunker hatte ihn als eigenen Chunk ausgegeben. 220 von 9,108 Code-Chunks bestanden nur aus Kommentaren. Als ich diese Fragmente in den Chunk gefaltet habe, den sie einleiten, war das Ergebnis behoben, ohne einen Schwellenwert anzufassen.
+
+Die zweite Überraschung war die Latenz. Benchmarks, die in einem einzigen Prozess in einer Schleife liefen, maßen Suchen um die 100 ms. Die CLI startet aber jedes Mal einen neuen Prozess, und ihre erste Suche dauerte mit warmem Cache 2.8 s und mit kaltem 16.4 s, fast komplett wegen eines einzigen Imports. Eine Zahl ist erst nützlich, wenn man weiß, in welchem Prozessmodell sie gemessen wurde.
+
+Score-Untergrenzen sind schwieriger, als sie aussehen. Auf dem Eval-Set mit gemischten Quellen bewertete das lokale Modell eine fachfremde SAML-Frage mit 0.49 und eine korrekte Code-Antwort mit 0.51. Kein Cosinus-Cut-off trennt diese beiden, deshalb nennt der Eval-Report jetzt, was die Untergrenze an Recall kostet, statt so zu tun, als wäre Enthaltung kostenlos.
+
+## Wie es weitergeht
+
+Die Roadmap besteht aus sechs Readiness-Meilensteinen. Gemeinsame Projekt-Workspaces sind teilweise ausgeliefert: Collection-Registry, Auswahl über `indexed.toml` und Migration sind auf main, der Abnahmetest mit zwei Clones steht noch aus. Als Nächstes kommt die zusammengeführte Projektsuche, also eine gerankte Liste aus Issues, Wiki-Seiten und Code für eine einzige Frage. Danach folgen die Git-History als durchsuchbare Quelle und ein Code-Graph mit begrenzter Traversierung, dazu Installer für die restlichen drei von sechs Agent-Clients. Langfristig soll es pro Projekt einen zusammengeführten Index geben, mit strukturellen Kanten, etwa wenn ein PR ein Issue schließt oder ein Commit eine Datei ändert, und mit einem Retrieval, das diesen Kanten folgen kann.

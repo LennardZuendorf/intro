@@ -61,3 +61,5 @@ export const navLinks = [
   { label: 'Work', id: 'work' },
   { label: 'Contact', id: 'contact' }
 ];
+
+export type Home = typeof home;

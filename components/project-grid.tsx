@@ -4,7 +4,8 @@ import * as React from 'react';
 import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
 import type { ProjectSummary } from '@/lib/projects';
-import { ProjectTile } from '@/components/project-tile';
+import { useLocale } from '@/components/locale-provider';
+import { ProjectMark, ProjectTile } from '@/components/project-tile';
 import {
   Dialog,
   DialogClose,
@@ -15,8 +16,9 @@ import {
 
 const PEEK_DELAY = 650;
 
-/** Three cards in a row. Resting a real pointer on a card for 650ms opens the quick peek. */
+/** Cards in a two-column grid. Resting a real pointer on a card for 650ms opens the quick peek. */
 export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
+  const { ui, href } = useLocale();
   const [peek, setPeek] = React.useState<string | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const insideDialog = React.useRef(false);
@@ -40,7 +42,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
 
   return (
     <>
-      <div className='grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))] max-[619px]:grid-cols-1'>
+      <div className='grid gap-[18px] grid-cols-2 max-[619px]:grid-cols-1'>
         {projects.map((p) => {
           const body = (
             <>
@@ -51,8 +53,11 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
               />
               <div className='flex flex-1 flex-col gap-2 px-4 pt-3.5 pb-4'>
                 <div className='flex items-center justify-between gap-2'>
-                  <span className='text-[17px] font-bold tracking-[-0.02em]'>{p.name}</span>
-                  <span className='tag'>{p.linkable ? p.kind : 'soon'}</span>
+                  <span className='flex min-w-0 items-center gap-2 text-[17px] font-bold tracking-[-0.02em]'>
+                    <ProjectMark tile={p.tile} size={20} />
+                    {p.name}
+                  </span>
+                  <span className='tag shrink-0'>{p.linkable ? p.kind : ui.card.soon}</span>
                 </div>
                 <span className='text-sm leading-normal text-muted-foreground'>{p.summary}</span>
                 <span className='mt-auto flex flex-wrap items-center justify-between gap-1.5 pt-1'>
@@ -65,7 +70,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
                   </span>
                   {p.linkable ? (
                     <span className='group-hover:translate-x-1 flex items-center gap-1 text-sm font-semibold transition-transform'>
-                      Read more <ArrowRight className='size-4' aria-hidden='true' />
+                      {ui.card.readMore} <ArrowRight className='size-4' aria-hidden='true' />
                     </span>
                   ) : null}
                 </span>
@@ -82,7 +87,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
           return p.linkable ? (
             <Link
               key={p.slug}
-              href={`/projects/${p.slug}`}
+              href={href(`/projects/${p.slug}`)}
               className={cls}
               onMouseEnter={() => arm(p.slug)}
               onMouseLeave={cancel}
@@ -131,7 +136,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
                     {active.status}
                   </span>
                   <DialogClose
-                    aria-label='Close'
+                    aria-label={ui.aria.close}
                     className='inline-flex size-8 cursor-pointer items-center justify-center rounded-md border-2 border-border bg-card hover:bg-muted'
                   >
                     <X className='size-4' aria-hidden='true' />
@@ -153,10 +158,10 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
               <div className='flex flex-wrap items-center gap-3 pt-1'>
                 {active.linkable ? (
                   <Link
-                    href={`/projects/${active.slug}`}
+                    href={href(`/projects/${active.slug}`)}
                     className='lift-sm inline-flex h-10 items-center gap-2 rounded-md border-2 border-border bg-accent px-3.5 text-sm font-semibold text-accent-foreground no-underline'
                   >
-                    Open project page <ArrowRight className='size-4' aria-hidden='true' />
+                    {ui.peek.open} <ArrowRight className='size-4' aria-hidden='true' />
                   </Link>
                 ) : null}
                 {active.site ? (
@@ -176,7 +181,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
                     rel='noopener noreferrer'
                     className='text-sm'
                   >
-                    GitHub ↗
+                    {ui.project.github} ↗
                   </a>
                 ) : null}
               </div>
