@@ -16,7 +16,7 @@ import {
 
 const PEEK_DELAY = 650;
 
-/** Cards in a two-column grid. Resting a real pointer on a card for 650ms opens the quick peek. */
+/** Cards in one row on wide screens (breaking out of the text column), 2 or 1 columns below. Resting a real pointer on a card for 650ms opens the quick peek. */
 export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
   const { ui, href } = useLocale();
   const [peek, setPeek] = React.useState<string | null>(null);
@@ -42,7 +42,8 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
 
   return (
     <>
-      <div className='grid gap-[18px] grid-cols-2 max-[619px]:grid-cols-1'>
+      {/* breaks out of the 680px column: one row of four on wide screens */}
+      <div className='relative left-1/2 grid w-[min(1080px,calc(100vw-40px))] -translate-x-1/2 grid-cols-4 gap-[18px] max-[1020px]:grid-cols-2 max-[619px]:grid-cols-1'>
         {projects.map((p) => {
           const body = (
             <>
