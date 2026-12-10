@@ -5,13 +5,13 @@ export const frontmatter = {
     'Ein Taskmanager, den du mit deinen Agents teilst, auf einem Ordner voller Markdown. App, CLI und MCP.',
   highlights: [
     'Aufgaben wie in Todoist, in einem Ordner mit reinem Markdown, ohne Datenbank und ohne Account',
-    'Ein Agent übernimmt eine Aufgabe, bearbeitet sie und schließt sie ab, über die CLI oder 43 MCP-Tools',
+    'Ein Agent übernimmt eine Aufgabe, bearbeitet sie und schließt sie ab, über die CLI oder per MCP',
     'Memories und Scratchpads der Agents liegen im selben Vault wie deine Notizen'
   ],
   stack: 'Rust · Tauri 2 · React · MCP',
   since: '2026',
-  status: 'Öffentliche Preview, v0.4.1',
-  kind: 'v0.4.1',
+  status: 'Preview',
+  kind: 'Preview',
   tags: ['rust', 'tauri', 'mcp'],
   role: 'Solo: Produkt, Design, Umsetzung',
   worksWith: 'Claude Code, Cowork, jeder MCP-Client',
@@ -25,32 +25,30 @@ export const frontmatter = {
 
 ## Das Problem
 
-Wer mehrere Coding-Agents neben der eigenen To-do-Liste laufen lässt, hat die Arbeit am Ende über Todoist, Obsidian, TODO.md-Dateien und das private Gedächtnis jedes einzelnen Agents verteilt. Jeder Agent fängt bei null an. Wer sie steuert, sieht nicht, woran ein Agent gerade arbeitet oder wovon er ausgeht.
+Wer mehrere Coding-Agents neben der eigenen To-do-Liste laufen lässt, hat seine Arbeit irgendwann über Todoist, Obsidian, TODO.md-Dateien und das private Gedächtnis jedes Agents verteilt. Jeder Agent fängt bei null an, und man sieht nicht, woran einer gerade arbeitet.
 
-MCP-Zugriff allein löst das nicht, denn Todoist und TickTick bieten schon gehostetes MCP an. Die Produktrecherche im Repo hat kein Tool gefunden, das eine Aufgaben-App auf Todoist-Niveau, lokales Markdown und Agent-Memory an einem Ort zusammenbringt. Shards ist aus mesh entstanden, einem früheren Kern aus CLI und MCP, der die Agent-Seite hatte (Claims, Abhängigkeiten, Memories), aber keine Fälligkeitsdaten und keine UI.
+Gehostetes MCP von Todoist löst das nicht. Ich habe kein Tool gefunden, das eine richtige Task-App, lokales Markdown und Agent-Memory an einem Ort verbindet. Shards ist aus mesh entstanden, einem früheren CLI- und MCP-Kern mit Claims, Abhängigkeiten und Memories, aber ohne Fälligkeitsdaten und ohne UI.
 
 ## Was ich gebaut habe
 
-- **Aufgaben sind Dateien.** Jede Aufgabe ist eine Markdown-Datei mit YAML-Frontmatter. Offene und geclaimte Aufgaben liegen in `tasks/open/`, erledigte und abgebrochene in `tasks/done/`. Das Task-Modell v2 bringt die Priorität `urgent`, `due`, `deadline`, Wiederholungen als Teilmenge von RRULE, Unteraufgaben, Abschnitte und manuelle Sortierung mit. Jedes Feld ist optional, deshalb bleibt eine v1-Aufgabe gültig.
-- **Agents claimen Arbeit.** `owner` ist die verantwortliche Person, `claimed_by` ist, wer die Aufgabe gerade ausführt. Claim, Release, Finish und Cancel sind atomar. Ein aktueller Abhängigkeitsgraph entscheidet, welche Aufgaben bereit sind, und `task next` gibt die nächste nicht blockierte heraus.
-- **Ein Rust-Kern hinter drei Oberflächen.** Die `shards`-CLI startet in unter 10 ms und hat `--json` bei jedem Befehl. `shards-mcp` ist ein stdio-Server mit 43 Tools, jedes annotiert mit `readOnlyHint`, `idempotentHint` oder `destructiveHint`. Die Desktop-App ist mit Tauri 2 und React gebaut, mit den Layouts List, Table und Board, gespeicherten Ansichten und einer Waiting-on-me-Queue. Keine der drei braucht eine der anderen, um zu laufen.
-- **Memories und Scratchpads neben deinen Notizen.** Memories sind flache Dateien in `memories/` und werden nach Treffer, Wichtigkeit und Aktualität abgerufen. Jeder Agent bekommt unter `scratch/` einen eigenen Ordner für seinen Session-State, der standardmäßig aus Suche und Context Lenses herausbleibt.
-- **Suche mit oder ohne zweites Tool.** Eine eingebaute BM25-lite-Engine funktioniert, ohne dass etwas installiert sein muss. Zeigt man sie auf [indexed](https://github.com/LennardZuendorf/indexed) ab v0.0.11, sortiert derselbe `search`-Befehl nach Bedeutung.
-- **Todoist-Sync.** Shards holt jedes Todoist-Projekt in den Aufgabenordner und schiebt lokale Änderungen für eine Allow-List von Projekten zurück. Kollidieren Änderungen am selben Feld, behält Todoist die aktuelle Version, und die lokale landet in `tasks/.conflicts/`.
+- **Aufgaben sind Dateien.** Eine Markdown-Datei pro Aufgabe, mit Fälligkeit, Wiederholung, Unteraufgaben und Priorität im Frontmatter. Erledigte Aufgaben wandern in einen eigenen Ordner.
+- **Agents übernehmen Arbeit.** Eine Aufgabe hat einen Owner und ein Claimed-by. Übernehmen und Abschließen sind atomar, und `task next` gibt die nächste freie Aufgabe aus.
+- **Ein Kern, drei Oberflächen.** Eine schnelle CLI, ein MCP-Server und eine Tauri-Desktop-App. Keine braucht eine andere im Hintergrund.
+- **Memories und Scratchpads.** Agent-Memories liegen als einfache Dateien neben deinen Notizen. Jeder Agent bekommt einen eigenen Scratch-Ordner.
+- **Suche.** Eine eingebaute Stichwortsuche funktioniert sofort. Mit [indexed](https://github.com/LennardZuendorf/indexed) sortiert derselbe Befehl nach Bedeutung.
+- **Todoist-Sync.** Holt deine Projekte rein und schreibt Änderungen zurück. Bei einem Konflikt gewinnt Todoist, und die lokale Version wird separat gesichert.
 
 ## So funktioniert es
 
-`shards init` schreibt `~/.shards/config.toml` und legt das Vault-Verzeichnis an. Bis zum ersten Schreibvorgang entsteht sonst nichts. Wenn ich Shards also auf einen Ordner zeige, den es schon gibt, etwa ein Obsidian-Vault mit `--obsidian`, landen dort keine leeren Verzeichnisse. Das Vault hat fünf Bereiche: notes, tasks, memories, scratch und assets. Jeder ist als eigener Ordner konfiguriert. So kann der Notizbereich ein bestehendes Vault sein, während die anderen vier darin liegen.
+`shards init` schreibt eine kleine Config und legt den Vault an. Du kannst auch einen bestehenden Ordner angeben, zum Beispiel einen Obsidian-Vault. Es gibt keinen Daemon und keine Datenbank. Die CLI liest und schreibt die Dateien direkt, und die Desktop-App beobachtet den Ordner und aktualisiert sich, wenn ein Agent etwas ändert.
 
-Die CLI parst einen Befehl, ruft eine Domänenfunktion auf, die direkt im Ordner liest oder schreibt, und beendet sich mit einem festen Exit-Code. Der Kern hat keinen Daemon und keine Datenbank. Die Desktop-App startet `shards-host`, das das Vault beobachtet und die UI aktualisiert, wenn ein Agent eine Datei ändert. Jeder MCP-Client kann `shards-mcp` als Command eintragen.
-
-Ein Agent arbeitet in einer Schleife, die er selbst begrenzt: `task next --claim` nimmt sich eine bereite Aufgabe, der Agent erledigt die Arbeit, und `task finish` hält ein Ergebnis für den nächsten Leser fest. Endet `task next` mit Exit-Code 3, ist die Queue leer. Wird eine wiederkehrende Aufgabe abgeschlossen, entsteht keine neue Datei. Stattdessen rückt `due` in derselben Datei auf den nächsten Termin.
+Ein Agent arbeitet in einer Schleife. Er übernimmt die nächste freie Aufgabe, erledigt sie und schließt sie mit einem kurzen Ergebnis für den nächsten Leser ab. Endet `task next` mit Exit-Code 3, ist die Warteschlange leer.
 
 <ArticleTabs>
 <Tab label='Installieren'>
 
 ```bash
-brew install LennardZuendorf/tap/shards-cli      # shards + shards-mcp
+brew install LennardZuendorf/tap/shards-cli
 ```
 
 </Tab>
@@ -59,9 +57,9 @@ brew install LennardZuendorf/tap/shards-cli      # shards + shards-mcp
 ```bash
 shards init
 shards task new "Ship the rename" --priority high
-shards --owner comet task next --claim          # ready, unclaimed, due soonest
+shards --owner comet task next --claim
 shards task finish t-H99K --outcome "Renamed; changelog updated"
-shards memory new "operator prefers terse output" --kind preference --importance 4
+shards memory new "operator prefers terse output" --kind preference
 shards search terse
 ```
 
@@ -70,18 +68,18 @@ shards search terse
 
 ## Entscheidungen
 
-- **Abgeleiteter Zustand wird nie gespeichert.** Bereitschaft, Zähler und Backlinks werden beim Lesen berechnet. Ein Schreibvorgang betrifft genau eine Entität, ist atomar und idempotent, und ein No-op schreibt die Datei nie neu. Shards ist für die Schreibvorgänge und die Schnittstelle zuständig, während git, ein Editor oder ein Sync-Client am selben Ordner arbeiten können.
-- **Rust, nachdem ich es erst zurückgestellt hatte.** Einen Rewrite in Rust hatte ich zurückgestellt, als die Abwägung 2 bis 10 ms Startzeit gegen 150 bis 180 ms in Python war, für eine CLI, die ein Mensch ab und zu aufruft. Im September 2026 habe ich das umgedreht: Agents rufen eine feingranulare Schnittstelle in engen Schleifen auf und zahlen die Startkosten bei jedem Aufruf. Ein kompletter Scan über Tausende Dateien dauert in Rust Millisekunden, also habe ich den warmen Daemon gelöscht, statt ihn zu portieren.
-- **Ein Claim ist ein Signal zur Zusammenarbeit.** `owner` und `claimed_by` sind Strings, die der Aufrufer mitgibt, und lokal prüft niemand, wer sie geschickt hat. Sie sind als Absprache zwischen Agents gedacht, denen man auf einem Rechner vertraut. Verifizierte Identität ist für den Server geplant, wo der Akteur aus einem OAuth-Token kommt.
-- **Lesen schreibt nie.** Memories haben kein `use_count` und kein `last_used`. Ein Lesezugriff, der schreibt, würde die Idempotenz brechen, um Locks konkurrieren, `readOnlyHint` falsch machen und git bei jedem Treffer verschmutzen. Deshalb rankt der Abruf nach `importance` und dem `updated`-Timestamp, den der Schreibpfad ohnehin pflegt.
-- **Der Name blieb Shards, trotz Namenskonflikt.** Der Paketmanager von Crystal installiert ebenfalls ein Binary namens `shards`, und die Recherche hat empfohlen, für die CLI beim alten Namen `mesh` zu bleiben. Ich habe den Namen trotzdem genommen und den Konflikt als bekanntes Risiko festgehalten. Die README erklärt, wie du deinen `PATH` korrigierst, falls das falsche Binary antwortet.
+- **Abgeleiteter Zustand wird nie gespeichert.** Bereitschaft und Zähler werden beim Lesen berechnet. Ein Schreibvorgang berührt eine Datei, deshalb können Git oder ein Sync-Client im selben Ordner arbeiten.
+- **Rust, nachdem ich es erst zurückgestellt hatte.** Erst fand ich den Startgewinn für eine CLI, die ein Mensch ab und zu aufruft, zu klein. Agents rufen sie in engen Schleifen auf, das hat die Rechnung geändert.
+- **Ein Claim ist ein Signal.** Lokal prüft nichts, wer eine Aufgabe übernimmt. Es ist eine Absprache zwischen Agents, denen du auf einer Maschine vertraust.
+- **Lesen schreibt nie.** Das Abrufen von Memories richtet sich nach Wichtigkeit und letzter Änderung, damit ein Lesezugriff den Ordner nicht verändert.
+- **Ich habe den Namen Shards behalten.** Der Paketmanager von Crystal bringt ebenfalls ein `shards`-Binary mit. Ich habe den Konflikt als bekanntes Risiko vermerkt.
 
 ## Was ich gelernt habe
 
-Das Repo führt ein Lessons-Log, und zwei Einträge darin erklären die heutige Architektur. Der alte Hintergrund-Daemon hielt einen warmen Index, den ein File Watcher aktuell hielt. Ein `create`, direkt gefolgt von `list`, die häufigste Abfolge bei Agents, hat die gerade angelegte Entität des Agents in 5 von 5 Versuchen nicht gefunden. Ein anderer Bug hat den Socket des Daemons pro Nutzer statt pro Vault benannt, sodass eine CLI, die für ein Vault eingerichtet war, Zeilen aus einem anderen lesen konnte. Seit der Rust-Kern schnell genug ist, um bei jedem Aufruf die Platte zu scannen, ist der Daemon weg, und ein Schreibvorgang ist für den nächsten Lesezugriff schon durch die Bauweise sichtbar.
+Mein alter Hintergrund-Daemon hielt einen warmen Index. Wer eine Aufgabe anlegte und gleich danach auflistete, sah die neue Aufgabe in jedem Testlauf nicht. Sobald der Rust-Kern schnell genug war, bei jedem Aufruf die Platte zu scannen, habe ich den Daemon gelöscht. Ein Schreibvorgang ist jetzt für den nächsten Lesevorgang garantiert sichtbar.
 
-Ein dritter Eintrag sagt, dass eine grüne Testsuite nur beweist, dass die vorhandenen Tests durchlaufen. Die Suite war grün, während der MCP-Server noch gar nicht gebaut war. v0.4.1 ist von der anderen Seite in dieselbe Lücke gelaufen: Jede Suche über indexed lieferte eine leere Liste mit Exit 0, weil der Decoder noch den alten Payload-Key las. Der Fix akzeptiert beide Formate.
+Eine grüne Testsuite beweist nur, dass die vorhandenen Tests bestehen. Meine war grün, während die Suche über indexed still leere Listen lieferte, weil der Decoder noch das alte Payload erwartete.
 
 ## Wie es weitergeht
 
-Shards ist noch vor 1.0. Die Meilensteine in der README sind sieben Tage Nutzung im Alltag, 30 Tage Dogfooding, dokumentiert bis zum 2027-01-11, und ein Abschluss-Review am 2027-01-12, das den Umfang von Sync festlegt. Sync zwischen Geräten, ein gehosteter MCP-Endpoint und Team-Workspaces sind entworfen, aber nicht gebaut. Im offenen Backlog stehen ein Core-Server pro Vault mit App, CLI und MCP als Clients, Zwei-Wege-Sync von Projekten als Ersatz für Todoist und privates MCP vom Vault-Rechner aus über Tailscale. Die Desktop-App läuft nur auf macOS 13.3+ und ist ad-hoc signiert, Linux bekommt CLI und MCP, und Windows wird nicht unterstützt.
+Ich nutze Shards täglich, bevor ich es stabil nenne. Sync zwischen Geräten, ein gehosteter MCP-Endpunkt und Team-Workspaces sind entworfen, aber nicht gebaut. Die Desktop-App gibt es vorerst nur für macOS. Unter Linux gibt es die CLI und den MCP-Server.

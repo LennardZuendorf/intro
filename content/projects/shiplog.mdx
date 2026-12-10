@@ -9,8 +9,8 @@ export const frontmatter = {
   ],
   stack: 'TypeScript · GitHub API',
   since: '2026',
-  status: 'Live, free for one project',
-  kind: 'live',
+  status: 'Live',
+  kind: 'Live',
   tags: ['typescript', 'saas'],
   role: 'Solo: product, design, build',
   worksWith: 'GitHub Issues',
@@ -24,7 +24,7 @@ export const frontmatter = {
 
 ## The problem
 
-A common setup is two backlogs. The real one lives in GitHub Issues, and a public roadmap sits somewhere else and slowly drifts out of date. Someone has to copy every ticket across by hand, and nobody does it every time.
+Many teams keep two backlogs. The real one is in GitHub Issues. The public roadmap lives somewhere else and slowly goes out of date, because someone has to copy every ticket across by hand.
 
 <Callout tile='ship' title='Why I built it'>
   [Your story: the moment you kept two roadmaps and the second one was wrong.]
@@ -32,28 +32,26 @@ A common setup is two backlogs. The real one lives in GitHub Issues, and a publi
 
 ## What I built
 
-- **One backlog.** GitHub stays the system of record and Shiplog only reads it. No ticket is copied into a second tool.
-- **Label to publish.** A label puts an Issue on the roadmap as Backlog, Next or In progress. Closing the Issue moves it to the changelog.
-- **Embed anywhere.** Four components: a release pill, a release card, the roadmap and a searchable changelog. They render in your theme and stay in sync.
-- **Read-only access.** You sign in with GitHub, pick a repository and can revoke the access at any time.
+- **One backlog.** GitHub stays the source of truth. Shiplog only reads it.
+- **Label to publish.** A label puts an Issue on the roadmap as Backlog, Next or In progress. Closing it moves it to the changelog.
+- **Embeds.** A release pill, a release card, the roadmap and a searchable changelog, all in your theme.
+- **Read-only access.** You sign in with GitHub, pick a repository and can revoke access any time.
 
 ## How it works
 
-Connect a repository, label the Issues you plan to ship, then drop a component into your site, docs or app.
+Connect a repository, label the Issues you plan to ship, and drop a component into your site.
 
 ```tsx
 <LatestReleaseEmbed layout="pill" />
-<LatestReleaseEmbed />
 <RoadmapEmbed />
 <ChangelogEmbed showSearch />
 ```
 
 ## Decisions
 
-- **GitHub stays the source of truth.** Shiplog never writes back, so the roadmap cannot disagree with the backlog.
-- **Labels are the only interface for publishing.** There is no separate editor to keep in step with the Issues.
-- **Read-only permissions.** The service asks for the least access it needs and you can revoke it.
-- **Embeds, not a hosted page only.** The roadmap and changelog also live on your own site, in your own theme.
+- **Shiplog never writes back,** so the roadmap can't disagree with the backlog.
+- **Labels are the only way to publish.** There is no second editor to keep in step.
+- **Embeds, not just a hosted page.** The roadmap can live on your own site.
 
 ## What I learned
 

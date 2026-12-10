@@ -2,16 +2,16 @@ export const frontmatter = {
   name: 'Vibe Kit',
   summary: 'Specs, a gated flow and one config store for every coding agent.',
   tagline:
-    'Specs, a gated flow, headless review, task workspaces and one config store for every coding agent. One Rust binary.',
+    'Specs, a gated flow, headless review, task workspaces and one config store for your coding agents. One Rust binary.',
   highlights: [
     'The plan lives in docs/spec/ and loads every session',
-    'No feature.impl until the plan is confirmed',
-    'One store in ~/.config/vibe, projected into six agents'
+    'No implementation until the plan is confirmed',
+    'One store in ~/.config/vibe, shared with every agent'
   ],
   stack: 'Rust · clap · serde · rmcp · Tokio',
   since: '2026',
-  status: 'Pre-1.0, v0.4.0',
-  kind: 'v0.4.0',
+  status: 'Early',
+  kind: 'Early',
   tags: ['rust', 'mcp', 'cli'],
   role: 'Solo: product, design, build',
   worksWith: 'Claude Code, Codex, Droid, OpenCode, Hermes, OMP',
@@ -25,55 +25,44 @@ export const frontmatter = {
 
 ## The problem
 
-A coding agent forgets the plan when the session ends. Inside a session it will start writing code before anyone has agreed what to build. And each agent wants its own rules file, its own MCP server list and its own skills folder, so using two agents means keeping two copies of the same setup in step by hand.
+A coding agent forgets the plan when the session ends. Inside a session it starts writing code before anyone has agreed what to build. And every agent wants its own rules file, MCP server list and skills folder, so two agents mean two setups to keep in sync by hand.
 
 Vibe Kit moves the plan, the workflow and the configuration out of the chat and into files and hooks that every session reads.
 
 ## What I built
 
-- **Specs that outlive the chat.** `vibe spec` keeps project memory in `docs/spec/`: four hubs (`product.md`, `tech.md`, `design.md`, `plan.md`), a `lessons.md` and typed notes linked from them. A strict validator checks links, frontmatter and required sections, and an MCP server serves the spec over stdio.
-- **A gated flow.** `vibe flow` is a 13-state machine. Three edges wait for an explicit confirm token, one of them `feature.plan` to `feature.impl`, so an agent cannot start implementing until the plan is confirmed.
-- **Headless review.** `vibe review` runs in a scratch copy, spawns headless reviewer agents against a fixed branch point and has a fresh agent check every finding before it derives one verdict. It never moves the flow cursor and never writes source. It is in the source tree but not yet in the v0.4.0 release notes.
-- **Task workspaces.** `vibe task start` gives one task one folder: a git worktree per repository, all on one branch, a generated `AGENTS.md` and a single flow cursor. An interrupted start resumes instead of starting over.
-- **One config store.** `~/.config/vibe` holds the root `AGENTS.md`, MCP server definitions and skills. `vibe install` projects them into each agent in its native form, and `vibe config sync` re-projects after an edit. Imported MCP secrets become placeholder references instead of being copied into the store.
+- **Specs that outlive the chat.** `vibe spec` keeps project memory in `docs/spec/`, with a validator and an MCP server on top.
+- **A gated flow.** `vibe flow` is a small state machine. An agent can't start implementing until I've confirmed the plan.
+- **Headless review.** `vibe review` runs reviewer agents in a scratch copy and has a fresh agent check each finding. It never writes source.
+- **Task workspaces.** One task gets one folder, with a git worktree per repo on a shared branch.
+- **One config store.** `~/.config/vibe` holds the root `AGENTS.md`, MCP servers and skills. `vibe install` copies them into each agent in its native format.
 
 ## How it works
 
-Install is two commands. `install.sh` downloads the release tarball for the platform, checks it against `SHA256SUMS` and puts `vibe` in `~/.local/bin`. It never touches agent configuration. `vibe install` does the wiring for six hosts: Claude Code, Codex and Factory Droid get an embedded plugin through their own plugin CLI, OpenCode and OMP get a small `vibe.ts` shim that calls `vibe hook`, and Hermes is configured through `config.yaml` alone. Any other agent that reads `AGENTS.md` still gets the rules as prose, without the hooks.
+The install script puts the `vibe` binary in `~/.local/bin` and leaves your agent config alone. `vibe install` then wires up the agents. Some get a plugin, some a small shim that calls `vibe hook`. Any other agent that reads `AGENTS.md` still gets the rules, just without hooks.
 
 ```text
-curl -fsSL https://raw.githubusercontent.com/LennardZuendorf/vibe/v0.4.0/install.sh | sh
-vibe install --local                   # wire this repo
-/spec setup                            # in your agent: write the hubs
-/flow feature.design my-feature        # start a gated feature
-vibe flow status                       # where the work stands
-vibe task start login-fix --repo api --repo web --brief "Fix the login redirect"
+curl -fsSL https://raw.githubusercontent.com/LennardZuendorf/vibe/main/install.sh | sh
+vibe install --local
+/flow feature.design my-feature
+vibe flow status
 ```
 
-A feature moves through `idle → feature.design → feature.plan ⇒ feature.impl → feature.verify ⇒ feature.compound → idle`, where `⇒` marks a gate. The cursor is one small JSON file, and `state-machine.json` says for each state which skill it hands to, which files it may write and where it may go next.
-
-Four hooks keep the agent on that path. At session start one re-injects the working rules. On every prompt another adds two byte-stable lines naming the state and its transition command, plus the full orders on the turn after the cursor moves. Before a file edit a guard checks the write against the current state and can block it; on `Bash` it only warns. On stop, the `*.verify` states block until there is a fresh evidence receipt. If a compaction loses the orders, `vibe flow orders` prints them again.
-
-The last gated state, `feature.compound`, wraps a feature up: durable decisions move into the spec, temporary feature files are removed and lessons go into `lessons.md`. Lessons are tagged, and the design and triage states read them back on entry.
+A feature moves from design to plan to implementation to verify and compound. The plan and verify steps are gates. The current state is one small JSON file, and hooks check every file edit against it. If a compaction drops the orders, `vibe flow orders` prints them again. At the end, durable decisions go into the spec and lessons go into `lessons.md`.
 
 ## Decisions
 
-- **The writer is the gate.** `vibe flow state set` enforces the legal next states and the confirm token, and `/flow` calls the same check. There is no `--force`.
-- **Rust, static, no runtime dependencies.** Hooks run inside the `vibe` binary, with no Node, no Python and no repo checkout needed at runtime. The workspace forbids `unsafe` and denies `unwrap` and `expect`.
-- **One product, one binary.** I started with three tools on three release trains and merged them into one CLI in v0.4.0. `vibe-spec` and `vibe-flow` survive as multicall names for `vibe`, and the tool crates still never link each other.
-- **Port with frozen oracles.** Before the hooks were rewritten in Rust, the bash and JavaScript versions were frozen under `oracles/` and a dev-only crate, `vibe-parity`, compares the new code against them. The old code goes only when every unit is parity-green.
-- **Fail open.** A hook that hits an internal error exits 0 with no output. The one exception is a proven guard block.
+- **The writer is the gate.** The command that changes state enforces the legal next steps. There is no force flag.
+- **One static binary.** Hooks run inside `vibe`, with no Node or Python needed.
+- **Port with frozen oracles.** Before I rewrote the hooks in Rust, I froze the old versions and compare the new code against them.
+- **Fail open.** A hook that hits an internal error stays quiet and lets the agent continue. Only a proven guard block stops it.
 
 ## What I learned
 
-The repo keeps 205 lessons in `docs/spec/lessons.md`, each written as a pattern and a rule. A good share of them are about checks that passed for the wrong reason.
+Many of the lessons in the repo are about checks that passed for the wrong reason. A test harness reported ok from a bare `return`. Parity tests asserted nothing when `jq` was missing. A lint scanned zero files and called the tree clean. The rule I took from it: every guard checks how much it actually examined, because no findings only counts when there was input.
 
-One feature produced the same failure five times. A test harness reported `ok` from a bare `return`. Thirty-one parity tests asserted nothing when `jq` was missing and still counted as passes. A lint scanned zero files in a tree with an empty git index and called the result clean. The rule that came out of it: every guard asserts a floor on what it examined, because no findings only means something once there was input.
-
-Another came from an earlier port, from bash to a JavaScript engine. The two hooks that can block a tool call or a turn were rewritten over their bash originals, which left nothing to compare against. A later review restored the originals from `main` and found 30 divergences, including a block loop that could wedge a session. That is why oracles are now frozen before the first line of a replacement is written.
-
-A third: the in-repo tests always ran inside a repository that had `.git` and `docs/spec`. An eval that installed into a bare temp directory found `orders.sh` returning `state=unknown` for every state. Tools that get installed elsewhere are now tested from a fresh target with neither.
+An earlier port taught me to freeze the original before replacing it. I had rewritten two blocking hooks in place, and a later review found dozens of differences from the originals, including a loop that could wedge a session.
 
 ## What’s next
 
-Budgeted instruction tiers, the `instruct` part that would hand each agent the right rule at the right turn, are planned and not built. Windows builds are not shipped. The setup script for Claude Code on the web needs a `--claude-cloud` flag that arrives in the first release after 0.4.0; other cloud agents are not supported yet. A terminal UI for the flow, with live state and recorded workflows, is designed but not in the binary.
+Instruction tiers that hand each agent the right rule at the right turn are planned. So are Windows builds and a terminal UI for the flow.
