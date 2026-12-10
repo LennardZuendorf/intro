@@ -24,6 +24,8 @@ Rules learned from failures. Add one entry per lesson.
 
 **Date:** 2026-12-10
 
+**Pinned-by:** shipped to preview as a broken language link (/de/en 404)
+
 ### Layout dynamicParams=false blocks child pages
 
 **Pattern:** `dynamicParams = false` on the `[lang]` layout also applied to child segments, so unpublished project pages 404'd in preview where they should render on demand.
