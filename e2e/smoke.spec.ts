@@ -76,3 +76,25 @@ test('no horizontal scroll at phone width', async ({ page }) => {
     expect(overflow, p).toBeLessThanOrEqual(0);
   }
 });
+
+test('footer language link switches language and keeps the page', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('footer a[href="/de"]').click();
+  await expect(page).toHaveURL(/\/de$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+
+  await page.locator('footer a[href="/"]').click();
+  await expect(page).toHaveURL(/localhost:\d+\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+  await page.goto('/legal');
+  await page.locator('footer a[href="/de/legal"]').click();
+  await expect(page).toHaveURL(/\/de\/legal$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+});
+
+test('German legal page has German title and canonical', async ({ page }) => {
+  await page.goto('/de/legal');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/de\/legal$/);
+  expect(await page.title()).not.toBe('Legal & Privacy');
+});

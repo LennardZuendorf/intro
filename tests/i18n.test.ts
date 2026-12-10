@@ -26,6 +26,17 @@ describe('stripLocale', () => {
     expect(stripLocale('/de/')).toBe('/');
     expect(stripLocale('/de/legal')).toBe('/legal');
   });
+  it('removes a leading /en segment (internal rewrite path)', () => {
+    expect(stripLocale('/en')).toBe('/');
+    expect(stripLocale('/en/')).toBe('/');
+    expect(stripLocale('/en/legal')).toBe('/legal');
+    expect(stripLocale('/en/projects/x')).toBe('/projects/x');
+  });
+  it('only strips exact segments', () => {
+    expect(stripLocale('/english')).toBe('/english');
+    expect(stripLocale('/deutsch')).toBe('/deutsch');
+    expect(stripLocale('/projects/en')).toBe('/projects/en');
+  });
   it('keeps everything else', () => {
     expect(stripLocale('/')).toBe('/');
     expect(stripLocale('/legal')).toBe('/legal');

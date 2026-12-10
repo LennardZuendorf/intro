@@ -19,9 +19,9 @@ export function localHref(lang: Locale, path: string): string {
   return `/de${path}`;
 }
 
-/** Remove a leading "/de" so the same page can be linked in the other language. */
+/** Remove a leading "/en" or "/de" segment (usePathname sees the internal "/en" rewrite). */
 export function stripLocale(pathname: string): string {
-  const stripped = pathname.replace(/^\/de(?=\/|$)/, '');
+  const stripped = pathname.replace(/^\/(?:en|de)(?=\/|$)/, '');
   return stripped === '' ? '/' : stripped;
 }
 

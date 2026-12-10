@@ -8,19 +8,29 @@ import { site } from '@/content/home';
 import { getUI, isLocale, localHref } from '@/lib/i18n';
 import { notFound } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: 'Legal & Privacy',
-  description:
-    'Legal information, privacy policy, and data protection declaration for zuendorf.me - GDPR compliant data protection information.',
-  alternates: {
-    canonical: `${site.url}/legal`,
-    languages: { en: `${site.url}/legal`, de: `${site.url}/de/legal` }
-  },
-  robots: {
-    index: true,
-    follow: false
-  }
-};
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+  const de = lang === 'de';
+  return {
+    title: de ? 'Impressum & Datenschutz' : 'Legal & Privacy',
+    description: de
+      ? 'Rechtliche Hinweise, Datenschutzerklärung und Informationen zum Datenschutz für zuendorf.me (DSGVO-konform).'
+      : 'Legal information, privacy policy, and data protection declaration for zuendorf.me - GDPR compliant data protection information.',
+    alternates: {
+      canonical: `${site.url}${localHref(lang, '/legal')}`,
+      languages: { en: `${site.url}/legal`, de: `${site.url}/de/legal` }
+    },
+    robots: {
+      index: true,
+      follow: false
+    }
+  };
+}
 
 const legalContentGerman = {
   title: 'German Data Protection Declaration',
