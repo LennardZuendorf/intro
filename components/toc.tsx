@@ -40,7 +40,7 @@ export function Toc({ title, items }: { title: string; items: { id: string; labe
               href={`#${h.id}`}
               aria-current={active === h.id ? 'location' : undefined}
               className={cn(
-                'flex items-baseline gap-3 rounded-md px-3 py-2 text-sm no-underline transition-colors hover:bg-muted',
+                'flex items-baseline gap-3 rounded-md px-3 py-2 text-sm no-underline max-[619px]:min-h-11 max-[619px]:items-center transition-colors hover:bg-muted',
                 active === h.id ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground'
               )}
             >

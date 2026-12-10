@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { ComponentType } from 'react';
 import { z } from 'zod';
 import type { Locale } from '@/lib/i18n';
+import { slugify } from '@/lib/utils';
 
 export const frontmatterSchema = z.object({
   name: z.string().min(1),
@@ -25,6 +26,15 @@ export const frontmatterSchema = z.object({
   published: z.boolean()
 });
 
+/** Release numbers ("v0.4.1") are never shown: strips them, and the separator left behind, from a label. */
+export const stripVersions = (label: string) =>
+  label
+    .replace(/\bv?\d+\.\d+(\.\d+)*\b/gi, '')
+    .replace(/[\s,;:·–—-]+$/g, '')
+    .replace(/^[\s,;:·–—-]+/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
 export type Project = Frontmatter & {
   slug: string;
@@ -34,17 +44,15 @@ export type Project = Frontmatter & {
 
 const DIR = path.join(process.cwd(), 'content', 'projects');
 
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
+/** "## The problem" in MDX source becomes the "On this page" list. */
+export const extractHeadings = (src: string) =>
+  [...src.matchAll(/^## (.+)$/gm)].map((m) => ({ id: slugify(m[1]), label: m[1].trim() }));
 
-/** "## The problem" in the MDX source becomes the "On this page" list. */
-function headingsOf(file: string) {
-  const src = fs.readFileSync(path.join(DIR, `${file}.mdx`), 'utf8');
-  return [...src.matchAll(/^## (.+)$/gm)].map((m) => ({ id: slugify(m[1]), label: m[1].trim() }));
-}
+/** Article file (without extension) to use: German when asked for and present, otherwise English. */
+export const articleFile = (slug: string, lang: Locale, exists: (file: string) => boolean) =>
+  lang === 'de' && exists(`${slug}.de`) ? `${slug}.de` : slug;
+
+const exists = (file: string) => fs.existsSync(path.join(DIR, `${file}.mdx`));
 
 export function allSlugs(): string[] {
   return fs
@@ -55,23 +63,17 @@ export function allSlugs(): string[] {
 
 /** German articles live next to the English ones as `<slug>.de.mdx`; a missing one falls back to English. */
 export async function loadProject(slug: string, lang: Locale = 'en'): Promise<Project> {
-  const german = lang === 'de' && fs.existsSync(path.join(DIR, `${slug}.de.mdx`));
+  const file = articleFile(slug, lang, exists);
   const mod = (
-    german
+    file.endsWith('.de')
       ? await import(`@/content/projects/${slug}.de.mdx`)
       : await import(`@/content/projects/${slug}.mdx`)
   ) as { default: ComponentType; frontmatter: unknown };
-  const fm = frontmatterSchema.parse(mod.frontmatter);
-  return { ...fm, slug, Body: mod.default, headings: headingsOf(german ? `${slug}.de` : slug) };
+  const parsed = frontmatterSchema.parse(mod.frontmatter);
+  const fm = { ...parsed, kind: stripVersions(parsed.kind), status: stripVersions(parsed.status) };
+  const src = fs.readFileSync(path.join(DIR, `${file}.mdx`), 'utf8');
+  return { ...fm, slug, Body: mod.default, headings: extractHeadings(src) };
 }
-
-/** Published projects, ordered by `order`. */
-export async function getProjects(lang: Locale = 'en'): Promise<Project[]> {
-  const all = await Promise.all(allSlugs().map((s) => loadProject(s, lang)));
-  return all.filter((p) => p.published).sort((a, b) => a.order - b.order);
-}
-
-export { slugify };
 
 /** Plain-data view of a project, safe to hand to client components. */
 export type ProjectSummary = Omit<Project, 'Body' | 'headings'> & { linkable: boolean };

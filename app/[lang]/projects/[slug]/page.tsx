@@ -69,11 +69,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <div className='mx-auto flex w-full max-w-[1080px] flex-col gap-10 px-5 pt-28 pb-20'>
       <header id='top' className='flex max-w-[780px] flex-col gap-4'>
         <div className='ld mono-label' style={{ ['--d' as string]: '.05s' }}>
-          <Link href={href('/#projects')}>{ui.project.crumb}</Link> / {project.name}
+          <Link href={href('/#projects')} className='inline-flex min-h-11 items-center'>
+            {ui.project.crumb}
+          </Link>{' '}
+          / {project.name}
         </div>
         <div className='ld flex flex-wrap gap-2' style={{ ['--d' as string]: '.1s' }}>
           <span className='tag'>{ui.project.indie}</span>
-          <span className='tag'>{project.kind}</span>
+          {project.kind ? <span className='tag'>{project.kind}</span> : null}
           <span className='tag'>{project.since}–</span>
           {project.tags.map((t) => (
             <Tag key={t} id={t} />
@@ -137,7 +140,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               ))}
             </dl>
             <div className='flex flex-col gap-2 border-t border-line px-5 py-4 text-sm'>
-              {project.repo ? <a href={project.repo}>{ui.project.viewOnGithub}</a> : null}
+              {project.repo ? (
+                <a href={project.repo} className='max-[619px]:py-3'>
+                  {ui.project.viewOnGithub}
+                </a>
+              ) : null}
               {project.site ? <a href={project.site}>{new URL(project.site).host}</a> : null}
             </div>
           </div>

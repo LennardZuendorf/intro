@@ -14,7 +14,7 @@ const buttonVariants = cva(
         accent: 'bg-accent text-accent-foreground'
       },
       size: {
-        default: 'h-10 px-4 text-sm',
+        default: 'h-10 px-4 text-sm max-[619px]:h-11',
         sm: 'h-8 px-3 text-sm',
         lg: 'h-11 px-5 text-base',
         icon: 'size-9 border-0 shadow-none hover:translate-0 hover:shadow-none active:translate-0'
@@ -24,7 +24,7 @@ const buttonVariants = cva(
   }
 );
 
-export interface ButtonProps
+interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
@@ -39,4 +39,4 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = 'Button';
 
-export { Button, buttonVariants };
+export { Button };

@@ -5,7 +5,6 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cn } from '@/lib/utils';
 
 const Dialog = DialogPrimitive.Root;
-const DialogTrigger = DialogPrimitive.Trigger;
 const DialogClose = DialogPrimitive.Close;
 const DialogTitle = DialogPrimitive.Title;
 const DialogDescription = DialogPrimitive.Description;
@@ -43,12 +42,4 @@ const DialogContent = React.forwardRef<
 ));
 DialogContent.displayName = 'DialogContent';
 
-export {
-  Dialog,
-  DialogTrigger,
-  DialogClose,
-  DialogTitle,
-  DialogDescription,
-  DialogOverlay,
-  DialogContent
-};
+export { Dialog, DialogClose, DialogTitle, DialogDescription, DialogContent };

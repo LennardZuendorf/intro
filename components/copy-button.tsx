@@ -19,7 +19,13 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
   };
 
   return (
-    <Button variant='accent' size='sm' onClick={copy} aria-label={label ?? ui.aria.copyEmail}>
+    <Button
+      variant='accent'
+      size='sm'
+      className='max-[619px]:h-11 max-[619px]:min-w-16'
+      onClick={copy}
+      aria-label={label ?? ui.aria.copyEmail}
+    >
       {copied ? ui.copy.copied : ui.copy.copy}
     </Button>
   );

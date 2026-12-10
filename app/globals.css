@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -71,23 +70,16 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--foreground);
-  --color-popover: var(--card);
-  --color-popover-foreground: var(--foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-line: var(--input);
   --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-dot: var(--dot);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-primary: var(--foreground);
   --color-primary-foreground: var(--background);
-  --color-secondary: var(--muted);
-  --color-secondary-foreground: var(--foreground);
-  --color-destructive: #c0392b;
-  --color-destructive-foreground: #ffffff;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
@@ -101,8 +93,6 @@
   --shadow-sm: 3px 3px 0 0 var(--border);
   --shadow-md: 4px 4px 0 0 var(--border);
   --shadow-lg: 6px 6px 0 0 var(--border);
-
-  --animate-accordion-down: none;
 }
 
 @layer base {

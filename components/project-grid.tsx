@@ -59,7 +59,9 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
                     <ProjectMark tile={p.tile} size={20} />
                     {p.name}
                   </span>
-                  <span className='tag shrink-0'>{p.linkable ? p.kind : ui.card.soon}</span>
+                  {(p.linkable ? p.kind : ui.card.soon) ? (
+                    <span className='tag shrink-0'>{p.linkable ? p.kind : ui.card.soon}</span>
+                  ) : null}
                 </div>
                 <span className='text-sm leading-normal text-muted-foreground'>{p.summary}</span>
                 <span className='mt-auto flex flex-wrap items-center justify-between gap-1.5 pt-1'>

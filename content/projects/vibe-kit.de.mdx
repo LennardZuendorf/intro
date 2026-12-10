@@ -41,10 +41,10 @@ Vibe Kit holt Plan, Ablauf und Konfiguration aus dem Chat heraus und legt sie in
 
 Das Install-Skript legt das `vibe`-Binary nach `~/.local/bin` und lässt deine Agent-Config in Ruhe. Erst `vibe install` richtet die Agents ein. Manche bekommen ein Plugin, andere ein kleines Shim, das `vibe hook` aufruft. Jeder andere Agent, der `AGENTS.md` liest, bekommt die Regeln trotzdem, nur ohne Hooks.
 
-```text
+```bash
 curl -fsSL https://raw.githubusercontent.com/LennardZuendorf/vibe/main/install.sh | sh
 vibe install --local
-/flow feature.design my-feature
+vibe flow state set feature.design
 vibe flow status
 ```
 

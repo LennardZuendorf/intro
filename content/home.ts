@@ -55,11 +55,4 @@ export const home = {
   contact: 'Write me if you want to talk about product, agent tooling or how airlines sell seats.'
 };
 
-export const navLinks = [
-  { label: 'About', id: 'about' },
-  { label: 'Projects', id: 'projects' },
-  { label: 'Work', id: 'work' },
-  { label: 'Contact', id: 'contact' }
-];
-
 export type Home = typeof home;

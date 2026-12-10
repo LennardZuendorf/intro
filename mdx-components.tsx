@@ -3,7 +3,7 @@ import type { MDXComponents } from 'mdx/types';
 import { ProjectMark } from '@/components/project-tile';
 import { ArticleTabs, Tab } from '@/components/article-tabs';
 import { CodeBlock } from '@/components/code-block';
-import { slugify } from '@/lib/projects';
+import { slugify } from '@/lib/utils';
 
 const text = (children: React.ReactNode): string =>
   React.Children.toArray(children)

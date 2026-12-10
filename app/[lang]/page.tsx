@@ -152,7 +152,10 @@ export default async function Home({ params }: Props) {
               </div>
             ))}
           </div>
-          <Link href={site.linkedin} className='self-start text-[15px]'>
+          <Link
+            href={site.linkedin}
+            className='inline-flex min-h-11 items-center self-start text-[15px]'
+          >
             {ui.home.fullHistory} ↗
           </Link>
         </section>
@@ -161,7 +164,10 @@ export default async function Home({ params }: Props) {
           <SectionHeading>{ui.sections.contact}</SectionHeading>
           <p className='m-0 text-[17px] leading-[1.75] text-pretty'>{home.contact}</p>
           <div className='flex flex-wrap items-center gap-4'>
-            <a href={`mailto:${site.email}`} className='text-[22px] font-medium tracking-[-0.01em]'>
+            <a
+              href={`mailto:${site.email}`}
+              className='inline-flex min-h-11 items-center text-[22px] font-medium tracking-[-0.01em]'
+            >
               {site.email}
             </a>
             <CopyButton value={site.email} />

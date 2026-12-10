@@ -41,10 +41,10 @@ Vibe Kit moves the plan, the workflow and the configuration out of the chat and 
 
 The install script puts the `vibe` binary in `~/.local/bin` and leaves your agent config alone. `vibe install` then wires up the agents. Some get a plugin, some a small shim that calls `vibe hook`. Any other agent that reads `AGENTS.md` still gets the rules, just without hooks.
 
-```text
+```bash
 curl -fsSL https://raw.githubusercontent.com/LennardZuendorf/vibe/main/install.sh | sh
 vibe install --local
-/flow feature.design my-feature
+vibe flow state set feature.design
 vibe flow status
 ```
 
