@@ -1,0 +1,68 @@
+export const frontmatter = {
+  name: 'Vibe Kit',
+  summary: 'Specs, ein Flow mit Gates und ein Config-Store für jeden Coding-Agent.',
+  tagline:
+    'Specs, ein Flow mit Gates, Headless Review, Task-Workspaces und ein Config-Store für deine Coding-Agents. Ein Rust-Binary.',
+  highlights: [
+    'Der Plan liegt in docs/spec/ und wird in jeder Session geladen',
+    'Keine Umsetzung, bevor der Plan bestätigt ist',
+    'Ein Store in ~/.config/vibe, den alle Agents nutzen'
+  ],
+  stack: 'Rust · clap · serde · rmcp · Tokio',
+  since: '2026',
+  status: 'Early',
+  kind: 'Early',
+  tags: ['rust', 'mcp', 'cli'],
+  role: 'Allein: Produkt, Design, Umsetzung',
+  worksWith: 'Claude Code, Codex, Droid, OpenCode, Hermes, OMP',
+  lede: 'Vibe Coding mit Struktur: Specs, ein Flow mit Gates, Headless Review, Task-Workspaces und ein Config-Store für jeden Agent, mit dem du arbeitest.',
+  tile: 'vibe-kit',
+  repo: 'https://github.com/LennardZuendorf/vibe',
+  extra: [],
+  order: 2,
+  published: false
+};
+
+## Das Problem
+
+Ein Coding-Agent vergisst den Plan, sobald die Session endet. Und innerhalb der Session fängt er an zu programmieren, bevor jemand geklärt hat, was gebaut werden soll. Dazu will jeder Agent seine eigene Regeldatei, MCP-Serverliste und Skills, also pflegt man bei zwei Agents zwei Setups von Hand.
+
+Vibe Kit holt Plan, Ablauf und Konfiguration aus dem Chat heraus und legt sie in Dateien und Hooks, die jede Session liest.
+
+## Was ich gebaut habe
+
+- **Specs, die den Chat überleben.** `vibe spec` hält das Projektwissen in `docs/spec/`, mit Validator und MCP-Server obendrauf.
+- **Ein Flow mit Gates.** `vibe flow` ist eine kleine Zustandsmaschine. Ein Agent kann nicht mit der Umsetzung anfangen, solange ich den Plan nicht bestätigt habe.
+- **Headless Review.** `vibe review` lässt Reviewer-Agents in einer Scratch-Kopie laufen, und ein frischer Agent prüft jeden Fund nach. Es schreibt nie in den Quellcode.
+- **Task-Workspaces.** Eine Aufgabe bekommt einen Ordner, mit einem Git-Worktree pro Repo auf einem gemeinsamen Branch.
+- **Ein Config-Store.** `~/.config/vibe` enthält die zentrale `AGENTS.md`, MCP-Server und Skills. `vibe install` überträgt sie in das jeweilige Format jedes Agents.
+
+## So funktioniert es
+
+Das Install-Skript legt das `vibe`-Binary nach `~/.local/bin` und lässt deine Agent-Config in Ruhe. Erst `vibe install` richtet die Agents ein. Manche bekommen ein Plugin, andere ein kleines Shim, das `vibe hook` aufruft. Jeder andere Agent, der `AGENTS.md` liest, bekommt die Regeln trotzdem, nur ohne Hooks.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/LennardZuendorf/vibe/main/install.sh | sh
+vibe install --local
+vibe flow state set feature.design
+vibe flow status
+```
+
+Ein Feature geht von Design über Plan und Umsetzung zu Verify und Compound. Plan und Verify sind Gates. Der aktuelle Zustand steht in einer kleinen JSON-Datei, und Hooks prüfen jede Dateiänderung dagegen. Geht nach einer Kompaktierung die Anweisung verloren, gibt `vibe flow orders` sie erneut aus. Am Ende wandern dauerhafte Entscheidungen in die Spec und Lessons in `lessons.md`.
+
+## Entscheidungen
+
+- **Der Schreibende ist das Gate.** Der Befehl, der den Zustand ändert, erzwingt die erlaubten nächsten Schritte. Ein Force-Flag gibt es nicht.
+- **Ein statisches Binary.** Die Hooks laufen in `vibe` selbst, Node oder Python braucht es nicht.
+- **Portieren mit eingefrorenen Orakeln.** Bevor ich die Hooks in Rust neu geschrieben habe, habe ich die alten Versionen eingefroren und vergleiche den neuen Code mit ihnen.
+- **Im Zweifel durchlassen.** Ein Hook mit internem Fehler bleibt still und lässt den Agent weitermachen. Nur ein belegter Guard-Block hält ihn auf.
+
+## Was ich gelernt habe
+
+Viele Lessons im Repo handeln von Prüfungen, die aus dem falschen Grund bestanden haben. Ein Test-Harness meldete ok bei einem nackten `return`. Parity-Tests prüften nichts, wenn `jq` fehlte. Ein Lint scannte null Dateien und nannte den Baum sauber. Die Regel daraus: Jeder Guard prüft, wie viel er tatsächlich angesehen hat, denn „keine Funde“ zählt nur, wenn es Eingaben gab.
+
+Ein früherer Port hat mir beigebracht, das Original einzufrieren, bevor man es ersetzt. Ich hatte zwei blockierende Hooks direkt überschrieben, und ein späteres Review fand Dutzende Abweichungen von den Originalen, darunter eine Schleife, die eine Session lahmlegen konnte.
+
+## Wie es weitergeht
+
+Geplant sind Instruktionsstufen, die jedem Agent zur richtigen Zeit die richtige Regel geben, außerdem Windows-Builds und eine Terminal-UI für den Flow.

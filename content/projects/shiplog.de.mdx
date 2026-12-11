@@ -1,0 +1,63 @@
+export const frontmatter = {
+  name: 'Shiplog',
+  summary: 'Öffentliche Roadmaps und Changelogs aus deinen GitHub Issues.',
+  tagline:
+    'Setz ein Label auf ein GitHub Issue, und es steht auf der Roadmap. Schließ es, und es wandert in den Changelog.',
+  highlights: [
+    'Ein Label setzen, und das Issue erscheint auf der öffentlichen Roadmap',
+    'Issue schließen, und es wandert in den Changelog',
+    'Roadmap, Changelog oder neuestes Release auf jeder Website einbetten'
+  ],
+  stack: 'TypeScript · GitHub API',
+  since: '2026',
+  status: 'Live',
+  kind: 'Live',
+  tags: ['typescript', 'saas'],
+  role: 'Allein: Produkt, Design, Umsetzung',
+  worksWith: 'GitHub Issues',
+  lede: 'Shiplog macht aus GitHub Issues mit Label eine öffentliche Live-Roadmap und einen Changelog, die du überall einbetten kannst.',
+  tile: 'ship',
+  site: 'https://ship.ignitr.dev',
+  extra: [],
+  order: 4,
+  published: false
+};
+
+## Das Problem
+
+Viele Teams haben zwei Backlogs. Der echte liegt in GitHub Issues. Die öffentliche Roadmap liegt woanders und veraltet langsam, weil jemand jedes Ticket von Hand rüberkopieren muss.
+
+<Callout tile='ship' title='Warum ich es gebaut habe'>
+  [Deine Geschichte: der Moment, in dem du zwei Roadmaps gepflegt hast und die zweite falsch war.]
+</Callout>
+
+## Was ich gebaut habe
+
+- **Ein Backlog.** GitHub bleibt die Quelle der Wahrheit. Shiplog liest nur.
+- **Label zum Veröffentlichen.** Ein Label bringt ein Issue als Backlog, Next oder In Progress auf die Roadmap. Schließt du es, wandert es in den Changelog.
+- **Embeds.** Eine Release-Pill, eine Release-Karte, die Roadmap und ein durchsuchbarer Changelog, alle in deinem Theme.
+- **Nur Lesezugriff.** Du meldest dich mit GitHub an, wählst ein Repository und kannst den Zugriff jederzeit widerrufen.
+
+## So funktioniert es
+
+Repository verbinden, die Issues labeln, die du ausliefern willst, und eine Komponente in deine Seite einbauen.
+
+```tsx
+<LatestReleaseEmbed layout="pill" />
+<RoadmapEmbed />
+<ChangelogEmbed showSearch />
+```
+
+## Entscheidungen
+
+- **Shiplog schreibt nie zurück,** die Roadmap kann dem Backlog also nicht widersprechen.
+- **Labels sind der einzige Weg zum Veröffentlichen.** Es gibt keinen zweiten Editor, der synchron bleiben muss.
+- **Embeds statt nur einer gehosteten Seite.** Die Roadmap kann auf deiner eigenen Seite leben.
+
+## Was ich gelernt habe
+
+[Deine Stimme: was dir die Arbeit an Shiplog über Roadmaps und Changelogs beigebracht hat.]
+
+## Wie es weitergeht
+
+[Was nach dem ersten Release kommt.]

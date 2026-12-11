@@ -1,0 +1,85 @@
+export const frontmatter = {
+  name: 'Shards',
+  summary: 'Tasks for humans and agents, in Markdown files you own.',
+  tagline:
+    'A task manager you share with your agents, over one folder of Markdown. App, CLI and MCP.',
+  highlights: [
+    'Todoist-style tasks in a folder of plain Markdown, with no database or account',
+    'An agent claims, works on and finishes a task from the CLI or over MCP',
+    'Agent memories and scratchpads sit in the same vault as your notes'
+  ],
+  stack: 'Rust · Tauri 2 · React · MCP',
+  since: '2026',
+  status: 'Preview',
+  kind: 'Preview',
+  tags: ['rust', 'tauri', 'mcp'],
+  role: 'Solo: product, design, build',
+  worksWith: 'Claude Code, Cowork, any MCP client',
+  lede: 'A task manager that people and their agents share. A desktop app, a CLI and an MCP server all work on one local folder of Markdown files.',
+  tile: 'shards',
+  repo: 'https://github.com/LennardZuendorf/shards',
+  extra: [],
+  order: 3,
+  published: false
+};
+
+## The problem
+
+If you run several coding agents next to your own to-do list, work ends up spread over Todoist, Obsidian, TODO.md files and each agent's private memory. Every agent starts cold, and you can't see what any of them is doing.
+
+Hosted MCP for Todoist doesn't fix that. I found no tool that puts a proper task app, local Markdown and agent memory in one place. Shards grew out of mesh, an earlier CLI and MCP core that had claims, dependencies and memories but no due dates and no UI.
+
+## What I built
+
+- **Tasks are files.** One Markdown file per task, with due dates, recurrence, subtasks and priorities in the frontmatter. Done tasks move to their own folder.
+- **Agents claim work.** A task has an owner and a claimed-by. Claiming and finishing are atomic, and `task next` hands out the next unblocked task.
+- **One core, three surfaces.** A fast CLI, an MCP server and a Tauri desktop app. None needs another one running.
+- **Memories and scratchpads.** Agent memories live as flat files next to your notes. Each agent gets its own scratch folder.
+- **Search.** A built-in keyword search works out of the box. With [indexed](https://github.com/LennardZuendorf/indexed) installed, the same command ranks by meaning.
+- **Todoist sync.** Pulls your projects in and pushes edits back. On a conflict, Todoist wins and the local version is saved aside.
+
+## How it works
+
+`shards init` writes a small config and creates the vault. You can point it at an existing folder such as an Obsidian vault. There is no daemon and no database. The CLI reads and writes the files directly, and the desktop app watches the folder so it updates when an agent edits something.
+
+An agent works in a loop. It claims the next ready task, does the work, and finishes it with a short outcome for the next reader. When `task next` exits with code 3, the queue is empty.
+
+<ArticleTabs>
+<Tab label='Install'>
+
+```bash
+brew install LennardZuendorf/tap/shards-cli
+```
+
+</Tab>
+<Tab label='Agent loop'>
+
+```bash
+shards init
+shards task new "Ship the rename" --priority high
+shards --owner comet task next --claim
+shards task finish t-H99K --outcome "Renamed; changelog updated"
+shards memory new "operator prefers terse output" --kind preference
+shards search terse
+```
+
+</Tab>
+</ArticleTabs>
+
+## Decisions
+
+- **Derived state is never stored.** Readiness and counts are computed when you read. Writes touch one file, so git or a sync client can work on the same folder.
+- **Rust, after first shelving it.** I first judged the startup gain too small for a CLI a human runs now and then. Agents call it in tight loops, which changed the math.
+- **A claim is a signal.** Locally nothing verifies who claims a task. It's an agreement between agents you trust on one machine.
+- **Reads never write.** Recall ranks on importance and the last update, so a read never dirties the folder.
+- **I kept the name Shards.** Crystal's package manager also ships a `shards` binary. I noted the clash as a known risk.
+
+## What I learned
+
+My old background daemon kept a warm index. Creating a task and listing right after missed the new task in every test run. Once the Rust core could scan the disk on each call, I deleted the daemon, and a write is now visible to the next read by design.
+
+A green test suite only proves the tests that exist. Mine passed while search through indexed quietly returned empty lists, because the decoder still expected the old payload.
+
+## What’s next
+
+I'm using Shards daily before I call it stable. Sync between devices, a hosted MCP endpoint and team workspaces are designed but not built. The desktop app is macOS only for now. Linux gets the CLI and MCP server.

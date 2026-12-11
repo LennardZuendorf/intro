@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { siteMetadata } from '@/data/site';
+import { site } from '@/content/home';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/_next/', '/public/']
       }
     ],
-    sitemap: `${siteMetadata.siteUrl}/sitemap.xml`,
-    host: siteMetadata.siteUrl
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url
   };
 }

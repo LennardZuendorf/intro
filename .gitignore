@@ -39,3 +39,9 @@ next-env.d.ts
 # cursor
 .history/
 .cursor/
+# vibe flow runtime state
+.vibe/
+
+# tests
+/test-results/
+/playwright-report/

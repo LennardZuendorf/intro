@@ -1,0 +1,71 @@
+export const frontmatter = {
+  name: 'indexed',
+  summary: 'Lokale Suche über Code, Doku und Tickets, für Agents.',
+  tagline: 'Ein lokaler Index über Code, Doku und Tickets, den Coding-Agents per MCP abfragen.',
+  highlights: [
+    'Ein Index über Code, Doku, Jira, Confluence, Outline und GitHub',
+    'Inkrementelle Updates und ein optionaler File-Watcher',
+    'Jeder Treffer trägt eine Ref, die ein Agent um den umliegenden Kontext erweitern kann'
+  ],
+  stack: 'Python · FAISS · LlamaIndex · Docling · tree-sitter · FastMCP',
+  since: '2025',
+  status: 'Alpha',
+  kind: 'Alpha',
+  tags: ['python', 'mcp', 'search'],
+  role: 'Allein: Produkt, Design, Umsetzung',
+  worksWith: 'Claude Code, Codex, OpenCode, Cursor, jeder MCP-Client',
+  lede: 'Ein lokaler semantischer Index über Code, Doku, Issues und Wikis, den Coding-Agents per MCP abfragen.',
+  tile: 'indexed',
+  site: 'https://indexed.sh',
+  repo: 'https://github.com/LennardZuendorf/indexed',
+  extra: [],
+  order: 1,
+  published: false
+};
+
+## Das Problem
+
+Coding-Agents suchen ihren Kontext mit grep zusammen. Sie suchen, öffnen eine Datei, lesen sie, öffnen die nächste. In einem kleinen Repo reicht das. In einem großen kostet jede gelesene Datei Tokens, und der Grund hinter einem Stück Code steht meistens in einem Ticket oder einer Wiki-Seite, die der Agent nie aufmacht.
+
+<Callout tile='indexed' title='Warum ich es gebaut habe'>
+  Keine einzelne Quelle hat die ganze Antwort. Im Code steht nicht, warum etwas entschieden wurde,
+  und ein Ticket zeigt nicht, was wirklich ausgeliefert wurde. Ich wollte pro Projekt einen lokalen
+  Index, den ein Agent mit einer Anfrage abfragen kann.
+</Callout>
+
+## Was ich gebaut habe
+
+- **Ein Index über alle Quellen.** Lokale Dateien, Jira, Confluence, Outline sowie GitHub-Issues und -PRs. Die Embeddings kommen aus einem lokalen Modell, es verlässt also nichts deinen Rechner.
+- **Treffer, denen man folgen kann.** Jeder Treffer trägt eine Ref. Sie lässt sich zum Treffer plus den Chunks darum herum erweitern.
+- **Bleibt aktuell.** Updates laufen inkrementell, und ein optionaler Watcher aktualisiert den Index, während du arbeitest.
+- **Editor-Support.** `indexed lsp` liefert denselben Index an VS Code, Neovim, Zed und Helix.
+- **Installer für Agents.** `indexed install` richtet MCP-Server und Skill für Claude Code, Codex oder OpenCode ein. Mit `--remove` ist es wieder weg.
+
+## So funktioniert es
+
+Jede Quelle durchläuft dieselben Schritte: lesen, konvertieren, chunken, embedden, indexieren. Code wird entlang seines Syntaxbaums zerlegt, Dokumente laufen durch Docling. Die Suche kann Vektor- und Stichwort-Ranking mischen. Eine eingecheckte `indexed.toml` legt fest, welche Collections ein Projekt durchsucht, und die Collections selbst liegen einmal in `~/.indexed`.
+
+```bash
+uv tool install indexed-sh
+indexed init
+indexed index create files --collection my-project --path ./src
+indexed index search "your query" --json
+indexed install claude-code
+```
+
+## Entscheidungen
+
+- **Vorerst nur lokal.** Zum Indexieren und Suchen braucht es keine API-Keys.
+- **Hybrid-Ranking als Standard.** Auf meinem Testset hat es die Qualität des Rerankers bei einem Bruchteil der Latenz erreicht. Reranking ist deshalb optional.
+- **Scope pro Anfrage.** Ein Server kann mehrere Repos bedienen. Eine Anfrage, die sich nicht zuordnen lässt, scheitert mit einer klaren Fehlermeldung, statt alles zu durchsuchen.
+- **Installer bearbeiten Text.** Config-Dateien behalten ihre Kommentare und Formatierung, und beim Entfernen ist alles wieder exakt wie vorher.
+
+## Was ich gelernt habe
+
+Probleme bei der Suche zeigen sich erst auf echten Daten. Ein Kommentar-Trenner in einer Testdatei kam einmal als bester Treffer zurück, vor jedem Wiki-Absatz, weil der Chunker ihn zu einem eigenen Chunk gemacht hatte. Solche Fragmente in den Chunk zu ziehen, zu dem sie gehören, hat es behoben, ohne einen Schwellenwert anzufassen.
+
+Auch die Latenz hat mich überrascht. Benchmarks in einem einzigen Prozess sahen schnell aus. Die CLI startet aber jedes Mal einen neuen Prozess, und die erste Suche war deutlich langsamer. Eine Zahl sagt erst etwas, wenn man weiß, wie sie gemessen wurde.
+
+## Wie es weitergeht
+
+Als Nächstes kommt eine gemeinsame Rangliste über Issues, Wiki-Seiten und Code für eine einzelne Frage. Danach die Git-Historie als Quelle und ein Code-Graph, damit die Suche Verbindungen wie „PR schließt Issue“ verfolgen kann.

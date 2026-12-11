@@ -1,15 +1,15 @@
 import { MetadataRoute } from 'next';
-import { siteMetadata } from '@/data/site';
+import { site } from '@/content/home';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: siteMetadata.title,
+    name: site.title,
     short_name: 'zuendorf.me',
-    description: siteMetadata.description,
+    description: site.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#ffffff',
+    background_color: '#fafaf9',
+    theme_color: '#fafaf9',
     icons: [
       {
         src: '/img/logo.png',

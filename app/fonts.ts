@@ -1,22 +1,21 @@
-import { Lato } from 'next/font/google';
-import localFont from 'next/font/local';
+import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
 
-export const lato = Lato({
-  weight: ['100', '300', '400', '700', '900'],
+export const geist = Geist({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-sans'
+  variable: '--font-geist'
 });
 
-export const spartan = localFont({
-  src: '../public/fonts/league_spartan.ttf',
-  weight: '900',
+export const geistMono = Geist_Mono({
+  subsets: ['latin'],
   display: 'swap',
-  variable: '--font-spartan'
+  variable: '--font-geist-mono'
 });
 
-export const roboto_mono = localFont({
-  src: '../public/fonts/roboto_mono.ttf',
+export const newsreader = Newsreader({
+  subsets: ['latin'],
+  style: ['italic'],
+  weight: ['400'],
   display: 'swap',
-  variable: '--font-mono'
+  variable: '--font-serif'
 });

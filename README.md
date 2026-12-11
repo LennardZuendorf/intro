@@ -1,23 +1,17 @@
-# intro v2
+# zuendorf.me
 
-#### Intro V2 is the next generation of my personal website, merging my personal website and portfolio page.
+Personal site: Next.js 16, React 19, Tailwind v4, Neobrutalism-styled primitives. Design source of truth is the
+"zuendorf.me — Design brief (E)" doc; the implementation plan is in `docs/superpowers/`.
 
-#### Build using Next.js 13 and shadcn/ui components (powered by tailwindcss and radix primitives). Uses a completely custom layout using Contentlayer for mdx based content.
+```bash
+pnpm install
+pnpm dev          # preview unpublished project pages here
+pnpm build        # fails if a published project still has a [placeholder]
+```
 
-## 🏗️ Tech Stack:
+## Content
 
-**Languages:** Typescript, Javascript, CSS, MDX
-
-**Frameworks:** Next.js, TailwindCSS, Contentlayer
-
-**Hosting:** Vercel
-
-## 🗳️ Status (Main):
-
-[![Check NextJs build](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml/badge.svg)](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml)
-
-## 👨‍💻 Author and Credits:
-
-**Author:** [@LennardZuendorf](https://github.com/LennardZuendorf)
-
-Based on [shadcn/ui](https://ui.shadcn.com) from [@shadcn](https://twitter.com/shadcn)
+- Home copy: `content/home.ts`
+- Projects: `content/projects/<slug>.mdx` (zod-validated front-matter, see `lib/projects.ts`).
+  Set `published: true` once every `[…]` placeholder is replaced; until then the page is dev-only.
+- Tokens, palettes (`.p-*`) and motion live once in `app/globals.css`.
