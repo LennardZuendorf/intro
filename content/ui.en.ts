@@ -3,9 +3,9 @@ export const uiEn = {
   nav: { about: 'About', projects: 'Projects', work: 'Work', contact: 'Contact' },
   sections: { about: 'About', now: 'Now', projects: 'Projects', work: 'Work', contact: 'Contact' },
   menu: {
-    open: 'Open command menu',
+    open: 'Open menu',
     button: 'Menu',
-    title: 'Command menu',
+    title: 'Menu',
     description: 'Search and jump to a section',
     placeholder: 'Search or jump to…',
     searchLabel: 'Search commands',
@@ -50,7 +50,7 @@ export const uiEn = {
   peek: { open: 'Open project page' },
   copy: { copy: 'Copy', copied: 'Copied' },
   home: {
-    rolePrefix: 'Product manager who',
+    rolePrefix: 'Fullstack Product Manager who',
     alsoOnMyMind: 'Also on my mind',
     fullHistory: 'Full history on LinkedIn'
   },

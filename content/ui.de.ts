@@ -2,18 +2,18 @@ import type { UI } from './ui.en';
 
 /** Deutsche UI-Texte. Gleiche Keys wie in ui.en.ts. */
 export const uiDe: UI = {
-  nav: { about: 'Über mich', projects: 'Projekte', work: 'Werdegang', contact: 'Kontakt' },
+  nav: { about: 'Über mich', projects: 'Projekte', work: 'Lebenslauf', contact: 'Kontakt' },
   sections: {
     about: 'Über mich',
-    now: 'Gerade',
+    now: 'Aktuell',
     projects: 'Projekte',
-    work: 'Werdegang',
+    work: 'Lebenslauf',
     contact: 'Kontakt'
   },
   menu: {
-    open: 'Befehlsmenü öffnen',
+    open: 'Menü öffnen',
     button: 'Menü',
-    title: 'Befehlsmenü',
+    title: 'Menü',
     description: 'Suchen und zu einem Abschnitt springen',
     placeholder: 'Suchen oder springen zu…',
     searchLabel: 'Befehle durchsuchen',
@@ -58,7 +58,7 @@ export const uiDe: UI = {
   peek: { open: 'Projektseite öffnen' },
   copy: { copy: 'Kopieren', copied: 'Kopiert' },
   home: {
-    rolePrefix: 'Product Manager, der',
+    rolePrefix: 'Fullstack Product Manager, der',
     alsoOnMyMind: 'Was mich sonst beschäftigt',
     fullHistory: 'Ganzer Lebenslauf auf LinkedIn'
   },

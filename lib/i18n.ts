@@ -27,15 +27,15 @@ export function stripLocale(pathname: string): string {
 
 export const metaText: Record<Locale, { title: string; description: string; ogLocale: string }> = {
   en: {
-    title: 'Lennard Zündorf — Product manager who builds',
+    title: 'Lennard Zündorf — Fullstack Product Manager',
     description:
-      'Personal site of Lennard Zündorf, a product manager in Stockholm. Day job at DIB Travel, developer tools on the side.',
+      'Personal site of Lennard Zündorf, a Fullstack Product Manager in Uppsala. Day job at DIB Travel, developer tools on the side.',
     ogLocale: 'en_US'
   },
   de: {
-    title: 'Lennard Zündorf — Product Manager, der baut',
+    title: 'Lennard Zündorf — Fullstack Product Manager',
     description:
-      'Persönliche Website von Lennard Zündorf, Product Manager in Stockholm. Hauptberuflich bei DIB Travel, nebenbei Developer-Tools.',
+      'Persönliche Website von Lennard Zündorf, Fullstack Product Manager in Uppsala. Hauptberuflich bei DIB Travel, nebenbei Developer-Tools.',
     ogLocale: 'de_DE'
   }
 };

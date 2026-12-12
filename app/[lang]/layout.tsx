@@ -43,8 +43,8 @@ export async function generateMetadata({
     description: m.description,
     keywords: [
       'Lennard Zündorf',
-      'Product Manager',
-      'Stockholm',
+      'Fullstack Product Manager',
+      'Uppsala',
       'Developer Tooling',
       'Agentic AI'
     ],
@@ -76,12 +76,14 @@ export default async function RootLayout({
   const lang: Locale = raw;
   const ui = getUI(lang);
   const projects = (await getAllProjects(lang)).map(toSummary);
-  const links = projects.map((p) => ({
-    slug: p.slug,
-    name: p.name,
-    linkable: p.linkable,
-    tile: p.tile
-  }));
+  const links = projects
+    .filter((p) => p.linkable)
+    .map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      linkable: p.linkable,
+      tile: p.tile
+    }));
 
   return (
     <html lang={lang} suppressHydrationWarning>

@@ -9,6 +9,7 @@ import { Ticker } from '@/components/ticker';
 import { CopyButton } from '@/components/copy-button';
 import { site } from '@/content/home';
 import { getAllProjects, toSummary } from '@/lib/projects';
+import { hasLinkableProjects } from '@/lib/project-visibility';
 import { getHome, getUI, isLocale, localHref, metaText } from '@/lib/i18n';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -35,17 +36,18 @@ export default async function Home({ params }: Props) {
   const home = getHome(lang);
   const ui = getUI(lang);
   const projects = (await getAllProjects(lang)).map(toSummary);
+  const showProjects = hasLinkableProjects(projects);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: site.name,
     url: site.url,
-    jobTitle: 'Product Manager',
+    jobTitle: 'Fullstack Product Manager',
     description: metaText[lang].description,
     inLanguage: lang,
     worksFor: { '@type': 'Organization', name: 'DIB Travel' },
-    address: { '@type': 'PostalAddress', addressLocality: 'Stockholm', addressCountry: 'SE' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Uppsala', addressCountry: 'SE' },
     sameAs: [site.linkedin, site.github]
   };
 
@@ -122,13 +124,19 @@ export default async function Home({ params }: Props) {
           </ul>
         </section>
 
-        <section id='projects' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>{ui.sections.projects}</SectionHeading>
-          <ProjectGrid projects={projects} />
-          <div className='mt-2'>
+        {showProjects ? (
+          <section id='projects' className='reveal flex scroll-mt-28 flex-col gap-5'>
+            <SectionHeading>{ui.sections.projects}</SectionHeading>
+            <ProjectGrid projects={projects} />
+            <div className='mt-2'>
+              <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />
+            </div>
+          </section>
+        ) : (
+          <div className='reveal'>
             <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />
           </div>
-        </section>
+        )}
 
         <section id='work' className='reveal flex scroll-mt-28 flex-col gap-5'>
           <SectionHeading>{ui.sections.work}</SectionHeading>

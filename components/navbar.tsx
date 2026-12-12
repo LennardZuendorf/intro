@@ -10,6 +10,7 @@ import { useLocale } from '@/components/locale-provider';
 import { GithubIcon, LinkedinIcon } from '@/components/icons';
 import { ProjectMark } from '@/components/project-tile';
 import { stripLocale } from '@/lib/i18n';
+import { hasLinkableProjects, homeSections } from '@/lib/project-visibility';
 import type { Frontmatter } from '@/lib/projects';
 import { site } from '@/content/home';
 import { cn } from '@/lib/utils';
@@ -57,7 +58,7 @@ export function Navbar({
             on: pathname === `/projects/${p.slug}`
           }))
       ]
-    : (['about', 'projects', 'work', 'contact'] as const).map((id) => ({
+    : homeSections(hasLinkableProjects(projects)).map((id) => ({
         label: ui.nav[id],
         tile: undefined as Frontmatter['tile'] | undefined,
         href: href(`/#${id}`),

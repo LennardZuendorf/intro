@@ -33,20 +33,20 @@ export async function generateMetadata({
 }
 
 const legalContentGerman = {
-  title: 'German Data Protection Declaration',
+  title: 'Datenschutzerklärung',
   contact: {
     name: 'Lennard Zündorf',
-    address: 'Danziger Str. 17, 10435 Berlin',
+    address: 'Studentvägen 21, 752 34 Uppsala, Schweden',
     email: 'lennard@zuendorf.me',
     phone: '+49 151 57731692'
   }
 };
 
 const legalContentEnglish = {
-  title: 'English Data Protection Declaration',
+  title: 'Privacy Policy',
   contact: {
     name: 'Lennard Zündorf',
-    address: 'Danziger Str. 17, 10435 Berlin',
+    address: 'Studentvägen 21, 752 34 Uppsala, Sweden',
     email: 'lennard@zuendorf.me',
     phone: '+49 151 57731692'
   }
@@ -66,8 +66,8 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
       </div>
       <Tabs defaultValue={lang === 'de' ? 'german' : 'english'} className='w-full'>
         <TabsList className='grid w-full grid-cols-2'>
-          <TabsTrigger value='german'>German</TabsTrigger>
-          <TabsTrigger value='english'>English</TabsTrigger>
+          <TabsTrigger value='german'>{lang === 'de' ? 'Deutsch' : 'German'}</TabsTrigger>
+          <TabsTrigger value='english'>{lang === 'de' ? 'Englisch' : 'English'}</TabsTrigger>
         </TabsList>
         <TabsContent value='german'>
           <Card>
@@ -91,8 +91,8 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
               <section className='space-y-4'>
                 <SectionTitle>Ihre Betroffenenrechte</SectionTitle>
                 <M className='leading-relaxed'>
-                  Unter den angegebenen Kontaktdaten unseres Datenschutzbeauftragten können Sie
-                  jederzeit folgende Rechte ausüben:
+                  Unter den oben angegebenen Kontaktdaten des Verantwortlichen können Sie jederzeit
+                  folgende Rechte ausüben:
                 </M>
                 <ul className='space-y-2 leading-relaxed text-sm lg:text-base list-disc pl-6'>
                   <li>
@@ -120,7 +120,18 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                 <M className='leading-relaxed'>
                   Sie können sich jederzeit mit einer Beschwerde an eine Aufsichtsbehörde wenden, z.
                   B. an die zuständige Aufsichtsbehörde des Bundeslands Ihres Wohnsitzes oder an die
-                  für uns als verantwortliche Stelle zuständige Behörde.
+                  für uns als verantwortliche Stelle zuständige Behörde. Da der Verantwortliche in
+                  Schweden ansässig ist, ist dies die schwedische Aufsichtsbehörde
+                  Integritetsskyddsmyndigheten (
+                  <a
+                    href='https://www.imy.se'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='underline hover:no-underline'
+                  >
+                    imy.se
+                  </a>
+                  ).
                 </M>
                 <M className='leading-relaxed'>
                   Eine Liste der Aufsichtsbehörden (für den nichtöffentlichen Bereich) mit Anschrift
@@ -175,12 +186,17 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                 <SubTitle className='mt-4'>Empfänger:</SubTitle>
                 <M className='leading-relaxed'>
                   Empfänger der Daten sind ggf. technische Dienstleister, die für den Betrieb und
-                  die Wartung unserer Webseite als Auftragsverarbeiter tätig werden.
+                  die Wartung unserer Webseite als Auftragsverarbeiter tätig werden. Die Website
+                  wird bei Vercel Inc. (USA) gehostet, die zudem Reichweiten- und
+                  Performance-Messung (Vercel Web Analytics und Speed Insights) ohne Cookies und
+                  ohne Profilbildung bereitstellt.
                 </M>
 
                 <SubTitle className='mt-4'>Drittlandtransfer:</SubTitle>
                 <M className='leading-relaxed'>
-                  Die erhobenen Daten werden ggf. in folgende Drittländer übertragen: USA
+                  Die erhobenen Daten werden ggf. in folgende Drittländer übertragen: USA (Vercel
+                  Inc.; Grundlage: EU-US Data Privacy Framework, Art. 45 DSGVO, bzw.
+                  Standardvertragsklauseln)
                 </M>
 
                 <SubTitle className='mt-4'>Speicherdauer:</SubTitle>
@@ -205,37 +221,6 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                   Funktionsfähigkeit unserer Website nicht gewährleistet. Zudem können einzelne
                   Dienste und Services nicht verfügbar oder eingeschränkt sein. Aus diesem Grund ist
                   ein Widerspruch ausgeschlossen.
-                </M>
-              </section>
-
-              <section className='space-y-4'>
-                <SectionTitle>Verwendung von Scriptbibliotheken (Google Webfonts)</SectionTitle>
-                <M className='leading-relaxed'>
-                  Um unsere Inhalte browserübergreifend korrekt und grafisch ansprechend
-                  darzustellen, verwenden wir auf dieser Website &ldquo;Google Web Fonts&rdquo; der
-                  Google LLC (1600 Amphitheatre Parkway, Mountain View, CA 94043, USA; nachfolgend
-                  &ldquo;Google&rdquo;) zur Darstellung von Schriften.
-                </M>
-                <M className='leading-relaxed'>
-                  Weitere Informationen zu Google Web Fonts finden Sie{' '}
-                  <a
-                    href='https://developers.google.com/fonts/faq'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='underline hover:no-underline'
-                  >
-                    hier
-                  </a>{' '}
-                  und in der{' '}
-                  <a
-                    href='https://policies.google.com/privacy'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='underline hover:no-underline'
-                  >
-                    Datenschutzerklärung von Google
-                  </a>
-                  .
                 </M>
               </section>
 
@@ -288,11 +273,10 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
               </section>
 
               <section className='space-y-4'>
-                <SectionTitle>Fragen an den Datenschutzbeauftragten</SectionTitle>
+                <SectionTitle>Fragen zum Datenschutz</SectionTitle>
                 <M className='leading-relaxed'>
-                  Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte eine E-Mail oder
-                  wenden Sie sich direkt an die für den Datenschutz verantwortliche Person in
-                  unserer Organisation:
+                  Wenn Sie Fragen zum Datenschutz haben, schreiben Sie dem Verantwortlichen bitte
+                  eine E-Mail oder wenden Sie sich direkt an:
                 </M>
                 <div className='pl-6 space-y-1 text-sm'>
                   <p className='font-medium'>{legalContentGerman.contact.name}</p>
@@ -337,7 +321,7 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                 <SectionTitle>Your Data Subject Rights</SectionTitle>
                 <M className='leading-relaxed'>
                   You can exercise the following rights at any time using the contact details
-                  provided for our data protection officer:
+                  provided for the controller above:
                 </M>
                 <ul className='space-y-2 leading-relaxed text-sm lg:text-base list-disc pl-6'>
                   <li>
@@ -362,7 +346,17 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                 <M className='leading-relaxed'>
                   You can contact a supervisory authority with a complaint at any time, e.g. the
                   competent supervisory authority of the federal state of your residence or the
-                  authority responsible for us.
+                  authority responsible for us. As the controller is based in Sweden, this is the
+                  Swedish Integritetsskyddsmyndigheten (
+                  <a
+                    href='https://www.imy.se'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='underline hover:no-underline'
+                  >
+                    imy.se
+                  </a>
+                  ).
                 </M>
                 <M className='leading-relaxed'>
                   A list of supervisory authorities (for the non-public sector) with addresses can
@@ -416,12 +410,16 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                 <SubTitle className='mt-4'>Recipients:</SubTitle>
                 <M className='leading-relaxed'>
                   Recipients of the data may be technical service providers who act as processors
-                  for the operation and maintenance of our website.
+                  for the operation and maintenance of our website. The website is hosted by Vercel
+                  Inc. (USA), which also provides cookie-free, profile-free audience and performance
+                  measurement (Vercel Web Analytics and Speed Insights).
                 </M>
 
                 <SubTitle className='mt-4'>Third Country Transfer:</SubTitle>
                 <M className='leading-relaxed'>
                   The collected data may be transferred to the following third countries: USA
+                  (Vercel Inc.; basis: EU-US Data Privacy Framework, Art. 45 GDPR, or standard
+                  contractual clauses)
                 </M>
 
                 <SubTitle className='mt-4'>Storage Duration:</SubTitle>
@@ -444,37 +442,6 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
                   functionality of our website cannot be guaranteed. In addition, individual
                   services and services may not be available or may be restricted. For this reason,
                   an objection is excluded.
-                </M>
-              </section>
-
-              <section className='space-y-4'>
-                <SectionTitle>Use of Script Libraries (Google Web Fonts)</SectionTitle>
-                <M className='leading-relaxed'>
-                  In order to display our content correctly and graphically appealing across
-                  browsers, we use &ldquo;Google Web Fonts&rdquo; from Google LLC (1600 Amphitheatre
-                  Parkway, Mountain View, CA 94043, USA; hereinafter &ldquo;Google&rdquo;) to
-                  display fonts on this website.
-                </M>
-                <M className='leading-relaxed'>
-                  Further information on Google Web Fonts can be found{' '}
-                  <a
-                    href='https://developers.google.com/fonts/faq'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='underline hover:no-underline'
-                  >
-                    here
-                  </a>{' '}
-                  and in{' '}
-                  <a
-                    href='https://policies.google.com/privacy'
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='underline hover:no-underline'
-                  >
-                    Google&apos;s privacy policy
-                  </a>
-                  .
                 </M>
               </section>
 
@@ -525,10 +492,10 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
               </section>
 
               <section className='space-y-4'>
-                <SectionTitle>Questions to the Data Protection Officer</SectionTitle>
+                <SectionTitle>Questions About Data Protection</SectionTitle>
                 <M className='leading-relaxed'>
-                  If you have any questions about data protection, please send us an email or
-                  contact the person responsible for data protection in our organization directly:
+                  If you have any questions about data protection, please email the controller or
+                  contact them directly:
                 </M>
                 <div className='pl-6 space-y-1 text-sm'>
                   <p className='font-medium'>{legalContentEnglish.contact.name}</p>

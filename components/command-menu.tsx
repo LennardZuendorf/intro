@@ -13,6 +13,7 @@ import { ProjectMark } from '@/components/project-tile';
 import { usePhone } from '@/hooks/use-media';
 import { PALETTES } from '@/lib/palettes';
 import { LOCALES } from '@/lib/i18n';
+import { hasLinkableProjects, homeSections } from '@/lib/project-visibility';
 import { site } from '@/content/home';
 import type { Frontmatter } from '@/lib/projects';
 import { Copy, Languages, Palette, SunMoon } from 'lucide-react';
@@ -101,11 +102,11 @@ function Menu({
     const heads = Array.from(document.querySelectorAll<HTMLElement>('article h2[id]'));
     return heads.length
       ? heads.map((h) => ({ id: h.id, label: h.textContent ?? h.id }))
-      : (['about', 'projects', 'work', 'contact'] as const).map((id) => ({
+      : homeSections(hasLinkableProjects(projects)).map((id) => ({
           id,
           label: ui.nav[id]
         }));
-  }, [open, ui]);
+  }, [open, ui, projects]);
 
   const reset = () => {
     setPage('root');

@@ -1,20 +1,19 @@
 export const frontmatter = {
   name: 'Shards',
-  summary: 'Tasks for humans and agents, in Markdown files you own.',
-  tagline:
-    'A task manager you share with your agents, over one folder of Markdown. App, CLI and MCP.',
+  summary: 'Tasks for humans and agents, in your own local Markdown files.',
+  tagline: 'One folder of Markdown that you and your agents both work from. App, CLI and MCP.',
   highlights: [
     'Todoist-style tasks in a folder of plain Markdown, with no database or account',
     'An agent claims, works on and finishes a task from the CLI or over MCP',
     'Agent memories and scratchpads sit in the same vault as your notes'
   ],
-  stack: 'Rust · Tauri 2 · React · MCP',
+  stack: 'Rust · Tauri · React · MCP',
   since: '2026',
   status: 'Preview',
   kind: 'Preview',
   tags: ['rust', 'tauri', 'mcp'],
   role: 'Solo: product, design, build',
-  worksWith: 'Claude Code, Cowork, any MCP client',
+  worksWith: 'Claude Code, Cowork, Codex, Cursor',
   lede: 'A task manager that people and their agents share. A desktop app, a CLI and an MCP server all work on one local folder of Markdown files.',
   tile: 'shards',
   repo: 'https://github.com/LennardZuendorf/shards',
@@ -25,9 +24,9 @@ export const frontmatter = {
 
 ## The problem
 
-If you run several coding agents next to your own to-do list, work ends up spread over Todoist, Obsidian, TODO.md files and each agent's private memory. Every agent starts cold, and you can't see what any of them is doing.
+If you run several agents, for coding but mostly for knowledge work, next to your own to-do list, work ends up spread over Todoist, Obsidian, TODO.md files and each agent's private memory. Every agent starts cold, and you can't see what any of them is doing.
 
-Hosted MCP for Todoist doesn't fix that. I found no tool that puts a proper task app, local Markdown and agent memory in one place. Shards grew out of mesh, an earlier CLI and MCP core that had claims, dependencies and memories but no due dates and no UI.
+I found no tool that puts a proper task app, local Markdown and agent memory in one place. Shards grew out of mesh, an earlier CLI and MCP core that had claims, dependencies and memories but no due dates and no UI.
 
 ## What I built
 
@@ -42,7 +41,7 @@ Hosted MCP for Todoist doesn't fix that. I found no tool that puts a proper task
 
 `shards init` writes a small config and creates the vault. You can point it at an existing folder such as an Obsidian vault. There is no daemon and no database. The CLI reads and writes the files directly, and the desktop app watches the folder so it updates when an agent edits something.
 
-An agent works in a loop. It claims the next ready task, does the work, and finishes it with a short outcome for the next reader. When `task next` exits with code 3, the queue is empty.
+Once an agent is properly set up, it works in a loop. It claims the next ready task, does the work, and finishes it with a short outcome for the next reader. When `task next` exits with code 3, the queue is empty.
 
 <ArticleTabs>
 <Tab label='Install'>
@@ -52,7 +51,7 @@ brew install LennardZuendorf/tap/shards-cli
 ```
 
 </Tab>
-<Tab label='Agent loop'>
+<Tab label='Theoretical agent loop'>
 
 ```bash
 shards init
