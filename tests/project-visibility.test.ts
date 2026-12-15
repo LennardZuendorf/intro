@@ -28,14 +28,16 @@ describe('linkable follows the data and the environment', () => {
   const restore = () => {
     process.env = { ...env };
   };
-  it('unpublished is hidden in production, shown in preview', () => {
+  it('unpublished is hidden in production, shown with SHOW_UNPUBLISHED=1', () => {
     const e = process.env as Record<string, string | undefined>;
     e.NODE_ENV = 'production';
-    delete e.VERCEL_ENV;
+    delete e.SHOW_UNPUBLISHED;
     expect(isDev()).toBe(false);
     expect(toSummary(project(false)).linkable).toBe(false);
     expect(toSummary(project(true)).linkable).toBe(true);
     e.VERCEL_ENV = 'preview';
+    expect(toSummary(project(false)).linkable).toBe(false);
+    e.SHOW_UNPUBLISHED = '1';
     expect(toSummary(project(false)).linkable).toBe(true);
     restore();
   });

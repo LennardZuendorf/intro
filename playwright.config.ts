@@ -29,8 +29,8 @@ export default defineConfig({
   ],
   webServer: [
     {
-      // Production build, preview environment so unpublished projects are reachable too.
-      command: `VERCEL_ENV=preview pnpm build && VERCEL_ENV=preview pnpm start -p ${PORT}`,
+      // Production build, SHOW_UNPUBLISHED=1 so unpublished projects are reachable too.
+      command: `SHOW_UNPUBLISHED=1 pnpm build && SHOW_UNPUBLISHED=1 pnpm start -p ${PORT}`,
       url: `http://localhost:${PORT}`,
       reuseExistingServer: !process.env.CI,
       timeout: 300_000

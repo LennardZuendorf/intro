@@ -16,4 +16,4 @@ Architecture, components and technical constraints.
   It does not scan `content/home*.ts`.
 - Theme via next-themes (class, light default, no system). Palette class on `<html>` set by an inline pre-paint script (`lib/palettes.ts`).
 - UI primitives are hand-written in RetroUI/Neobrutalism style (registry unreachable from the sandbox); cmdk + vaul for the command menu.
-- Tests: `pnpm test` (vitest, `tests/`), `pnpm test:e2e` (Playwright, `e2e/`, builds in preview mode), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.
+- Tests: `pnpm test` (vitest, `tests/`), `pnpm test:e2e` (Playwright, `e2e/`, builds with SHOW_UNPUBLISHED=1; set it on Vercel previews to see unpublished projects), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.
