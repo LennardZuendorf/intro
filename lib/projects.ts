@@ -78,6 +78,9 @@ export async function loadProject(slug: string, lang: Locale = 'en'): Promise<Pr
 /** Plain-data view of a project, safe to hand to client components. */
 export type ProjectSummary = Omit<Project, 'Body' | 'headings'> & { linkable: boolean };
 
+/** A linkable project as the navbar and the command menu list it. */
+export type ProjectLink = Pick<ProjectSummary, 'slug' | 'name' | 'tile'>;
+
 /**
  * Unpublished projects are visible in local dev, or in a production build with SHOW_UNPUBLISHED=1
  * (set it on Vercel previews to review them). Without it, previews match what ships.

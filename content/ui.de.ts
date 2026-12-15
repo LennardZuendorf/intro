@@ -48,7 +48,6 @@ export const uiDe: UI = {
     theme: 'Hell/Dunkel umschalten',
     main: 'Hauptnavigation',
     projects: 'Projekte',
-    onThisPage: 'Auf dieser Seite',
     close: 'Schließen',
     copyEmail: 'E-Mail-Adresse kopieren'
   },
@@ -83,6 +82,5 @@ export const uiDe: UI = {
     title: 'Seite nicht gefunden',
     text: 'Die Seite, die du suchst, gibt es hier nicht.',
     home: 'Zur Startseite'
-  },
-  legal: { title: 'Impressum & Datenschutz' }
+  }
 };

@@ -1,8 +1,9 @@
 export const PALETTES = [
-  { id: 'mono', label: 'Mono', light: '#171717', dark: '#ededed' },
-  { id: 'paper', label: 'Paper', light: '#ffd84d', dark: '#ffd84d' },
-  { id: 'mint', label: 'Mint', light: '#7be0a6', dark: '#5fd39a' },
-  { id: 'blueprint', label: 'Blueprint', light: '#8fb8ff', dark: '#6ea0ff' }
+  // `swatch` colours the command-menu swatch; names come from the UI strings
+  { id: 'mono', swatch: '#171717' },
+  { id: 'paper', swatch: '#ffd84d' },
+  { id: 'mint', swatch: '#7be0a6' },
+  { id: 'blueprint', swatch: '#8fb8ff' }
 ] as const;
 
 export type PaletteId = (typeof PALETTES)[number]['id'];

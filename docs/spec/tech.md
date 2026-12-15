@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-10
+updated: 2026-12-15
 ---
 
 # Tech
@@ -14,6 +14,6 @@ Architecture, components and technical constraints.
 - Content: `content/home*.ts`, `content/ui.*.ts`, `content/projects/<slug>[.de].mdx` with zod-checked front matter, rendered by `@next/mdx`.
 - Content gate: `scripts/check-content.mjs` runs before `next build` and fails on `[…]` placeholders in published project MDX.
   It does not scan `content/home*.ts`.
-- Theme via next-themes (class, light default, no system). Palette class on `<html>` set by an inline pre-paint script (`lib/palettes.ts`).
+- Theme via next-themes (class, follows the system by default). Palette class on `<html>` set by an inline pre-paint script (`lib/palettes.ts`).
 - UI primitives are hand-written in RetroUI/Neobrutalism style (registry unreachable from the sandbox); cmdk + vaul for the command menu.
 - Tests: `pnpm test` (vitest, `tests/`), `pnpm test:e2e` (Playwright, `e2e/`, builds with SHOW_UNPUBLISHED=1; set it on Vercel previews to see unpublished projects), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.

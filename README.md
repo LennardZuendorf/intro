@@ -13,5 +13,5 @@ pnpm build        # fails if a published project still has a [placeholder]
 
 - Home copy: `content/home.ts`
 - Projects: `content/projects/<slug>.mdx` (zod-validated front-matter, see `lib/projects.ts`).
-  Set `published: true` once every `[…]` placeholder is replaced; until then the page is dev-only.
+  Set `published: true` once every `[…]` placeholder is replaced; until then it shows only in `pnpm dev` or a build with `SHOW_UNPUBLISHED=1`.
 - Tokens, palettes (`.p-*`) and motion live once in `app/globals.css`.

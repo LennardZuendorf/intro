@@ -40,7 +40,6 @@ export const uiEn = {
     theme: 'Toggle theme',
     main: 'Main',
     projects: 'Projects',
-    onThisPage: 'On this page',
     close: 'Close',
     copyEmail: 'Copy email address'
   },
@@ -75,8 +74,7 @@ export const uiEn = {
     title: 'Page not found',
     text: 'The page you requested could not be found.',
     home: 'Return home'
-  },
-  legal: { title: 'Legal & Privacy' }
+  }
 };
 
 export type UI = typeof uiEn;

@@ -4,7 +4,6 @@ export const site = {
   email: 'lennard@zuendorf.me',
   github: 'https://github.com/lennardzuendorf',
   linkedin: 'https://www.linkedin.com/in/lennard-zuendorf/',
-  location: 'Uppsala',
   title: 'Lennard Zündorf — Fullstack Product Manager',
   description:
     'Personal site of Lennard Zündorf, a Fullstack Product Manager in Uppsala. Day job at DIB Travel, developer tools on the side.'

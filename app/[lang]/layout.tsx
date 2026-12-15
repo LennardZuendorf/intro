@@ -13,7 +13,7 @@ import { LocaleProvider } from '@/components/locale-provider';
 import { LOCALES, getUI, isLocale, metaText, type Locale } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { site } from '@/content/home';
-import { getAllProjects, toSummary } from '@/lib/projects';
+import { getAllProjects, toSummary, type ProjectLink } from '@/lib/projects';
 import { paletteBootScript } from '@/lib/palettes';
 
 export const viewport: Viewport = {
@@ -75,15 +75,11 @@ export default async function RootLayout({
   if (!isLocale(raw)) notFound();
   const lang: Locale = raw;
   const ui = getUI(lang);
-  const projects = (await getAllProjects(lang)).map(toSummary);
-  const links = projects
+  // only linkable projects reach the navbar and the command menu
+  const links: ProjectLink[] = (await getAllProjects(lang))
+    .map(toSummary)
     .filter((p) => p.linkable)
-    .map((p) => ({
-      slug: p.slug,
-      name: p.name,
-      linkable: p.linkable,
-      tile: p.tile
-    }));
+    .map(({ slug, name, tile }) => ({ slug, name, tile }));
 
   return (
     <html lang={lang} suppressHydrationWarning>

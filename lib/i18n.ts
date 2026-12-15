@@ -1,6 +1,6 @@
 import { uiEn, type UI } from '@/content/ui.en';
 import { uiDe } from '@/content/ui.de';
-import { home as homeEn, type Home } from '@/content/home';
+import { home as homeEn, site, type Home } from '@/content/home';
 import { homeDe } from '@/content/home.de';
 
 export const LOCALES = ['en', 'de'] as const;
@@ -26,14 +26,9 @@ export function stripLocale(pathname: string): string {
 }
 
 export const metaText: Record<Locale, { title: string; description: string; ogLocale: string }> = {
-  en: {
-    title: 'Lennard Zündorf — Fullstack Product Manager',
-    description:
-      'Personal site of Lennard Zündorf, a Fullstack Product Manager in Uppsala. Day job at DIB Travel, developer tools on the side.',
-    ogLocale: 'en_US'
-  },
+  en: { title: site.title, description: site.description, ogLocale: 'en_US' },
   de: {
-    title: 'Lennard Zündorf — Fullstack Product Manager',
+    title: site.title,
     description:
       'Persönliche Website von Lennard Zündorf, Fullstack Product Manager in Uppsala. Hauptberuflich bei DIB Travel, nebenbei Developer-Tools.',
     ogLocale: 'de_DE'

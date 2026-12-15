@@ -37,6 +37,7 @@ export default async function Home({ params }: Props) {
   const ui = getUI(lang);
   const projects = (await getAllProjects(lang)).map(toSummary);
   const showProjects = hasLinkableProjects(projects);
+  const ticker = <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -61,20 +62,12 @@ export default async function Home({ params }: Props) {
 
       <div className='relative mx-auto flex w-full max-w-[680px] flex-col gap-[72px] px-5 pt-24 pb-24'>
         <header id='top' className='flex flex-col gap-6'>
-          <div className='ld flex flex-col gap-2.5' style={{ ['--d' as string]: '.15s' }}>
+          <div className='ld [--d:.15s] flex flex-col gap-2.5'>
             <NameDecode name={site.name} />
             <TypingLine phrases={home.typing} />
           </div>
-          <p
-            className='ld m-0 text-[19px] leading-[1.6] text-pretty'
-            style={{ ['--d' as string]: '.35s' }}
-          >
-            {home.intro}
-          </p>
-          <div
-            className='ld flex items-center gap-3 font-mono text-[13px] text-muted-foreground'
-            style={{ ['--d' as string]: '.5s' }}
-          >
+          <p className='ld [--d:.35s] m-0 text-[19px] leading-[1.6] text-pretty'>{home.intro}</p>
+          <div className='ld [--d:.5s] flex items-center gap-3 font-mono text-[13px] text-muted-foreground'>
             <span
               aria-hidden='true'
               className='live-dot relative size-2.5 rounded-full bg-foreground'
@@ -128,14 +121,10 @@ export default async function Home({ params }: Props) {
           <section id='projects' className='reveal flex scroll-mt-28 flex-col gap-5'>
             <SectionHeading>{ui.sections.projects}</SectionHeading>
             <ProjectGrid projects={projects} />
-            <div className='mt-2'>
-              <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />
-            </div>
+            <div className='mt-2'>{ticker}</div>
           </section>
         ) : (
-          <div className='reveal'>
-            <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />
-          </div>
+          <div className='reveal'>{ticker}</div>
         )}
 
         <section id='work' className='reveal flex scroll-mt-28 flex-col gap-5'>
