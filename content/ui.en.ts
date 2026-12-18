@@ -3,9 +3,9 @@ export const uiEn = {
   nav: { about: 'About', projects: 'Projects', work: 'Work', contact: 'Contact' },
   sections: { about: 'About', now: 'Now', projects: 'Projects', work: 'Work', contact: 'Contact' },
   menu: {
-    open: 'Open command menu',
+    open: 'Open menu',
     button: 'Menu',
-    title: 'Command menu',
+    title: 'Menu',
     description: 'Search and jump to a section',
     placeholder: 'Search or jump to…',
     searchLabel: 'Search commands',
@@ -40,7 +40,6 @@ export const uiEn = {
     theme: 'Toggle theme',
     main: 'Main',
     projects: 'Projects',
-    onThisPage: 'On this page',
     close: 'Close',
     copyEmail: 'Copy email address'
   },
@@ -50,7 +49,7 @@ export const uiEn = {
   peek: { open: 'Open project page' },
   copy: { copy: 'Copy', copied: 'Copied' },
   home: {
-    rolePrefix: 'Product manager who',
+    rolePrefix: 'Fullstack Product Manager who',
     alsoOnMyMind: 'Also on my mind',
     fullHistory: 'Full history on LinkedIn'
   },
@@ -75,8 +74,7 @@ export const uiEn = {
     title: 'Page not found',
     text: 'The page you requested could not be found.',
     home: 'Return home'
-  },
-  legal: { title: 'Legal & Privacy' }
+  }
 };
 
 export type UI = typeof uiEn;

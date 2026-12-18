@@ -37,7 +37,7 @@ export default async function Image() {
         <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
           {site.name}
         </div>
-        <div style={{ fontSize: 36, color: '#5E5E5E' }}>Product manager who builds</div>
+        <div style={{ fontSize: 36, color: '#5E5E5E' }}>Fullstack Product Manager who builds</div>
         <div style={{ fontSize: 24, fontFamily: 'monospace', color: '#5E5E5E' }}>zuendorf.me</div>
       </div>
     </div>,

@@ -15,11 +15,6 @@ const level = (p: number, strong: boolean) => {
   return 0;
 };
 
-const PULSES_H = [
-  { y: 128, dur: 9000, delay: -1000 },
-  { y: 320, dur: 12000, delay: -5500 },
-  { y: 512, dur: 7000, delay: -3000 }
-];
 const PULSES_V = [
   { x: 256, dur: 11000, delay: -2000 },
   { x: 1024, dur: 8000, delay: -7000 },
@@ -28,7 +23,7 @@ const PULSES_V = [
 
 /**
  * Full-width animated grid behind navbar + hero: 32px lines (stronger every 4th), random lit cells
- * (~1 in 5 at full strength), 3+3 pulses, a scan band and an outlined cell that snaps under the cursor.
+ * (~1 in 5 at full strength), 3 vertical pulses and an outlined cell that snaps under the cursor.
  * One canvas, ~30fps, paused off-screen; reduced motion paints one static frame.
  */
 export function HeroGrid() {
@@ -133,29 +128,12 @@ export function HeroGrid() {
         return;
       }
 
-      // pulses along lines
+      // vertical pulses along lines
       ctx.globalAlpha = 0.95;
-      for (const p of PULSES_H) {
-        const t = (((now - p.delay) % p.dur) + p.dur) % p.dur;
-        ctx.fillRect(-90 + (t / p.dur) * (w + 90), p.y, 72, 2);
-      }
       for (const p of PULSES_V) {
         const t = (((now - p.delay) % p.dur) + p.dur) % p.dur;
         ctx.fillRect(p.x, -90 + (t / p.dur) * (h + 90), 2, 72);
       }
-
-      // slow scan band (9s, ease in-out)
-      const st = (now % 9000) / 9000;
-      const eased = st < 0.5 ? 2 * st * st : 1 - Math.pow(-2 * st + 2, 2) / 2;
-      const bandW = w * 0.3;
-      const bx = -bandW + eased * (w + bandW);
-      const g = ctx.createLinearGradient(bx, 0, bx + bandW, 0);
-      g.addColorStop(0, 'rgba(0,0,0,0)');
-      g.addColorStop(0.5, grid);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.globalAlpha = 0.14;
-      ctx.fillRect(bx, 0, bandW, h);
 
       // outlined cell under the cursor
       if (pointer && finePointer.matches && pointer.y >= 0 && pointer.y < h) {

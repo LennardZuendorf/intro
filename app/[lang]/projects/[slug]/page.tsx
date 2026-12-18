@@ -68,13 +68,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   return (
     <div className='mx-auto flex w-full max-w-[1080px] flex-col gap-10 px-5 pt-28 pb-20'>
       <header id='top' className='flex max-w-[780px] flex-col gap-4'>
-        <div className='ld mono-label' style={{ ['--d' as string]: '.05s' }}>
+        <div className='ld [--d:.05s] mono-label'>
           <Link href={href('/#projects')} className='inline-flex min-h-11 items-center'>
             {ui.project.crumb}
           </Link>{' '}
           / {project.name}
         </div>
-        <div className='ld flex flex-wrap gap-2' style={{ ['--d' as string]: '.1s' }}>
+        <div className='ld [--d:.1s] flex flex-wrap gap-2'>
           <span className='tag'>{ui.project.indie}</span>
           {project.kind ? <span className='tag'>{project.kind}</span> : null}
           <span className='tag'>{project.since}–</span>
@@ -82,19 +82,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <Tag key={t} id={t} />
           ))}
         </div>
-        <h1
-          className='ld m-0 text-[48px] leading-none font-semibold tracking-[-0.035em] max-[619px]:text-[40px]'
-          style={{ ['--d' as string]: '.15s' }}
-        >
+        <h1 className='ld [--d:.15s] m-0 text-[48px] leading-none font-semibold tracking-[-0.035em] max-[619px]:text-[40px]'>
           {project.name}
         </h1>
-        <p
-          className='ld m-0 text-xl leading-[1.6] text-pretty'
-          style={{ ['--d' as string]: '.25s' }}
-        >
-          {project.lede}
-        </p>
-        <div className='ld flex flex-wrap gap-3 pt-1' style={{ ['--d' as string]: '.35s' }}>
+        <p className='ld [--d:.25s] m-0 text-xl leading-[1.6] text-pretty'>{project.lede}</p>
+        <div className='ld [--d:.35s] flex flex-wrap gap-3 pt-1'>
           {project.repo ? (
             <Button asChild>
               <a href={project.repo}>{ui.project.github}</a>
@@ -157,15 +149,15 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         className='grid max-w-[1080px] grid-cols-2 gap-4 border-t-2 border-border pt-6 max-[619px]:grid-cols-1'
       >
         {[
-          { p: prev, dir: '←', label: ui.project.previous },
-          { p: next, dir: '→', label: ui.project.next }
-        ].map(({ p, dir, label }) => (
+          { p: prev, label: `← ${ui.project.previous}` },
+          { p: next, label: `${ui.project.next} →` }
+        ].map(({ p, label }) => (
           <Link
             key={label}
             href={href(`/projects/${p.slug}`)}
             className='lift-sm flex flex-col gap-1 rounded-[10px] border-2 border-border bg-card px-[18px] py-3.5 no-underline'
           >
-            <span className='mono-label'>{dir === '←' ? `← ${label}` : `${label} →`}</span>
+            <span className='mono-label'>{label}</span>
             <span className='flex items-center gap-2 font-semibold'>
               <ProjectMark tile={p.tile} size={20} />
               {p.name}

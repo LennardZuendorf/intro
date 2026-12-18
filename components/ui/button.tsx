@@ -15,28 +15,22 @@ const buttonVariants = cva(
       },
       size: {
         default: 'h-10 px-4 text-sm max-[619px]:h-11',
-        sm: 'h-8 px-3 text-sm',
-        lg: 'h-11 px-5 text-base',
-        icon: 'size-9 border-0 shadow-none hover:translate-0 hover:shadow-none active:translate-0'
+        sm: 'h-8 px-3 text-sm'
       }
     },
     defaultVariants: { variant: 'default', size: 'default' }
   }
 );
 
-interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
+function Button({
+  className,
+  variant,
+  size,
+  asChild = false,
+  ...props
+}: React.ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+  const Comp = asChild ? Slot : 'button';
+  return <Comp className={cn(buttonVariants({ variant, size, className }))} {...props} />;
 }
-
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
-    return (
-      <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
-    );
-  }
-);
-Button.displayName = 'Button';
 
 export { Button };

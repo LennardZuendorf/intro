@@ -51,7 +51,7 @@ const ShipMark = ({ size }: { size: number }) => (
   </svg>
 );
 
-/** Small square mark used in the facts card and the "Why I built it" callout. */
+/** Small square mark: navbar, command menu, cards, facts card and the "Why I built it" callout. */
 export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number }) {
   if (tile === 'indexed')
     return (

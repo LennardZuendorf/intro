@@ -2,7 +2,8 @@ import createMDX from '@next/mdx';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  turbopack: {},
+  // The production-like e2e run builds into its own folder so it does not clobber .next
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   async redirects() {
     return [
@@ -23,5 +24,4 @@ const nextConfig = {
   }
 };
 
-const withMDX = createMDX({});
-export default withMDX(nextConfig);
+export default createMDX()(nextConfig);

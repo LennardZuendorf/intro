@@ -46,6 +46,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
       {/* breaks out of the 680px column: one row of four on wide screens */}
       <div className='relative left-1/2 grid w-[min(1080px,calc(100vw-40px))] -translate-x-1/2 grid-cols-4 gap-[18px] max-[1020px]:grid-cols-2 max-[619px]:grid-cols-1'>
         {projects.map((p) => {
+          const label = p.linkable ? p.kind : ui.card.soon;
           const body = (
             <>
               <ProjectTile
@@ -59,9 +60,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
                     <ProjectMark tile={p.tile} size={20} />
                     {p.name}
                   </span>
-                  {(p.linkable ? p.kind : ui.card.soon) ? (
-                    <span className='tag shrink-0'>{p.linkable ? p.kind : ui.card.soon}</span>
-                  ) : null}
+                  {label ? <span className='tag shrink-0'>{label}</span> : null}
                 </div>
                 <span className='text-sm leading-normal text-muted-foreground'>{p.summary}</span>
                 <span className='mt-auto flex flex-wrap items-center justify-between gap-1.5 pt-1'>
@@ -79,8 +78,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
               </div>
               <span
                 aria-hidden='true'
-                className='peekbar pointer-events-none absolute right-0 bottom-0 left-0 h-[3px] bg-accent-foreground'
-                style={{ background: 'var(--foreground)' }}
+                className='peekbar pointer-events-none absolute right-0 bottom-0 left-0 h-[3px] bg-foreground'
               />
             </>
           );

@@ -10,7 +10,7 @@ Current direction and milestones. Tasks live in the GitHub issues linked per mil
 
 - Done: site redesign (branch `claude/ecstatic-wozniak-u66g1n`, verified 2026-12-10): new tokens and palettes, navbar,
   command menu, hero, home sections, project pages, English/German, legal, OG images, cleanup.
-- Now: fill the placeholders, decide which projects to publish (see Product open items), merge the redesign PR.
+- Now: merge the redesign PR (launch without projects, 2026-12-15 changes); publish projects later one by one.
 
 ## Milestones: two sites, one repo
 

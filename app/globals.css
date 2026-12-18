@@ -11,7 +11,6 @@
   --muted-foreground: #5e5e5e;
   --input: #e2e2df; /* the 1px "line" */
   --muted: #efefec; /* soft fills */
-  --dot: #d6d6d2;
   --ring: #171717;
   --accent: #ffffff;
   --accent-foreground: #171717;
@@ -27,7 +26,6 @@
   --muted-foreground: #a0a0a0;
   --input: #272727;
   --muted: #191919;
-  --dot: #303030;
   --ring: #ededed;
   --accent: #141414;
   --accent-foreground: #ededed;
@@ -72,7 +70,6 @@
   --color-card-foreground: var(--foreground);
   --color-border: var(--border);
   --color-line: var(--input);
-  --color-ring: var(--ring);
   --color-overlay: var(--overlay);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -150,11 +147,6 @@
   .lift-sm:active {
     transform: translate(3px, 3px);
     box-shadow: none;
-  }
-  .gfx {
-    background-color: var(--muted);
-    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-    background-size: 10px 10px;
   }
   .mono-label {
     font-family: var(--font-mono);
@@ -268,21 +260,10 @@
   transition: transform 0.12s ease;
 }
 
-.scroll-progress {
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .ld {
     animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--d, 0s);
-  }
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress {
-      animation: draw linear both;
-      animation-timeline: scroll(root);
-    }
   }
   @supports (animation-timeline: view()) {
     .reveal {
@@ -306,8 +287,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .caret,
-  .peekbar,
-  .scroll-progress {
+  .peekbar {
     display: none;
   }
   .ticker-track {
@@ -591,18 +571,6 @@
 .article h2:nth-of-type(2) + ul > li::before {
   content: none;
 }
-.article pre {
-  margin: 4px 0;
-  padding: 16px 18px;
-  background: var(--card);
-  border: 2px solid var(--border);
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 1.8;
-  overflow-x: auto;
-  white-space: pre;
-}
 .article .term {
   margin: 4px 0;
   border: 2px solid var(--border);
@@ -642,12 +610,11 @@
 .article .term pre {
   margin: 0;
   padding: 14px 18px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
+  font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre;
 }
 .term .p {
   color: #2bb673;

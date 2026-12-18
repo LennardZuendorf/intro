@@ -3,19 +3,16 @@ import type { MDXComponents } from 'mdx/types';
 import { ProjectMark } from '@/components/project-tile';
 import { ArticleTabs, Tab } from '@/components/article-tabs';
 import { CodeBlock } from '@/components/code-block';
+import { textOf } from '@/lib/code';
+import type { Frontmatter } from '@/lib/projects';
 import { slugify } from '@/lib/utils';
-
-const text = (children: React.ReactNode): string =>
-  React.Children.toArray(children)
-    .map((c) => (typeof c === 'string' ? c : ''))
-    .join('');
 
 function Callout({
   tile,
   title,
   children
 }: {
-  tile: 'indexed' | 'vibe-kit' | 'shards' | 'ship';
+  tile: Frontmatter['tile'];
   title: string;
   children: React.ReactNode;
 }) {
@@ -34,7 +31,7 @@ function Callout({
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    h2: ({ children }) => <h2 id={slugify(text(children))}>{children}</h2>,
+    h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
     pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
     Callout,
     ArticleTabs,

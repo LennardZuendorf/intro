@@ -1,5 +1,6 @@
 # Build outputs
 .next
+.next-prod
 out
 build
 dist

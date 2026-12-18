@@ -1,6 +1,6 @@
 export const frontmatter = {
   name: 'indexed',
-  summary: 'Local-first search over your code, docs and tickets, for agents.',
+  summary: 'Local-first search over your code, docs and tickets, for AI agents.',
   tagline: 'A local index over code, docs and tickets that coding agents can query over MCP.',
   highlights: [
     'One index over code, docs, Jira, Confluence, Outline and GitHub',
@@ -9,12 +9,12 @@ export const frontmatter = {
   ],
   stack: 'Python · FAISS · LlamaIndex · Docling · tree-sitter · FastMCP',
   since: '2025',
-  status: 'Alpha',
-  kind: 'Alpha',
+  status: 'Beta',
+  kind: 'Beta',
   tags: ['python', 'mcp', 'search'],
   role: 'Solo: product, design, build',
   worksWith: 'Claude Code, Codex, OpenCode, Cursor, any MCP client',
-  lede: 'A local semantic index over code, docs, issues and wikis, served to coding agents over MCP.',
+  lede: 'A local semantic index over code, docs, issues and wikis, served to coding agents over MCP and a CLI.',
   tile: 'indexed',
   site: 'https://indexed.sh',
   repo: 'https://github.com/LennardZuendorf/indexed',
@@ -25,46 +25,46 @@ export const frontmatter = {
 
 ## The problem
 
-Coding agents find context with grep. They search, open a file, read it, open the next one. On a small repo that works. On a large one every read costs tokens, and the reason behind a piece of code is usually in a ticket or a wiki page the agent never opens.
+Coding agents find context with grep. They search, open a file, read it, open the next one. On a small repo that works. On a well designed repo it might also work. On a larger repo it costs a lot of tokens, and if context is spread outside the repo, it becomes a real struggle to get all the information without spending a lot of tokens and actively prompting the agent to read Jira, GitHub or other sources.
 
 <Callout tile='indexed' title='Why I built it'>
   No single source has the whole answer. Code doesn't say why a decision was made, and a ticket
-  doesn't show what shipped. I wanted one local index per project that an agent can ask once.
+  doesn't show what shipped. I wanted one local index per project that an agent can ask once. I use
+  it for coding, but also for knowledge work and at my job, when I need to bring together code, docs
+  in repos, internal wikis and issues to find information.
 </Callout>
 
 ## What I built
 
-- **One index across sources.** Local files, Jira, Confluence, Outline and GitHub issues and PRs. Embeddings come from a local model, so nothing leaves your machine.
-- **Hits you can follow.** Each hit carries a ref. Expanding it gives you the match plus the chunks around it.
+- **One index across sources.** Local files, Jira, Confluence, Outline and GitHub issues and PRs. Embeddings come from a local model, so indexing and search run on your machine. What leaves it is whatever an agent with a cloud model reads from the results.
+- **Hits you can follow.** Each hit carries a ref. Expanding it gives an agent the match plus the chunks around it, and LSP lets it walk the path from there.
 - **Stays current.** Updates are incremental, and an optional watcher refreshes the index while you work.
 - **Editor support.** `indexed lsp` serves the same index to VS Code, Neovim, Zed and Helix.
 - **Agent installers.** `indexed install` sets up the MCP server and a skill for Claude Code, Codex or OpenCode. `--remove` undoes it.
 
 ## How it works
 
-Every source goes through the same steps: read, convert, chunk, embed, index. Code is split along its syntax tree, and documents go through Docling. Search can mix vector and keyword ranking. A committed `indexed.toml` says which collections a project searches, and the collections themselves live once in `~/.indexed`.
+Every source goes through the same steps: read, convert, chunk, embed, index. Code is split along its syntax tree, and documents go through Docling. Search can mix vector and keyword ranking. A local `indexed.toml` says which collections a project searches, and the collections themselves live once in a global `~/.indexed`.
 
 ```bash
 uv tool install indexed-sh
 indexed init
 indexed index create files --collection my-project --path ./src
-indexed index search "your query" --json
 indexed install claude-code
+indexed index search "your query" --json
 ```
 
 ## Decisions
 
 - **Local only, for now.** No API keys are needed to index or search.
 - **Hybrid ranking by default.** On my test set it matched the reranker's quality at a fraction of the latency, so reranking is opt-in.
-- **Scope per request.** One server can serve several repos. A request that can't be placed fails with a clear error instead of searching everything.
-- **Installers edit text.** Config files keep their comments and formatting, and removing the install restores them exactly.
 
 ## What I learned
 
-Retrieval problems only show up on real data. A comment separator in a test file once came back as the top hit, above every wiki paragraph, because the chunker had made it its own chunk. Merging such fragments into the chunk they belong to fixed it without touching any threshold.
+Search quality only shows up on real data. Test data looked fine. Real wikis and tickets exposed the gaps, and the fix was in how content is split up, not in tuning settings.
 
-Latency surprised me too. Benchmarks inside one process looked fast, but the CLI starts a new process every time, and the first search was far slower. A number only means something once you know how it was measured.
+Speed has to be measured the way people actually use it. Benchmarks looked fast, but a real first search was much slower. A number only means something once you know how it was measured.
 
 ## What’s next
 
-Next up is one ranked list across issues, wiki pages and code for a single question. After that, git history as a source and a code graph, so retrieval can follow links like a PR closing an issue.
+I'm working on making search better across all sources, so one question can draw on code, docs and tickets together and follow the connections between them.

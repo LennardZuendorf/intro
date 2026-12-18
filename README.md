@@ -38,7 +38,7 @@ pnpm install
 pnpm dev            # unpublished project pages render here
 pnpm build          # fails if a published project still has a [placeholder]
 pnpm test           # vitest
-pnpm test:e2e       # Playwright, builds in preview mode
+pnpm test:e2e       # Playwright, builds with SHOW_UNPUBLISHED=1
 pnpm lint && pnpm format:check && pnpm exec tsc --noEmit
 ```
 
@@ -46,7 +46,7 @@ pnpm lint && pnpm format:check && pnpm exec tsc --noEmit
 
 - Home copy: `content/home.ts` (English), `content/home.de.ts` (German); UI strings in `content/ui.*.ts`.
 - Projects: `content/projects/<slug>[.de].mdx`, front matter checked by zod (`lib/projects.ts`).
-  Set `published: true` once every `[…]` placeholder is replaced; until then the page renders only in dev.
+  Set `published: true` once every `[…]` placeholder is replaced; until then it shows only in `pnpm dev` or a build with `SHOW_UNPUBLISHED=1`.
 - Tokens, palettes (`.p-*`) and motion live once in `app/globals.css`.
 
 ## Spec

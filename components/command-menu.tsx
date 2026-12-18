@@ -13,11 +13,14 @@ import { ProjectMark } from '@/components/project-tile';
 import { usePhone } from '@/hooks/use-media';
 import { PALETTES } from '@/lib/palettes';
 import { LOCALES } from '@/lib/i18n';
+import { homeSections } from '@/lib/project-visibility';
 import { site } from '@/content/home';
-import type { Frontmatter } from '@/lib/projects';
+import type { ProjectLink } from '@/lib/projects';
 import { Copy, Languages, Palette, SunMoon } from 'lucide-react';
 
 type Page = 'root' | 'palette' | 'language';
+const chip =
+  'h-7 shrink-0 cursor-pointer rounded-md border border-line px-2 font-mono text-[11px] text-muted-foreground hover:border-border hover:text-foreground';
 type Item = {
   id: string;
   group: string;
@@ -27,22 +30,16 @@ type Item = {
   keywords?: string;
   run: () => void;
 };
-type Ctx = { open: boolean; setOpen: (v: boolean) => void; openAt: (page: Page) => void };
-const MenuContext = React.createContext<Ctx>({
-  open: false,
-  setOpen: () => {},
-  openAt: () => {}
-});
+type Ctx = { setOpen: (v: boolean) => void; openAt: (page: Page) => void };
+const MenuContext = React.createContext<Ctx>({ setOpen: () => {}, openAt: () => {} });
 export const useCommandMenu = () => React.useContext(MenuContext);
-
-type Link = { slug: string; name: string; linkable: boolean; tile: Frontmatter['tile'] };
 
 /** Opens from ⌘K / Ctrl K anywhere, the navbar button, or "Menu" on phones. */
 export function CommandMenuProvider({
   projects,
   children
 }: {
-  projects: Link[];
+  projects: ProjectLink[];
   children: React.ReactNode;
 }) {
   const [open, setOpen] = React.useState(false);
@@ -68,7 +65,7 @@ export function CommandMenuProvider({
   }, [open]);
 
   return (
-    <MenuContext.Provider value={{ open, setOpen, openAt }}>
+    <MenuContext.Provider value={{ setOpen, openAt }}>
       {children}
       <Menu open={open} setOpen={setOpen} page={page} setPage={setPage} projects={projects} />
     </MenuContext.Provider>
@@ -86,7 +83,7 @@ function Menu({
   setOpen: (v: boolean) => void;
   page: Page;
   setPage: (p: Page) => void;
-  projects: Link[];
+  projects: ProjectLink[];
 }) {
   const router = useRouter();
   const phone = usePhone();
@@ -101,11 +98,8 @@ function Menu({
     const heads = Array.from(document.querySelectorAll<HTMLElement>('article h2[id]'));
     return heads.length
       ? heads.map((h) => ({ id: h.id, label: h.textContent ?? h.id }))
-      : (['about', 'projects', 'work', 'contact'] as const).map((id) => ({
-          id,
-          label: ui.nav[id]
-        }));
-  }, [open, ui]);
+      : homeSections(projects.length > 0).map((id) => ({ id, label: ui.nav[id] }));
+  }, [open, ui, projects]);
 
   const reset = () => {
     setPage('root');
@@ -138,18 +132,16 @@ function Menu({
       label: x.label,
       run: () => go(x.id)
     })),
-    ...projects
-      .filter((p) => p.linkable)
-      .map((p) => ({
-        id: `p-${p.slug}`,
-        group: ui.menu.groups.projects,
-        label: p.name,
-        icon: <ProjectMark tile={p.tile} size={20} />,
-        run: () => {
-          close();
-          router.push(href(`/projects/${p.slug}`));
-        }
-      })),
+    ...projects.map((p) => ({
+      id: `p-${p.slug}`,
+      group: ui.menu.groups.projects,
+      label: p.name,
+      icon: <ProjectMark tile={p.tile} size={20} />,
+      run: () => {
+        close();
+        router.push(href(`/projects/${p.slug}`));
+      }
+    })),
     {
       id: 'gh',
       group: ui.menu.groups.elsewhere,
@@ -218,7 +210,7 @@ function Menu({
       <span
         aria-hidden='true'
         className='size-[18px] rounded-full border-2 border-border'
-        style={{ background: `linear-gradient(135deg, var(--background) 50%, ${p.light} 50%)` }}
+        style={{ background: `linear-gradient(135deg, var(--background) 50%, ${p.swatch} 50%)` }}
       />
     ),
     run: () => {
@@ -260,11 +252,7 @@ function Menu({
     >
       <div className='flex items-center gap-2 border-b-2 border-border px-4'>
         {page !== 'root' ? (
-          <button
-            type='button'
-            onClick={reset}
-            className='h-7 shrink-0 cursor-pointer rounded-md border border-line px-2 font-mono text-[11px] text-muted-foreground hover:border-border hover:text-foreground'
-          >
+          <button type='button' onClick={reset} className={chip}>
             ← {ui.menu.back}
           </button>
         ) : null}
@@ -275,11 +263,7 @@ function Menu({
           aria-label={ui.menu.searchLabel}
           className='h-[52px] min-w-0 flex-1 border-0 bg-transparent text-base outline-none'
         />
-        <button
-          type='button'
-          onClick={close}
-          className='h-7 shrink-0 cursor-pointer rounded-md border border-line px-2 font-mono text-[11px] text-muted-foreground hover:border-border hover:text-foreground'
-        >
+        <button type='button' onClick={close} className={chip}>
           {phone ? ui.menu.close : ui.menu.esc}
         </button>
       </div>

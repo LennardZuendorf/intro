@@ -1,20 +1,19 @@
 export const frontmatter = {
   name: 'Shards',
-  summary: 'Aufgaben für Menschen und Agents, in deinen eigenen Markdown-Dateien.',
-  tagline:
-    'Ein Taskmanager, den du mit deinen Agents teilst, auf einem Ordner voller Markdown. App, CLI und MCP.',
+  summary: 'Aufgaben für Menschen und Agents, in eigenen lokalen Markdown-Dateien.',
+  tagline: 'Ein Ordner voller Markdown, mit dem du und deine Agents arbeitet. App, CLI und MCP.',
   highlights: [
     'Aufgaben wie in Todoist, in einem Ordner mit reinem Markdown, ohne Datenbank und ohne Account',
     'Ein Agent übernimmt eine Aufgabe, bearbeitet sie und schließt sie ab, über die CLI oder per MCP',
-    'Memories und Scratchpads der Agents liegen im selben Vault wie deine Notizen'
+    'Erinnerungen und Scratchpads der Agents liegen im selben Vault wie deine Notizen'
   ],
-  stack: 'Rust · Tauri 2 · React · MCP',
+  stack: 'Rust · Tauri · React · MCP',
   since: '2026',
   status: 'Preview',
   kind: 'Preview',
   tags: ['rust', 'tauri', 'mcp'],
   role: 'Solo: Produkt, Design, Umsetzung',
-  worksWith: 'Claude Code, Cowork, jeder MCP-Client',
+  worksWith: 'Claude Code, Cowork, Codex, Cursor',
   lede: 'Ein Taskmanager, den sich Menschen und ihre Agents teilen. Eine Desktop-App, eine CLI und ein MCP-Server arbeiten alle auf demselben lokalen Ordner mit Markdown-Dateien.',
   tile: 'shards',
   repo: 'https://github.com/LennardZuendorf/shards',
@@ -25,9 +24,9 @@ export const frontmatter = {
 
 ## Das Problem
 
-Wer mehrere Coding-Agents neben der eigenen To-do-Liste laufen lässt, hat seine Arbeit irgendwann über Todoist, Obsidian, TODO.md-Dateien und das private Gedächtnis jedes Agents verteilt. Jeder Agent fängt bei null an, und man sieht nicht, woran einer gerade arbeitet.
+Wer mehrere Agenten, für Programmierung und vor allem für Wissensarbeit, neben der eigenen To-do-Liste laufen lässt, hat seine Arbeit irgendwann über Todoist, Obsidian, TODO.md-Dateien und das private Gedächtnis jedes Agents verteilt. Jeder Agent fängt bei null an, und man sieht nicht, woran einer gerade arbeitet.
 
-Gehostetes MCP von Todoist löst das nicht. Ich habe kein Tool gefunden, das eine richtige Task-App, lokales Markdown und Agent-Memory an einem Ort verbindet. Shards ist aus mesh entstanden, einem früheren CLI- und MCP-Kern mit Claims, Abhängigkeiten und Memories, aber ohne Fälligkeitsdaten und ohne UI.
+Ich habe kein Tool gefunden, das eine richtige Task-App, lokales Markdown und Agent-Memory an einem Ort verbindet. Shards ist aus mesh entstanden, einem früheren CLI- und MCP-Kern mit Claims, Abhängigkeiten und Memories, aber ohne Fälligkeitsdaten und ohne UI.
 
 ## Was ich gebaut habe
 
@@ -42,7 +41,7 @@ Gehostetes MCP von Todoist löst das nicht. Ich habe kein Tool gefunden, das ein
 
 `shards init` schreibt eine kleine Config und legt den Vault an. Du kannst auch einen bestehenden Ordner angeben, zum Beispiel einen Obsidian-Vault. Es gibt keinen Daemon und keine Datenbank. Die CLI liest und schreibt die Dateien direkt, und die Desktop-App beobachtet den Ordner und aktualisiert sich, wenn ein Agent etwas ändert.
 
-Ein Agent arbeitet in einer Schleife. Er übernimmt die nächste freie Aufgabe, erledigt sie und schließt sie mit einem kurzen Ergebnis für den nächsten Leser ab. Endet `task next` mit Exit-Code 3, ist die Warteschlange leer.
+Sobald ein Agent richtig eingerichtet ist, arbeitet er in einer Schleife. Er übernimmt die nächste freie Aufgabe, erledigt sie und schließt sie mit einem kurzen Ergebnis für den nächsten Leser ab. Endet `task next` mit Exit-Code 3, ist die Warteschlange leer.
 
 <ArticleTabs>
 <Tab label='Installieren'>
@@ -52,7 +51,7 @@ brew install LennardZuendorf/tap/shards-cli
 ```
 
 </Tab>
-<Tab label='Agent-Schleife'>
+<Tab label='Theoretische Agent-Schleife'>
 
 ```bash
 shards init
