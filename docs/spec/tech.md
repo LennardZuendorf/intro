@@ -1,22 +1,34 @@
 ---
 type: hub
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Tech
 
-Architecture, components and technical constraints. The bullets describe the code as it is today;
-the target shape is in [monorepo](concepts/monorepo.md) and arrives through [the plan](plan.md).
+Architecture, components and technical constraints. "Today" describes the code as it is;
+"Target" is the shape [the plan](plan.md) moves to.
 
 ## Today
 
 - Next.js 16 (App Router), React 19, Tailwind 4, TypeScript 5.9 (held back by eslint-config-next peers), pnpm.
-- Routing: pages live under `app/[lang]`. `proxy.ts` rewrites English URLs to an internal `/en` segment, lets `/de` through,
-  and 308-redirects a literal `/en` away. `lib/i18n.ts` (`stripLocale`, `localHref`) maps between public and internal paths.
-- Metadata: localized pages use `generateMetadata` per locale (title, description, canonical, hreflang pair).
-- Content: `content/home*.ts`, `content/ui.*.ts`, `content/projects/<slug>[.de].mdx` with zod-checked front matter, rendered by `@next/mdx`.
-- Content gate: `scripts/check-content.mjs` runs before `next build` and fails on `[…]` placeholders in published project MDX.
-  It does not scan `content/home*.ts`.
-- Theme via next-themes (class, follows the system by default). Palette class on `<html>` set by an inline pre-paint script (`lib/palettes.ts`).
-- UI primitives are hand-written in RetroUI/Neobrutalism style (registry unreachable from the sandbox); cmdk + vaul for the command menu.
-- Tests: `pnpm test` (vitest, `tests/`), `pnpm test:e2e` (Playwright, `e2e/`, builds with SHOW_UNPUBLISHED=1; set it on Vercel previews to see unpublished projects), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.
+  One app at the repo root; `proxy.ts` never reads the host, so zuendorf.me and ignitr.dev get the same site.
+- [i18n routing](tech/i18n-routing.md): `proxy.ts`, `lib/i18n.ts` and the locale provider; EN at `/`, DE at `/de`; per-locale metadata.
+- [Content pipeline](tech/content-pipeline.md): content files, zod front matter, project visibility (`published`, `SHOW_UNPUBLISHED`), the content gate, short links.
+- [Theming](tech/theming.md): tokens, system-default theme, palettes, pre-paint script, fonts, hand-written primitives.
+- [CI and release](platform/ci-and-release.md): PR build (lint, format, build; no tests in CI yet), Playwright projects, `main` is staging, a published release deploys production.
+- Tests: `pnpm test` (vitest), `pnpm test:e2e` (Playwright), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.
+
+## Target
+
+- [Monorepo](concepts/monorepo.md): `apps/intro`, `apps/ignitr`, `packages/ui`, `packages/catalogue`.
+- [Vite+ toolchain](concepts/vite-plus-toolchain.md): root `vite.config.ts`, task graph, old → new commands, what M0 verifies.
+- [UI package](concepts/ui-package.md): token layers (base, Work, Night, Work-only palettes), Tailwind 4 use from the apps, exports, fonts.
+- [Catalogue schema](concepts/catalogue-schema.md): zod schema, rules across entries, getters and the subdomain redirect map.
+- [Profile README](concepts/profile-readme.md): root README generated from the catalogue, markers, CI staleness check.
+- [Vercel projects](platform/vercel-projects.md): two projects, root directories, ignored build steps, domains and wildcard DNS, env vars.
+- [Release per app](platform/release-per-app.md) (proposal): `intro@x.y.z` / `ignitr@x.y.z` tags and a production branch per app.
+
+## Decisions
+
+- [Next.js on a Vite+ toolchain](decisions/nextjs-on-vite-plus.md) · [monorepo in the profile repo](decisions/monorepo-in-profile-repo.md) ·
+  [subdomains redirect to paths](decisions/subdomains-redirect-to-paths.md).

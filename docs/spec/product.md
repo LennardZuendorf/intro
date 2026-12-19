@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Product
@@ -20,15 +20,23 @@ What the product is for and who uses it.
 ## zuendorf.me today
 
 - Lennard Zündorf's personal site. Pitch: a product manager who builds. Readers are recruiters, peers and collaborators.
-- Pages: home `/` (about, beliefs, now, projects, ticker, work, contact), `/projects/<slug>` articles, `/legal`, 404.
-- Languages: English at `/`, German at `/de`. Every page exists in both, with its own title, description and canonical.
-- Projects: indexed, Vibe Kit, Shards, Shiplog. A project appears only when its MDX sets `published: true`;
-  with none published, every project surface (section, menu entries) is hidden. Launch is without projects.
-- Visitors pick a colour palette (Mono default) and light or dark theme; both persist.
-- ⌘K command menu (bottom sheet on phones) for navigation, projects, palette and links.
-- ignitr.dev points at this same site today; nothing checks the host.
+- English at `/`, German at `/de`; every page exists in both, with its own title, description and canonical.
+- Projects (indexed, Vibe Kit, Shards, Shiplog) appear only when published; launch is without projects.
+- [Home](areas/home.md): one-column home page, its sections, project surfaces hidden while nothing is published.
+- [Project pages](areas/project-pages.md): shared `/projects/<slug>` template, pre-rendering, the published gate.
+- [Legal](areas/legal.md): imprint and privacy, per-locale metadata, listed third parties.
+- [Command menu](areas/command-menu.md): ⌘K menu and phone bottom sheet, language, palette and theme actions.
 
-## Open items (owner decides)
+## ignitr.dev and zuendorf.me (target)
 
-- Which projects to publish on zuendorf.me; the Shiplog article is still a placeholder.
-- Which current projects (indexed, Shiplog) also get an ignitr.dev page; what `ship.ignitr.dev` runs on.
+- [ignitr.dev index](concepts/ignitr-index.md): home page sections, ordering, status badges, empty states.
+- [Product landing page](concepts/ignitr-landing-page.md): vibe and shards, section by section; catalogue vs page content.
+- [Tool page](concepts/ignitr-tool-page.md): proxy, mesh, python-bench-action, remote (draft).
+- [CV page](concepts/cv-page.md): `/cv` and `/de/cv`, data source, print rules.
+- [Work ↔ night switch](flows/work-night-switch.md): crossing between the sites, path mapping, what the e2e asserts.
+- [Subdomain redirect](flows/subdomain-redirect.md): `*.ignitr.dev` to a page, the map, status codes, DNS exceptions.
+- [Project lifecycle](flows/project-lifecycle.md): idea → catalogue → ignitr page → story → profile README → release → archive.
+
+## Open items
+
+- Owner decisions, each with options and the milestone it blocks: [open items](questions/open-items.md).

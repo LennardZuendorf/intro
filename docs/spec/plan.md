@@ -5,7 +5,7 @@ updated: 2026-12-19
 
 # Plan
 
-Current direction and milestones. Tasks live in the GitHub issues linked per milestone
+Current direction and milestones. Each milestone is a GitHub milestone with one parent issue and its sub-issues
 (tracking issue: [#33](https://github.com/LennardZuendorf/intro/issues/33)); this file holds only the milestones and the evidence that closes each.
 
 - Done: site redesign (branch `claude/ecstatic-wozniak-u66g1n`, verified 2026-12-10): new tokens and palettes, navbar,
@@ -31,8 +31,15 @@ Each milestone ends with the site live and working; none leaves production half-
 Order: M0 → M1 → M2 → M3, then M4–M6 and M8 in any order, M7 last.
 M2 may move before M1 if a single history move is preferred; M1 must not start until M0 passes.
 
+## Runbooks and proposals
+
+- [Repo move](concepts/repo-move.md): M2 step by step, with rollback.
+- [Release per app](platform/release-per-app.md) (proposal): decide in M1.
+- [Open items](questions/open-items.md): owner decisions and the milestone each blocks.
+
 ## Consider
 
 - Extend the content gate to `content/home*.ts` (lands in M1 as a `vp run` task).
+- Run vitest and Playwright in CI (today CI only lints and builds; lands in M1).
 - Widen the footer column (680px) to match project pages (1080px).
 - Close superseded redesign PRs (#20, #21, #22) once #23 merges.
