@@ -3,32 +3,20 @@ import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
 
-const eslintConfig = defineConfig([
+export default defineConfig([
   ...nextVitals,
   ...nextTs,
   prettier,
-  {
-    rules: {
-      // Custom rule overrides can be added here
-      // Example: 'react/no-unescaped-entities': 'off',
-    }
-  },
-  // Override default ignores of eslint-config-next
+  // Replaces eslint-config-next's default ignores
   globalIgnores([
     '.next/**',
+    '.next-prod/**',
     'out/**',
     'build/**',
     'next-env.d.ts',
-    'node_modules/**',
-    '.contentlayer/**',
     'public/**',
-    '.fleet/**',
-    '.idea/**',
-    '.husky/**',
     '.history/**',
-    'dist/**',
-    'coverage/**'
+    'test-results/**',
+    'playwright-report/**'
   ])
 ]);
-
-export default eslintConfig;

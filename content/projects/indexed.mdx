@@ -1,0 +1,70 @@
+export const frontmatter = {
+  name: 'indexed',
+  summary: 'Local-first search over your code, docs and tickets, for AI agents.',
+  tagline: 'A local index over code, docs and tickets that coding agents can query over MCP.',
+  highlights: [
+    'One index over code, docs, Jira, Confluence, Outline and GitHub',
+    'Incremental updates and an optional file watcher',
+    'Every hit carries a ref an agent can expand into nearby context'
+  ],
+  stack: 'Python · FAISS · LlamaIndex · Docling · tree-sitter · FastMCP',
+  since: '2025',
+  status: 'Beta',
+  kind: 'Beta',
+  tags: ['python', 'mcp', 'search'],
+  role: 'Solo: product, design, build',
+  worksWith: 'Claude Code, Codex, OpenCode, Cursor, any MCP client',
+  lede: 'A local semantic index over code, docs, issues and wikis, served to coding agents over MCP and a CLI.',
+  tile: 'indexed',
+  site: 'https://indexed.sh',
+  repo: 'https://github.com/LennardZuendorf/indexed',
+  extra: [],
+  order: 1,
+  published: false
+};
+
+## The problem
+
+Coding agents find context with grep. They search, open a file, read it, open the next one. On a small repo that works. On a well designed repo it might also work. On a larger repo it costs a lot of tokens, and if context is spread outside the repo, it becomes a real struggle to get all the information without spending a lot of tokens and actively prompting the agent to read Jira, GitHub or other sources.
+
+<Callout tile='indexed' title='Why I built it'>
+  No single source has the whole answer. Code doesn't say why a decision was made, and a ticket
+  doesn't show what shipped. I wanted one local index per project that an agent can ask once. I use
+  it for coding, but also for knowledge work and at my job, when I need to bring together code, docs
+  in repos, internal wikis and issues to find information.
+</Callout>
+
+## What I built
+
+- **One index across sources.** Local files, Jira, Confluence, Outline and GitHub issues and PRs. Embeddings come from a local model, so indexing and search run on your machine. What leaves it is whatever an agent with a cloud model reads from the results.
+- **Hits you can follow.** Each hit carries a ref. Expanding it gives an agent the match plus the chunks around it, and LSP lets it walk the path from there.
+- **Stays current.** Updates are incremental, and an optional watcher refreshes the index while you work.
+- **Editor support.** `indexed lsp` serves the same index to VS Code, Neovim, Zed and Helix.
+- **Agent installers.** `indexed install` sets up the MCP server and a skill for Claude Code, Codex or OpenCode. `--remove` undoes it.
+
+## How it works
+
+Every source goes through the same steps: read, convert, chunk, embed, index. Code is split along its syntax tree, and documents go through Docling. Search can mix vector and keyword ranking. A local `indexed.toml` says which collections a project searches, and the collections themselves live once in a global `~/.indexed`.
+
+```bash
+uv tool install indexed-sh
+indexed init
+indexed index create files --collection my-project --path ./src
+indexed install claude-code
+indexed index search "your query" --json
+```
+
+## Decisions
+
+- **Local only, for now.** No API keys are needed to index or search.
+- **Hybrid ranking by default.** On my test set it matched the reranker's quality at a fraction of the latency, so reranking is opt-in.
+
+## What I learned
+
+Search quality only shows up on real data. Test data looked fine. Real wikis and tickets exposed the gaps, and the fix was in how content is split up, not in tuning settings.
+
+Speed has to be measured the way people actually use it. Benchmarks looked fast, but a real first search was much slower. A number only means something once you know how it was measured.
+
+## What’s next
+
+I'm working on making search better across all sources, so one question can draw on code, docs and tickets together and follow the connections between them.

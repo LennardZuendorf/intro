@@ -1,0 +1,41 @@
+import * as React from 'react';
+import type { MDXComponents } from 'mdx/types';
+import { ProjectMark } from '@/components/project-tile';
+import { ArticleTabs, Tab } from '@/components/article-tabs';
+import { CodeBlock } from '@/components/code-block';
+import { textOf } from '@/lib/code';
+import type { Frontmatter } from '@/lib/projects';
+import { slugify } from '@/lib/utils';
+
+function Callout({
+  tile,
+  title,
+  children
+}: {
+  tile: Frontmatter['tile'];
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className='callout'>
+      <div className='mark'>
+        <ProjectMark tile={tile} size={48} />
+      </div>
+      <div className='body'>
+        <b>{title}</b>
+        <span>{children}</span>
+      </div>
+    </div>
+  );
+}
+
+export function useMDXComponents(components: MDXComponents): MDXComponents {
+  return {
+    h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
+    pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+    Callout,
+    ArticleTabs,
+    Tab,
+    ...components
+  };
+}

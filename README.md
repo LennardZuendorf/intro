@@ -1,23 +1,62 @@
-# intro v2
+# zuendorf.me (and soon ignitr.dev)
 
-#### Intro V2 is the next generation of my personal website, merging my personal website and portfolio page.
+Source of [zuendorf.me](https://zuendorf.me), Lennard Zündorf's personal site: Next.js 16, React 19, Tailwind 4,
+hand-written neobrutalist primitives, English and German.
 
-#### Build using Next.js 13 and shadcn/ui components (powered by tailwindcss and radix primitives). Uses a completely custom layout using Contentlayer for mdx based content.
+## Where this is going
 
-## 🏗️ Tech Stack:
+This repo is becoming one monorepo that serves two sites from one design system:
 
-**Languages:** Typescript, Javascript, CSS, MDX
+| Site            | For                                                                                                     | Look                                                | Changes |
+| --------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
+| **zuendorf.me** | recruiters, peers: personal site and CV                                                                 | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
+| **ignitr.dev**  | developers: landing pages for vibe and shards, small pages for proxy, mesh, python-bench-action, remote | neobrutalist **Night** mode, terminal-dark, English | often   |
 
-**Frameworks:** Next.js, TailwindCSS, Contentlayer
+A work ↔ night switch links the two. Product facts live once in a shared catalogue that also generates the
+GitHub profile README. The toolchain moves to [Vite+](https://viteplus.dev) (`vp`) while both apps stay on Next.js,
+and the whole repo then moves into [`LennardZuendorf/LennardZuendorf`](https://github.com/LennardZuendorf/LennardZuendorf),
+where the root README becomes the profile README.
 
-**Hosting:** Vercel
+- Concept and decisions: [`docs/spec/product.md`](docs/spec/product.md), [`docs/spec/concepts/`](docs/spec/concepts/), [`docs/spec/decisions/`](docs/spec/decisions/)
+- Milestones M0–M8: [`docs/spec/plan.md`](docs/spec/plan.md)
+- Tracking issue: ISSUE_EPIC
 
-## 🗳️ Status (Main):
+Target layout:
 
-[![Check NextJs build](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml/badge.svg)](https://github.com/LennardZuendorf/intro/actions/workflows/node.js.yml)
+```
+apps/intro/            zuendorf.me
+apps/ignitr/           ignitr.dev
+packages/ui/           tokens (Work + Night), primitives
+packages/catalogue/    project facts for both sites and the profile README
+docs/                  development guide and spec
+```
 
-## 👨‍💻 Author and Credits:
+## Develop (today)
 
-**Author:** [@LennardZuendorf](https://github.com/LennardZuendorf)
+```bash
+pnpm install
+pnpm dev            # unpublished project pages render here
+pnpm build          # fails if a published project still has a [placeholder]
+pnpm test           # vitest
+pnpm test:e2e       # Playwright, builds with SHOW_UNPUBLISHED=1
+pnpm lint && pnpm format:check && pnpm exec tsc --noEmit
+```
 
-Based on [shadcn/ui](https://ui.shadcn.com) from [@shadcn](https://twitter.com/shadcn)
+## Content
+
+- Home copy: `content/home.ts` (English), `content/home.de.ts` (German); UI strings in `content/ui.*.ts`.
+- Projects: `content/projects/<slug>[.de].mdx`, front matter checked by zod (`lib/projects.ts`).
+  Set `published: true` once every `[…]` placeholder is replaced; until then it shows only in `pnpm dev` or a build with `SHOW_UNPUBLISHED=1`.
+- Tokens, palettes (`.p-*`) and motion live once in `app/globals.css`.
+
+## Spec
+
+The spec root is [`docs/spec/`](docs/spec/README.md), managed with vibe. Check it with `vibe-spec validate --strict`.
+
+## Releasing
+
+`main` is staging: every merge builds a Vercel preview, and production does not change.
+To release, publish a GitHub Release on a tag (`gh release create v2.1.0 --generate-notes`, or the Releases page). The
+`Release` workflow then moves the `production` branch to that tag, and Vercel deploys it.
+One-time setting: Vercel project, Settings, Environments, Production, Branch Tracking = `production`.
+Roll back by publishing a release on an older tag, or promote an earlier deployment in Vercel.
