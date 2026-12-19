@@ -1,0 +1,62 @@
+export const frontmatter = {
+  name: 'Shiplog',
+  summary: 'Public roadmaps and changelogs from your GitHub Issues.',
+  tagline: 'Label a GitHub Issue and it is on the roadmap. Close it and it moves to the changelog.',
+  highlights: [
+    'Label an Issue and it appears on the public roadmap',
+    'Close it and it moves to the changelog',
+    'Embed the roadmap, changelog or latest release on any site'
+  ],
+  stack: 'TypeScript · GitHub API',
+  since: '2026',
+  status: 'Live',
+  kind: 'Live',
+  tags: ['typescript', 'saas'],
+  role: 'Solo: product, design, build',
+  worksWith: 'GitHub Issues',
+  lede: 'Shiplog turns labelled GitHub Issues into a live public roadmap and changelog you can embed anywhere.',
+  tile: 'ship',
+  site: 'https://ship.ignitr.dev',
+  extra: [],
+  order: 4,
+  published: false
+};
+
+## The problem
+
+Many teams keep two backlogs. The real one is in GitHub Issues. The public roadmap lives somewhere else and slowly goes out of date, because someone has to copy every ticket across by hand.
+
+<Callout tile='ship' title='Why I built it'>
+  [Your story: the moment you kept two roadmaps and the second one was wrong.]
+</Callout>
+
+## What I built
+
+- **One backlog.** GitHub stays the source of truth. Shiplog only reads it.
+- **Label to publish.** A label puts an Issue on the roadmap as Backlog, Next or In progress. Closing it moves it to the changelog.
+- **Embeds.** A release pill, a release card, the roadmap and a searchable changelog, all in your theme.
+- **Read-only access.** You sign in with GitHub, pick a repository and can revoke access any time.
+
+## How it works
+
+Connect a repository, label the Issues you plan to ship, and drop a component into your site.
+
+```tsx
+<LatestReleaseEmbed layout="pill" />
+<RoadmapEmbed />
+<ChangelogEmbed showSearch />
+```
+
+## Decisions
+
+- **Shiplog never writes back,** so the roadmap can't disagree with the backlog.
+- **Labels are the only way to publish.** There is no second editor to keep in step.
+- **Embeds, not just a hosted page.** The roadmap can live on your own site.
+
+## What I learned
+
+[Your voice: what building this taught you about roadmaps and changelogs.]
+
+## What’s next
+
+[What comes after the first release.]

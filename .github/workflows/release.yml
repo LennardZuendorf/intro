@@ -1,0 +1,32 @@
+name: Release
+
+# Main is staging (Vercel preview). Publishing a GitHub Release moves the `production` branch
+# to the release tag, and Vercel deploys that branch to production.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag to release (for a manual re-run)
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.ref }}
+          fetch-depth: 0
+      - name: Require the release commit to be on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - name: Move production to this release
+        run: git push --force origin HEAD:refs/heads/production
