@@ -1,20 +1,57 @@
-# zuendorf.me
+# zuendorf.me (and soon ignitr.dev)
 
-Personal site: Next.js 16, React 19, Tailwind v4, Neobrutalism-styled primitives. Design source of truth is the
-"zuendorf.me — Design brief (E)" doc; the implementation plan is in `docs/superpowers/`.
+Source of [zuendorf.me](https://zuendorf.me), Lennard Zündorf's personal site: Next.js 16, React 19, Tailwind 4,
+hand-written neobrutalist primitives, English and German.
+
+## Where this is going
+
+This repo is becoming one monorepo that serves two sites from one design system:
+
+| Site            | For                                                                                                     | Look                                                | Changes |
+| --------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
+| **zuendorf.me** | recruiters, peers: personal site and CV                                                                 | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
+| **ignitr.dev**  | developers: landing pages for vibe and shards, small pages for proxy, mesh, python-bench-action, remote | neobrutalist **Night** mode, terminal-dark, English | often   |
+
+A work ↔ night switch links the two. Product facts live once in a shared catalogue that also generates the
+GitHub profile README. The toolchain moves to [Vite+](https://viteplus.dev) (`vp`) while both apps stay on Next.js,
+and the whole repo then moves into [`LennardZuendorf/LennardZuendorf`](https://github.com/LennardZuendorf/LennardZuendorf),
+where the root README becomes the profile README.
+
+- Concept and decisions: [`docs/spec/product.md`](docs/spec/product.md), [`docs/spec/concepts/`](docs/spec/concepts/), [`docs/spec/decisions/`](docs/spec/decisions/)
+- Milestones M0–M8: [`docs/spec/plan.md`](docs/spec/plan.md)
+- Tracking issue: ISSUE_EPIC
+
+Target layout:
+
+```
+apps/intro/            zuendorf.me
+apps/ignitr/           ignitr.dev
+packages/ui/           tokens (Work + Night), primitives
+packages/catalogue/    project facts for both sites and the profile README
+docs/                  development guide and spec
+```
+
+## Develop (today)
 
 ```bash
 pnpm install
-pnpm dev          # preview unpublished project pages here
-pnpm build        # fails if a published project still has a [placeholder]
+pnpm dev            # unpublished project pages render here
+pnpm build          # fails if a published project still has a [placeholder]
+pnpm test           # vitest
+pnpm test:e2e       # Playwright, builds with SHOW_UNPUBLISHED=1
+pnpm lint && pnpm format:check && pnpm exec tsc --noEmit
 ```
 
 ## Content
 
-- Home copy: `content/home.ts`
-- Projects: `content/projects/<slug>.mdx` (zod-validated front-matter, see `lib/projects.ts`).
+- Home copy: `content/home.ts` (English), `content/home.de.ts` (German); UI strings in `content/ui.*.ts`.
+- Projects: `content/projects/<slug>[.de].mdx`, front matter checked by zod (`lib/projects.ts`).
   Set `published: true` once every `[…]` placeholder is replaced; until then it shows only in `pnpm dev` or a build with `SHOW_UNPUBLISHED=1`.
 - Tokens, palettes (`.p-*`) and motion live once in `app/globals.css`.
+
+## Spec
+
+The spec root is [`docs/spec/`](docs/spec/README.md), managed with vibe. Check it with `vibe-spec validate --strict`.
 
 ## Releasing
 

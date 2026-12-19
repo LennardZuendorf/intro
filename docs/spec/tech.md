@@ -1,11 +1,14 @@
 ---
 type: hub
-updated: 2026-12-15
+updated: 2026-12-18
 ---
 
 # Tech
 
-Architecture, components and technical constraints.
+Architecture, components and technical constraints. The bullets describe the code as it is today;
+the target shape is in [monorepo](concepts/monorepo.md) and arrives through [the plan](plan.md).
+
+## Today
 
 - Next.js 16 (App Router), React 19, Tailwind 4, TypeScript 5.9 (held back by eslint-config-next peers), pnpm.
 - Routing: pages live under `app/[lang]`. `proxy.ts` rewrites English URLs to an internal `/en` segment, lets `/de` through,

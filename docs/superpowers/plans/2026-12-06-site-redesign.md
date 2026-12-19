@@ -1,6 +1,6 @@
 # site-redesign — plan
 
-Spec: docs/superpowers/specs/2026-12-06-site-redesign-design.md
+**Spec:** `docs/superpowers/specs/2026-12-06-site-redesign-design.md`
 Base: PR #22 head `17aa19d`. Each task ends with `pnpm lint && pnpm run format:check && tsc --noEmit` clean; "check" is the extra gate.
 
 1. **Tokens + fonts.** Rewrite `app/globals.css` (neutral base, palettes, shape/shadow tokens, motion keyframes); Geist/Geist Mono in `app/fonts.ts`; remove old fonts.
