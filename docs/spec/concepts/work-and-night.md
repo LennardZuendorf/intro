@@ -9,15 +9,15 @@ One neobrutalist design system with two modes. Shared: 2px borders, hard offset 
 visible grid, chunky type, honest controls. The modes differ in surface, type and density,
 so a visitor can tell at a glance which site they are on.
 
-| | Work (zuendorf.me) | Night (ignitr.dev) |
-|---|---|---|
-| Feel | paper, print, calm | terminal, dense, technical |
-| Surface | warm off-white paper, ink-black lines | near-black, hairline grid |
-| Type | Geist for text, Geist Mono for labels | Geist Mono first, Geist for long text |
-| Shape | radius 10/6/12, shadows 3/4/6px | radius 0, shadows 2/4px |
-| Accent | palette accent (picker stays) | one fixed signal colour |
-| Motion | rise and reveal | type-on, cursor blink, instant state |
-| Extras | palette picker, light/dark | none, dark only |
+|         | Work (zuendorf.me)                    | Night (ignitr.dev)                    |
+| ------- | ------------------------------------- | ------------------------------------- |
+| Feel    | paper, print, calm                    | terminal, dense, technical            |
+| Surface | warm off-white paper, ink-black lines | near-black, hairline grid             |
+| Type    | Geist for text, Geist Mono for labels | Geist Mono first, Geist for long text |
+| Shape   | radius 10/6/12, shadows 3/4/6px       | radius 0, shadows 2/4px               |
+| Accent  | palette accent (picker stays)         | one fixed signal colour               |
+| Motion  | rise and reveal                       | type-on, cursor blink, instant state  |
+| Extras  | palette picker, light/dark            | none, dark only                       |
 
 ## Rules
 

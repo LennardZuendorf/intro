@@ -16,10 +16,10 @@ kind, parent, and the sites it appears on.
 
 ## Kinds
 
-| Kind | On ignitr.dev | Examples |
-|---|---|---|
-| product | one-page landing page at `/<slug>` | vibe, shards |
-| tool | small page at `/tools/<slug>`, links to its parent product | proxy, mesh, python-bench-action, remote |
+| Kind    | On ignitr.dev                                              | Examples                                 |
+| ------- | ---------------------------------------------------------- | ---------------------------------------- |
+| product | one-page landing page at `/<slug>`                         | vibe, shards                             |
+| tool    | small page at `/tools/<slug>`, links to its parent product | proxy, mesh, python-bench-action, remote |
 
 A tool may name a parent product (mesh → shards). The tool page links to the parent; the parent
 page lists its tools under "works with".
