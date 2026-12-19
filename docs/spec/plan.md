@@ -28,6 +28,10 @@ Each milestone ends with the site live and working; none leaves production half-
 | M7  | Between the sites           | work ↔ night switch in both navbars; stories and product pages link both ways; e2e covers the switch                                                                                  | [#31](https://github.com/LennardZuendorf/intro/issues/31) |
 | M8  | zuendorf.me as CV           | `/cv` printable page (EN/DE) replaces the LinkedIn redirect                                                                                                                           | [#32](https://github.com/LennardZuendorf/intro/issues/32) |
 
+Tracking on GitHub: each row is a [GitHub milestone](https://github.com/LennardZuendorf/intro/milestones) holding the parent issue and its
+`Mn.k` sub-issues (one PR each). Owner decisions are `decision`-labelled issues (#34–#43) under the tracking issue; an
+implementation issue that waits on one says so. A decided issue updates its spec note, then closes.
+
 Order: M0 → M1 → M2 → M3, then M4–M6 and M8 in any order, M7 last.
 M2 may move before M1 if a single history move is preferred; M1 must not start until M0 passes.
 
