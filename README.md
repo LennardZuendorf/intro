@@ -19,7 +19,7 @@ where the root README becomes the profile README.
 
 - Concept and decisions: [`docs/spec/product.md`](docs/spec/product.md), [`docs/spec/concepts/`](docs/spec/concepts/), [`docs/spec/decisions/`](docs/spec/decisions/)
 - Milestones M0–M8: [`docs/spec/plan.md`](docs/spec/plan.md)
-- Tracking issue: ISSUE_EPIC
+- Tracking issue: [#33](https://github.com/LennardZuendorf/intro/issues/33)
 
 Target layout:
 
