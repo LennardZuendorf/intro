@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Product
@@ -15,13 +15,15 @@ What the product is for and who uses it.
 - Decisions: [two sites, one system](decisions/two-sites-one-system.md) ·
   [story here, product there](decisions/story-here-product-there.md) ·
   [subdomains redirect to paths](decisions/subdomains-redirect-to-paths.md) ·
-  [monorepo in the profile repo](decisions/monorepo-in-profile-repo.md).
+  [monorepo in the profile repo](decisions/monorepo-in-profile-repo.md) ·
+  [ignitr.dev catalogue scope](decisions/ignitr-catalogue-scope.md).
 
 ## zuendorf.me today
 
 - Lennard Zündorf's personal site. Pitch: a product manager who builds. Readers are recruiters, peers and collaborators.
 - English at `/`, German at `/de`; every page exists in both, with its own title, description and canonical.
-- Projects (indexed, Vibe Kit, Shards, Shiplog) appear only when published; launch is without projects.
+- Projects (indexed, Vibe Kit, Shards, Shiplog) appear only when published; launch is without projects,
+  then all four stories publish (Shiplog's story still to be written).
 - [Home](areas/home.md): one-column home page, its sections, project surfaces hidden while nothing is published.
 - [Project pages](areas/project-pages.md): shared `/projects/<slug>` template, pre-rendering, the published gate.
 - [Legal](areas/legal.md): imprint and privacy, per-locale metadata, listed third parties.
@@ -30,8 +32,8 @@ What the product is for and who uses it.
 ## ignitr.dev and zuendorf.me (target)
 
 - [ignitr.dev index](concepts/ignitr-index.md): home page sections, ordering, status badges, empty states.
-- [Product landing page](concepts/ignitr-landing-page.md): vibe and shards, section by section; catalogue vs page content.
-- [Tool page](concepts/ignitr-tool-page.md): proxy, mesh, python-bench-action, remote (draft).
+- [Product landing page](concepts/ignitr-landing-page.md): Vibe Kit, Shards, indexed, Shiplog, section by section.
+- [Tool page](concepts/ignitr-tool-page.md): proxy (rproxy), mesh, pytest-bench-action, remote (draft).
 - [CV page](concepts/cv-page.md): `/cv` and `/de/cv`, data source, print rules.
 - [Work ↔ night switch](flows/work-night-switch.md): crossing between the sites, path mapping, what the e2e asserts.
 - [Subdomain redirect](flows/subdomain-redirect.md): `*.ignitr.dev` to a page, the map, status codes, DNS exceptions.
@@ -39,4 +41,4 @@ What the product is for and who uses it.
 
 ## Open items
 
-- Owner decisions, each with options and the milestone it blocks: [open items](questions/open-items.md).
+- No open owner decisions. New ones go into a GitHub issue labelled `decision`.

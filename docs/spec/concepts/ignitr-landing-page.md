@@ -5,7 +5,7 @@ updated: 2026-12-21
 
 # ignitr.dev product landing page
 
-One page per product (`/vibe`, `/shards`) that answers: what is it, does it fit me, how do I start.
+One page per product (`/vibe`, `/shards`, `/indexed`, `/shiplog`) that answers: what is it, does it fit me, how do I start.
 Look: [Night mode](night-mode.md). Data split: facts from the [catalogue](project-catalogue.md),
 prose from the page's own MDX.
 
@@ -32,5 +32,7 @@ prose from the page's own MDX.
 
 ## Products
 
-- **vibe**: agent workflow harness (spec, flow, review). **shards**: the desktop app that grew out of mesh.
+- **vibe** (Vibe Kit): agent workflow harness (spec, flow, review). **shards**: the desktop app that grew out of mesh.
+- **indexed**: local hybrid semantic index (MCP, CLI, LSP); primary link is indexed.sh, install via PyPI `indexed-sh`.
+- **shiplog**: public roadmaps from GitHub Issues; code is not public, so the hero links to ship.ignitr.dev instead of a repo.
   Copy: Claude drafts it from the repo README and this note; the owner reviews and edits before launch (decided in #43).

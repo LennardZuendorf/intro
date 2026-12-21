@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # ignitr.dev tool page
@@ -23,12 +23,12 @@ Short page: no demo section, no story section, no sub-pages.
 
 | Tool                | Snippet kind                 | Parent | Status at launch                                                   |
 | ------------------- | ---------------------------- | ------ | ------------------------------------------------------------------ |
-| proxy               | run or install line          | open   | preview                                                            |
+| proxy (rproxy)      | run or install line          | none   | preview                                                            |
 | mesh                | install line                 | shards | preview                                                            |
-| python-bench-action | GitHub Actions `uses:` block | open   | preview                                                            |
-| remote              | none yet                     | open   | draft (not listed, see [lifecycle](../flows/project-lifecycle.md)) |
+| pytest-bench-action | GitHub Actions `uses:` block | none   | live                                                               |
+| remote              | none yet                     | none   | draft (not listed, see [lifecycle](../flows/project-lifecycle.md)) |
 
-Parents and launch statuses are owner decisions: [open items](../questions/open-items.md).
+Parents and statuses: [ignitr.dev catalogue scope](../decisions/ignitr-catalogue-scope.md). remote stays hidden until it has a README and a release.
 
 ## Rules
 

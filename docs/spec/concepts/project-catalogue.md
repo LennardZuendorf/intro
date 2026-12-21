@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # Project catalogue
@@ -11,17 +11,17 @@ so the three never disagree.
 ## Entry
 
 Each entry holds facts only, no prose:
-name, slug, tagline, status (idea, preview, live, archived), repo, install line, stack,
+name, slug, tagline, status (idea, preview, live, archived), repo, external site, install line, stack,
 kind, parent, and the sites it appears on.
 
 ## Kinds
 
 | Kind    | On ignitr.dev                                              | Examples                                 |
 | ------- | ---------------------------------------------------------- | ---------------------------------------- |
-| product | one-page landing page at `/<slug>`                         | vibe, shards                             |
-| tool    | small page at `/tools/<slug>`, links to its parent product | proxy, mesh, python-bench-action, remote |
+| product | one-page landing page at `/<slug>`                         | vibe, shards, indexed, shiplog           |
+| tool    | small page at `/tools/<slug>`, links to its parent product | proxy, mesh, pytest-bench-action, remote |
 
-A tool may name a parent product (mesh → shards). The tool page links to the parent; the parent
+A tool may name a parent product (mesh → shards; proxy and pytest-bench-action have none). The tool page links to the parent; the parent
 page lists its tools under "works with".
 
 ## Stories
@@ -36,7 +36,6 @@ The GitHub profile README is generated from the catalogue and the site's about t
 A check fails when the committed README is out of date.
 Decision: [monorepo in the profile repo](../decisions/monorepo-in-profile-repo.md).
 
-## Open
+## Scope
 
-- Which of today's zuendorf.me projects (indexed, Shiplog) also get an ignitr.dev page.
-- The parent of proxy and python-bench-action, if any.
+Which entries, statuses and parents: [ignitr.dev catalogue scope](../decisions/ignitr-catalogue-scope.md).

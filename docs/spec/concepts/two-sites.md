@@ -23,8 +23,8 @@ Decision: [two sites, one system](../decisions/two-sites-one-system.md).
 - Indie dev label for products and infra tools. Changes often (every release).
 - English only.
 - Pages: `/` (index of everything, newest first), one-page landing pages for products
-  (`/vibe`, `/shards`), small pages for tools (`/tools/proxy`, `/tools/mesh`,
-  `/tools/python-bench-action`, later `/tools/remote`).
+  (`/vibe`, `/shards`, `/indexed`, `/shiplog`), small pages for tools (`/tools/proxy`, `/tools/mesh`,
+  `/tools/pytest-bench-action`, later `/tools/remote`). Scope: [catalogue scope](../decisions/ignitr-catalogue-scope.md).
 - Product subdomains redirect to their page: [subdomains redirect](../decisions/subdomains-redirect-to-paths.md).
 - Look: the Night mode (terminal-dark), no palette picker, no light theme.
 

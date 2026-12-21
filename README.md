@@ -7,10 +7,10 @@ hand-written neobrutalist primitives, English and German.
 
 This repo is becoming one monorepo that serves two sites from one design system:
 
-| Site            | For                                                                                                     | Look                                                | Changes |
-| --------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
-| **zuendorf.me** | recruiters, peers: personal site and CV                                                                 | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
-| **ignitr.dev**  | developers: landing pages for vibe and shards, small pages for proxy, mesh, python-bench-action, remote | neobrutalist **Night** mode, terminal-dark, English | often   |
+| Site            | For                                                                                                                           | Look                                                | Changes |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
+| **zuendorf.me** | recruiters, peers: personal site and CV                                                                                       | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
+| **ignitr.dev**  | developers: landing pages for Vibe Kit, Shards, indexed and Shiplog, small pages for proxy, mesh, pytest-bench-action, remote | neobrutalist **Night** mode, terminal-dark, English | often   |
 
 A work ↔ night switch links the two. Product facts live once in a shared catalogue that also generates the
 GitHub profile README. The toolchain moves to [Vite+](https://viteplus.dev) (`vp`) while both apps stay on Next.js,

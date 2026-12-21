@@ -21,9 +21,11 @@ How a request to `*.ignitr.dev` reaches a page. Decision:
 | -------------------------------- | -------------------------------------------- |
 | `vibe.ignitr.dev`                | `/vibe`                                      |
 | `shards.ignitr.dev`              | `/shards`                                    |
+| `indexed.ignitr.dev`             | `/indexed`                                   |
+| `shiplog.ignitr.dev`             | `/shiplog`                                   |
 | `proxy.ignitr.dev`               | `/tools/proxy`                               |
 | `mesh.ignitr.dev`                | `/tools/mesh`                                |
-| `python-bench-action.ignitr.dev` | `/tools/python-bench-action`                 |
+| `pytest-bench-action.ignitr.dev` | `/tools/pytest-bench-action`                 |
 | `remote.ignitr.dev`              | `/tools/remote` once live, `/` while a draft |
 
 4. A path on the subdomain is dropped (`mesh.ignitr.dev/anything` → `/tools/mesh`); query strings stay.
@@ -37,5 +39,5 @@ How a request to `*.ignitr.dev` reaches a page. Decision:
 ## Exceptions
 
 - A subdomain that runs its own app is assigned to that app's Vercel project and never reaches this flow.
-  Known today: `ship.ignitr.dev` (Shiplog, a separate static app, live).
+  Known today: `ship.ignitr.dev` (the Shiplog app itself, separate and live; its product page is `/shiplog`).
 - Preview deployments on Vercel URLs skip the redirect map.

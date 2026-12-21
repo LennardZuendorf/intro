@@ -12,9 +12,9 @@ Look: [Night mode](night-mode.md). Data: [project catalogue](project-catalogue.m
 
 1. **Header.** `ignitr` in mono with the amber cursor ([identity](../decisions/ignitr-identity.md)), one line saying what ignitr is (an indie dev label for tools that help
    developers work with agents and infra), the work switch ([flow](../flows/work-night-switch.md)).
-2. **Products.** One large card per product (vibe, shards): name, tagline, status badge,
-   install line with copy button, links to the page and the repo.
-3. **Tools.** A dense list, one row per tool: name, one line, status, parent product, repo.
+2. **Products.** One large card per product (Vibe Kit, Shards, indexed, Shiplog): name, tagline, status badge,
+   install line with copy button (if any), links to the page and the repo or external site.
+3. **Tools.** A dense list, one row per tool: name, one line, status, parent product (if any), repo.
    Rows read like a terminal listing.
 4. **Archived.** Collapsed list of archived projects, if any.
 5. **Footer.** GitHub, the person behind it (link to zuendorf.me), legal.

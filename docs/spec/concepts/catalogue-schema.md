@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Catalogue schema
@@ -29,13 +29,14 @@ packages/catalogue/
 | `status`          | `'idea' \| 'preview' \| 'live' \| 'archived'` | `idea` is never rendered                                                          |
 | `sites`           | `('intro' \| 'ignitr' \| 'readme')[]`         | where it appears; non-empty                                                       |
 | `repo`            | `url?`                                        | GitHub URL                                                                        |
+| `site`            | `url?`                                        | external product site (indexed.sh, ship.ignitr.dev)                               |
 | `install`         | `string?`                                     | one copyable line                                                                 |
 | `stack`           | `string[]`                                    |                                                                                   |
 | `since`           | `string`                                      | `YYYY` or `YYYY-MM`                                                               |
 | `subdomain`       | `boolean`                                     | default `true` for ignitr entries; `false` when it runs its own app (e.g. `ship`) |
 
 Cross-entry rules (`superRefine` on the array): slugs unique; `parent` exists and is a product;
-products have no `parent`; a `tool` on `ignitr` has a `repo`; no slug collides with a reserved
+products have no `parent`; a `tool` on `ignitr` has a `repo`; a `product` on `ignitr` has a `repo` or a `site`; no slug collides with a reserved
 ignitr path (`tools`, `api`, `_next`, `www`).
 
 ## Exports
