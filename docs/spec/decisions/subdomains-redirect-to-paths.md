@@ -1,6 +1,6 @@
 ---
 type: decision
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Subdomains redirect to paths
@@ -12,5 +12,5 @@ The redirect map comes from the project catalogue.
 **Why:** one app and one sitemap, no per-project deploy; subdomains still work on a slide or a README badge.
 Flow: [subdomain redirect](../flows/subdomain-redirect.md).
 **Instead of:** one app per subdomain; host rewrites that serve the same page on two URLs.
-**Exception:** a subdomain that runs its own app (e.g. `ship.ignitr.dev`) keeps an explicit DNS record,
-which wins over the wildcard.
+**Exception:** a subdomain that runs its own app (e.g. `ship.ignitr.dev`, Shiplog) stays assigned to that app's
+Vercel project, which wins over the wildcard.

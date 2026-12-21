@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # Monorepo (target)
@@ -32,4 +32,4 @@ pnpm-workspace.yaml
 
 - Two Vercel projects from one repo: root directory `apps/intro` and `apps/ignitr`.
 - Each project skips a build when nothing in its app or the packages it uses changed.
-- ignitr.dev also serves `*.ignitr.dev`; explicit DNS records (e.g. `ship.ignitr.dev`) win over the wildcard.
+- ignitr.dev also serves `*.ignitr.dev`; a subdomain assigned to another Vercel project (e.g. `ship.ignitr.dev`, Shiplog) wins over the wildcard.

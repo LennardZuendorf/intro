@@ -1,6 +1,6 @@
 ---
 type: flow
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Subdomain redirect
@@ -10,7 +10,8 @@ How a request to `*.ignitr.dev` reaches a page. Decision:
 
 ## Flow
 
-1. DNS: an explicit record for a host wins; every other subdomain hits the wildcard and reaches the ignitr.dev app.
+1. Vercel routing: a host assigned to another project (e.g. `ship.ignitr.dev`) goes there; every other subdomain
+   matches the `*.ignitr.dev` domain on the ignitr project and reaches the app.
 2. The app reads the host. `ignitr.dev` and `www.ignitr.dev` serve pages
    (`www` redirects to the bare domain).
 3. Any other subdomain is looked up in the redirect map, which is built from the
@@ -35,6 +36,6 @@ How a request to `*.ignitr.dev` reaches a page. Decision:
 
 ## Exceptions
 
-- A subdomain that runs its own app keeps an explicit DNS record and never reaches this flow.
-  Known today: `ship.ignitr.dev` (Shiplog; host still open, see [open items](../questions/open-items.md)).
+- A subdomain that runs its own app is assigned to that app's Vercel project and never reaches this flow.
+  Known today: `ship.ignitr.dev` (Shiplog, a separate static app, live).
 - Preview deployments on Vercel URLs skip the redirect map.

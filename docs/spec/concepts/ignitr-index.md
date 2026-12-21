@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # ignitr.dev index
@@ -10,7 +10,7 @@ Look: [Night mode](night-mode.md). Data: [project catalogue](project-catalogue.m
 
 ## Sections, top to bottom
 
-1. **Header.** Wordmark, one line saying what ignitr is (an indie dev label for tools that help
+1. **Header.** `ignitr` in mono with the amber cursor ([identity](../decisions/ignitr-identity.md)), one line saying what ignitr is (an indie dev label for tools that help
    developers work with agents and infra), the work switch ([flow](../flows/work-night-switch.md)).
 2. **Products.** One large card per product (vibe, shards): name, tagline, status badge,
    install line with copy button, links to the page and the repo.

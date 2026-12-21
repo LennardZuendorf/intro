@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Design
@@ -8,7 +8,7 @@ updated: 2026-12-19
 Design principles and interface rules. The bullets describe zuendorf.me today; it becomes the Work mode of
 [work and night](concepts/work-and-night.md), one neobrutalist system shared with ignitr.dev (Night mode).
 Palettes stay on zuendorf.me only: [decision](decisions/palettes-stay-on-zuendorf.md).
-Night mode tokens (proposal, owner picks the accent): [night mode](concepts/night-mode.md).
+Night mode tokens: [night mode](concepts/night-mode.md); accent amber, plain mono brand: [ignitr.dev identity](decisions/ignitr-identity.md).
 How tokens and palettes are wired today: [theming](tech/theming.md).
 
 - Source: design brief (E) and canvases `Final.dc.html` / `FinalProject.dc.html`.

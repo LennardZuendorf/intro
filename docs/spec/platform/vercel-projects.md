@@ -1,6 +1,6 @@
 ---
 type: platform
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Vercel projects
@@ -34,9 +34,11 @@ Exit 0 (no diff) skips the build. README-only and `docs/` changes build neither 
 
 ## Domains and DNS
 
-- ignitr.dev moves off the zuendorf.me project in M4.
-- `*.ignitr.dev` needs Vercel nameservers (or a wildcard CNAME to Vercel) for the wildcard certificate.
-- Explicit records win over the wildcard: `ship.ignitr.dev` keeps its own record and is excluded from
+- Today (probed 2026-12-21): ignitr.dev uses Vercel nameservers and has a `*.ignitr.dev` wildcard. ignitr.dev and
+  www 307-redirect to zuendorf.me; `ship.ignitr.dev` is the separate Shiplog app; other subdomains return Vercel's 404.
+- ignitr.dev and www move off the zuendorf.me redirect onto the ignitr project in M4.
+- The ignitr project adds `*.ignitr.dev` as a domain (Vercel DNS is already in place, so the wildcard certificate works).
+- A specific domain on another project wins over the wildcard: `ship.ignitr.dev` stays on the Shiplog project and is excluded from
   redirects (`subdomain: false` in the [catalogue](../concepts/catalogue-schema.md)).
 - Redirects for subdomains run in `apps/ignitr/proxy.ts` ([decision](../decisions/subdomains-redirect-to-paths.md)).
 

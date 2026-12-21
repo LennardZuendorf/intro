@@ -1,9 +1,9 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
-# Night mode (proposal, owner picks accent)
+# Night mode
 
 Concrete tokens for ignitr.dev, the Night side of [work and night](work-and-night.md).
 Same system as zuendorf.me (2px borders, hard shadows, visible grid); denser, sharper, dark only.
@@ -17,9 +17,8 @@ Same system as zuendorf.me (2px borders, hard shadows, visible grid); denser, sh
 | `--input` (line)            | `#2a2a2a` | 1px separators, grid         | 1.38 / 1.31 (decoration only) |
 | `--foreground` / `--border` | `#e8e8e3` | text, 2px borders            | 16.11 / 15.24                 |
 | `--muted-foreground`        | `#9a9a94` | secondary text               | 7.00 / 6.62                   |
-| `--accent` A: acid          | `#c6ff3d` | badges, links, cursor, focus | 16.76 / 15.85                 |
-| `--accent` B: amber         | `#ffb02e` | alternative to A             | 10.84 / 10.26                 |
-| `--accent-foreground`       | `#0a0a0a` | text on accent fills         | 16.76 (A), 10.84 (B)          |
+| `--accent`: amber           | `#ffb02e` | badges, links, cursor, focus | 10.84 / 10.26                 |
+| `--accent-foreground`       | `#0a0a0a` | text on accent fills         | 10.84                         |
 
 Ratios are WCAG 2 contrast ratios, computed from the hex values. Every text pair passes 4.5:1;
 the line colour is never used for text.
@@ -44,4 +43,4 @@ the line colour is never used for text.
 ## Not in Night mode
 
 - No palette picker, no light theme ([palettes decision](../decisions/palettes-stay-on-zuendorf.md)).
-- Accent choice and wordmark: [open items](../questions/open-items.md).
+- Accent and brand: [ignitr.dev identity](../decisions/ignitr-identity.md) (amber, plain mono `ignitr`, no wordmark).

@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # ignitr.dev product landing page
@@ -33,4 +33,4 @@ prose from the page's own MDX.
 ## Products
 
 - **vibe**: agent workflow harness (spec, flow, review). **shards**: the desktop app that grew out of mesh.
-  Copy for both is written by the owner; see [open items](../questions/open-items.md).
+  Copy: Claude drafts it from the repo README and this note; the owner reviews and edits before launch (decided in #43).

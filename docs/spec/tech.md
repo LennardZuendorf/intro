@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Tech
@@ -11,7 +11,7 @@ Architecture, components and technical constraints. "Today" describes the code a
 ## Today
 
 - Next.js 16 (App Router), React 19, Tailwind 4, TypeScript 5.9 (held back by eslint-config-next peers), pnpm.
-  One app at the repo root; `proxy.ts` never reads the host, so zuendorf.me and ignitr.dev get the same site.
+  One app at the repo root; `proxy.ts` never reads the host. ignitr.dev and www.ignitr.dev 307-redirect to zuendorf.me (Vercel domain redirect).
 - [i18n routing](tech/i18n-routing.md): `proxy.ts`, `lib/i18n.ts` and the locale provider; EN at `/`, DE at `/de`; per-locale metadata.
 - [Content pipeline](tech/content-pipeline.md): content files, zod front matter, project visibility (`published`, `SHOW_UNPUBLISHED`), the content gate, short links.
 - [Theming](tech/theming.md): tokens, system-default theme, palettes, pre-paint script, fonts, hand-written primitives.

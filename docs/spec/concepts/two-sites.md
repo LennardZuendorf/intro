@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-18
+updated: 2026-12-21
 ---
 
 # Two sites
@@ -15,7 +15,7 @@ Decision: [two sites, one system](../decisions/two-sites-one-system.md).
 - English at `/`, German at `/de`; every page in both.
 - Pages: `/` (about, beliefs, now, work, projects, contact), `/projects/<slug>` (the story of a project),
   `/cv` (printable CV, replaces today's LinkedIn redirect), `/legal`.
-- Look: the Work mode (paper). Visitors keep the palette picker and light/dark for now.
+- Look: the Work mode (paper). Visitors keep the palette picker; light/dark follows the system setting.
 
 ## ignitr.dev: night
 
