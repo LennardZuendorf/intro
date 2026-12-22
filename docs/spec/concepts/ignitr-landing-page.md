@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # ignitr.dev product landing page
@@ -18,7 +18,7 @@ prose from the page's own MDX.
 | 3   | What it does | 3–5 features, each a short heading and one or two sentences                                     | page                               |
 | 4   | How it works | a short explanation or diagram of the moving parts                                              | page                               |
 | 5   | Get started  | the steps from install to first useful result, copyable                                         | page (install line from catalogue) |
-| 6   | Works with   | the tools whose parent is this product, as rows linking to their pages                          | catalogue                          |
+| 6   | Works with   | tools whose parent is this product; hidden while there are none (true at launch)                | catalogue                          |
 | 7   | Links        | docs, repo, changelog or releases, licence                                                      | catalogue                          |
 | 8   | The story    | one line and a link to the zuendorf.me story, only when it is published                         | catalogue                          |
 
@@ -32,7 +32,7 @@ prose from the page's own MDX.
 
 ## Products
 
-- **vibe** (Vibe Kit): agent workflow harness (spec, flow, review). **shards**: the desktop app that grew out of mesh.
+- **vibe** (Vibe Kit): agent workflow harness (spec, flow, review). **shards**: tasks for humans and agents in Markdown you own (CLI, MCP server, macOS app).
 - **indexed**: local hybrid semantic index (MCP, CLI, LSP); primary link is indexed.sh, install via PyPI `indexed-sh`.
 - **shiplog**: public roadmaps from GitHub Issues; code is not public, so the hero links to ship.ignitr.dev instead of a repo.
   Copy: Claude drafts it from the repo README and this note; the owner reviews and edits before launch (decided in #43).

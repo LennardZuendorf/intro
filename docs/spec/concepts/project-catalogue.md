@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Project catalogue
@@ -16,12 +16,12 @@ kind, parent, and the sites it appears on.
 
 ## Kinds
 
-| Kind    | On ignitr.dev                                              | Examples                                 |
-| ------- | ---------------------------------------------------------- | ---------------------------------------- |
-| product | one-page landing page at `/<slug>`                         | vibe, shards, indexed, shiplog           |
-| tool    | small page at `/tools/<slug>`, links to its parent product | proxy, mesh, pytest-bench-action, remote |
+| Kind    | On ignitr.dev                                                      | Examples                                 |
+| ------- | ------------------------------------------------------------------ | ---------------------------------------- |
+| product | one-page landing page at `/<slug>`                                 | vibe, shards, indexed, shiplog           |
+| tool    | small page at `/tools/<slug>`, links to its parent product, if any | proxy, mesh, pytest-bench-action, remote |
 
-A tool may name a parent product (mesh → shards; proxy and pytest-bench-action have none). The tool page links to the parent; the parent
+A tool may name a parent product (none does at launch). The tool page links to the parent; the parent
 page lists its tools under "works with".
 
 ## Stories

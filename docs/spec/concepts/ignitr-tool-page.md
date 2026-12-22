@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # ignitr.dev tool page
@@ -24,7 +24,7 @@ Short page: no demo section, no story section, no sub-pages.
 | Tool                | Snippet kind                 | Parent | Status at launch                                                   |
 | ------------------- | ---------------------------- | ------ | ------------------------------------------------------------------ |
 | proxy (rproxy)      | run or install line          | none   | preview                                                            |
-| mesh                | install line                 | shards | preview                                                            |
+| mesh                | install line                 | none   | preview                                                            |
 | pytest-bench-action | GitHub Actions `uses:` block | none   | live                                                               |
 | remote              | none yet                     | none   | draft (not listed, see [lifecycle](../flows/project-lifecycle.md)) |
 
