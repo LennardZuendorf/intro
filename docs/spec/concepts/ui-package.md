@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # UI package
@@ -36,7 +36,8 @@ Package name `@zuendorf/ui`, workspace dependency (`workspace:*`), shipped as TS
 
 - Primitives: `Button`, `Card`, `Dialog`, `Tabs`, typography (from `components/ui/*` today).
 - `cn` (from `lib/utils.ts`), `PALETTES`, `paletteBootScript` (from `lib/palettes.ts`).
-- `NavShell` (floating bar, bottom bar under 620px) and `ModeSwitch` (work ↔ night link, M7).
+- `NavShell` (floating bar, bottom bar under 620px) , `CommandMenu` shell (entries come from the app)
+  and `ModeSwitch` (work ↔ night link, M7).
 
 ## Fonts
 

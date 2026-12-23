@@ -1,6 +1,6 @@
 ---
 type: flow
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Subdomain redirect
@@ -17,16 +17,16 @@ How a request to `*.ignitr.dev` reaches a page. Decision:
 3. Any other subdomain is looked up in the redirect map, which is built from the
    [project catalogue](../concepts/project-catalogue.md):
 
-| Host                             | Goes to                                      |
-| -------------------------------- | -------------------------------------------- |
-| `vibe.ignitr.dev`                | `/vibe`                                      |
-| `shards.ignitr.dev`              | `/shards`                                    |
-| `indexed.ignitr.dev`             | `/indexed`                                   |
-| `shiplog.ignitr.dev`             | `/shiplog`                                   |
-| `proxy.ignitr.dev`               | `/tools/proxy`                               |
-| `mesh.ignitr.dev`                | `/tools/mesh`                                |
-| `pytest-bench-action.ignitr.dev` | `/tools/pytest-bench-action`                 |
-| `remote.ignitr.dev`              | `/tools/remote` once live, `/` while a draft |
+| Host                             | Goes to                                           |
+| -------------------------------- | ------------------------------------------------- |
+| `vibe.ignitr.dev`                | `/vibe`                                           |
+| `shards.ignitr.dev`              | `/shards`                                         |
+| `indexed.ignitr.dev`             | `/indexed`                                        |
+| `shiplog.ignitr.dev`             | `/shiplog`                                        |
+| `proxy.ignitr.dev`               | `/tools/proxy`                                    |
+| `mesh.ignitr.dev`                | `/tools/mesh`                                     |
+| `pytest-bench-action.ignitr.dev` | `/tools/pytest-bench-action`                      |
+| `remote.ignitr.dev`              | `/tools/remote` once published, `/` while a draft |
 
 4. A path on the subdomain is dropped (`mesh.ignitr.dev/anything` → `/tools/mesh`); query strings stay.
 
@@ -34,7 +34,7 @@ How a request to `*.ignitr.dev` reaches a page. Decision:
 
 - Known subdomain → **308** permanent redirect (also catches `www`).
 - Unknown subdomain → **307** temporary redirect to `/`, so a future project can claim the name.
-- Draft project → **307** to `/` until it goes live, then 308.
+- Draft project (`idea`) → **307** to `/` until it is published (`preview` or `live`), then 308.
 
 ## Exceptions
 

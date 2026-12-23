@@ -1,6 +1,6 @@
 ---
 type: tech
-updated: 2026-12-19
+updated: 2026-12-23
 applies:
   - proxy.ts
   - lib/i18n.ts
@@ -28,7 +28,7 @@ English at `/`, German at `/de`; every page exists in both.
 - Locale helpers strip both locales; language switching has an e2e that clicks the link
   (lessons: usePathname returns the rewritten internal path).
 - Localized pages use `generateMetadata` (lessons: static metadata on a localized page).
-- `proxy.ts` never looks at the host: zuendorf.me and ignitr.dev both get this site today.
+- `proxy.ts` never looks at the host: Vercel redirects ignitr.dev to zuendorf.me before it reaches the app.
 
 Tests: `tests/i18n.test.ts`, `tests/proxy.test.ts`, e2e language and 404 cases in `e2e/smoke.spec.ts`.
 

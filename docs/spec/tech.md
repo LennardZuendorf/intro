@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Tech
@@ -15,10 +15,10 @@ Architecture, components and technical constraints. "Today" describes the code a
 - [i18n routing](tech/i18n-routing.md): `proxy.ts`, `lib/i18n.ts` and the locale provider; EN at `/`, DE at `/de`; per-locale metadata.
 - [Content pipeline](tech/content-pipeline.md): content files, zod front matter, project visibility (`published`, `SHOW_UNPUBLISHED`), the content gate, short links.
 - [Theming](tech/theming.md): tokens, system-default theme, palettes, pre-paint script, fonts, hand-written primitives.
-- [CI and release](platform/ci-and-release.md): PR build (lint, format, build; no tests in CI yet), Playwright projects, `main` is staging, a published release deploys production.
+- [CI and release](platform/ci-and-release.md): PR build (lint, format, build; no tests in CI yet), Playwright projects, `main` deploys production today; the release workflow exists but is not active.
 - Tests: `pnpm test` (vitest), `pnpm test:e2e` (Playwright), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.
 
-## Target
+## Target (concept, not built)
 
 - [Monorepo](concepts/monorepo.md): `apps/intro`, `apps/ignitr`, `packages/ui`, `packages/catalogue`.
 - [Vite+ toolchain](concepts/vite-plus-toolchain.md): root `vite.config.ts`, task graph, old → new commands, what M0 verifies.

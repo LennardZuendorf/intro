@@ -1,13 +1,13 @@
 ---
 type: hub
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Product
 
 What the product is for and who uses it.
 
-## Direction
+## Direction (concept, not built)
 
 - Two sites from one repo: zuendorf.me (personal site and CV, business focus, rarely changes) and
   ignitr.dev (indie dev products and tools, developer focus, changes often): [two sites](concepts/two-sites.md).
@@ -41,4 +41,5 @@ What the product is for and who uses it.
 
 ## Open items
 
-- No open owner decisions. New ones go into a GitHub issue labelled `decision`.
+- Release per app: decided in M1 ([proposal](platform/release-per-app.md), #57). No other owner decisions are open;
+  new ones go into a GitHub issue labelled `decision`.

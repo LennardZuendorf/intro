@@ -1,6 +1,6 @@
 ---
 type: platform
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Release per app (proposal)
@@ -9,9 +9,10 @@ updated: 2026-12-19
 
 ## Today
 
-`.github/workflows/release.yml`: `main` is staging (Vercel preview). Publishing a GitHub Release checks
+`.github/workflows/release.yml` exists but has never run; Vercel still deploys `main` to production.
+Intended: `main` is staging (Vercel preview). Publishing a GitHub Release checks
 that the tag is on `main` and force-moves the `production` branch to it; Vercel deploys `production`.
-One app, one `production` branch.
+One app; the `production` branch does not exist yet.
 
 ## Proposal
 
@@ -38,7 +39,7 @@ One app, one `production` branch.
 
 ## Migration
 
-1. In M1: rename `production` → `production-intro`, update the zuendorf.me project and the workflow.
+1. In M1: create `production-intro`, make it the zuendorf.me project's production branch, update the workflow.
 2. Existing plain tags (if any) stay; new releases use `intro@x.y.z`.
 3. In M4: add `production-ignitr` with the first `ignitr@0.1.0` release.
 

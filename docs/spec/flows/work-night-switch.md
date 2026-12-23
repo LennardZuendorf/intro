@@ -1,6 +1,6 @@
 ---
 type: flow
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Work ↔ night switch
@@ -30,7 +30,7 @@ How a visitor crosses between zuendorf.me (Work) and ignitr.dev (Night). Concept
   links its story and its ignitr.dev page. No hand-kept path table.
 - An unpublished story or a draft ignitr.dev page counts as "no counterpart".
 - The switch is a plain link: it works without JavaScript and opens nothing new.
-- Palette and theme choices stay on zuendorf.me; ignitr.dev ignores them.
+- The palette choice stays on zuendorf.me, where light/dark follows the system; ignitr.dev ignores both.
 
 ## What the e2e asserts
 

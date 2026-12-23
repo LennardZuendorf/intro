@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Two sites
@@ -22,7 +22,7 @@ Decision: [two sites, one system](../decisions/two-sites-one-system.md).
 - Reader: developers who might use the tools. Question it answers: "what is it, does it fit, how do I start?"
 - Indie dev label for products and infra tools. Changes often (every release).
 - English only.
-- Pages: `/` (index of everything, newest first), one-page landing pages for products
+- Pages: `/` (index of everything: products, then tools), one-page landing pages for products
   (`/vibe`, `/shards`, `/indexed`, `/shiplog`), small pages for tools (`/tools/proxy`, `/tools/mesh`,
   `/tools/pytest-bench-action`, later `/tools/remote`). Scope: [catalogue scope](../decisions/ignitr-catalogue-scope.md).
 - Product subdomains redirect to their page: [subdomains redirect](../decisions/subdomains-redirect-to-paths.md).

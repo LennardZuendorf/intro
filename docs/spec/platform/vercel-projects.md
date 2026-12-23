@@ -1,6 +1,6 @@
 ---
 type: platform
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Vercel projects
@@ -38,14 +38,14 @@ Exit 0 (no diff) skips the build. README-only and `docs/` changes build neither 
   www 307-redirect to zuendorf.me; `ship.ignitr.dev` is the separate Shiplog app; other subdomains return Vercel's 404.
 - ignitr.dev and www move off the zuendorf.me redirect onto the ignitr project in M4.
 - The ignitr project adds `*.ignitr.dev` as a domain (Vercel DNS is already in place, so the wildcard certificate works).
-- A specific domain on another project wins over the wildcard: `ship.ignitr.dev` stays on the Shiplog project and is excluded from
-  redirects (`subdomain: false` in the [catalogue](../concepts/catalogue-schema.md)).
+- A specific domain on another project wins over the wildcard: `ship.ignitr.dev` stays on the Shiplog project and never
+  reaches the redirects.
 - Redirects for subdomains run in `apps/ignitr/proxy.ts` ([decision](../decisions/subdomains-redirect-to-paths.md)).
 
 ## Environment variables
 
-| Var                    | Project | Value                                                              |
-| ---------------------- | ------- | ------------------------------------------------------------------ |
-| `SHOW_UNPUBLISHED`     | intro   | `1` on Preview only, unset on Production                           |
-| `SHOW_UNPUBLISHED`     | ignitr  | `1` on Preview only (shows `preview`-status drafts such as remote) |
-| `NEXT_PUBLIC_SITE_URL` | both    | canonical origin per project                                       |
+| Var                    | Project | Value                                                             |
+| ---------------------- | ------- | ----------------------------------------------------------------- |
+| `SHOW_UNPUBLISHED`     | intro   | `1` on Preview only, unset on Production                          |
+| `SHOW_UNPUBLISHED`     | ignitr  | `1` on Preview only (shows drafts, status `idea`, such as remote) |
+| `NEXT_PUBLIC_SITE_URL` | both    | canonical origin per project                                      |

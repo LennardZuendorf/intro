@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Plan
@@ -8,12 +8,13 @@ updated: 2026-12-21
 Current direction and milestones. Each milestone is a GitHub milestone with one parent issue and its sub-issues
 (tracking issue: [#33](https://github.com/LennardZuendorf/intro/issues/33)); this file holds only the milestones and the evidence that closes each.
 
-- Done: site redesign (branch `claude/ecstatic-wozniak-u66g1n`, verified 2026-12-10): new tokens and palettes, navbar,
-  command menu, hero, home sections, project pages, English/German, legal, OG images, cleanup.
-- Now: merge the redesign PR (launch without projects, 2026-12-15 changes); then publish the indexed, Shards and
-  Vibe Kit stories, and write and publish the Shiplog story (launch content, not a milestone; #41).
+- Done: site redesign, live on zuendorf.me without projects (PR #23, merged 2026-12-19).
+- Phase 1, concept: two sites, one repo. Direction, decisions and milestones are recorded in this spec; nothing is built.
+- Phase 2, build: milestones M0–M8 below, not started. It begins with the M0 spike.
+- Alongside: publish the indexed, Shards and Vibe Kit stories, and write and publish the Shiplog story
+  (launch content, not a milestone; #88).
 
-## Milestones: two sites, one repo
+## Phase 2 milestones: two sites, one repo
 
 Each milestone ends with the site live and working; none leaves production half-moved.
 
@@ -34,7 +35,7 @@ Tracking on GitHub: each row is a [GitHub milestone](https://github.com/LennardZ
 implementation issue that waits on one says so. A decided issue updates its spec note, then closes.
 
 Order: M0 → M1 → M2 → M3, then M4–M6 and M8 in any order, M7 last.
-M2 may move before M1 if a single history move is preferred; M1 must not start until M0 passes.
+M1 must not start until M0 passes; M2 starts after M1.
 
 ## Runbooks and proposals
 
@@ -46,4 +47,4 @@ M2 may move before M1 if a single history move is preferred; M1 must not start u
 - Extend the content gate to `content/home*.ts` (lands in M1 as a `vp run` task).
 - Run vitest and Playwright in CI (today CI only lints and builds; lands in M1).
 - Widen the footer column (680px) to match project pages (1080px).
-- Close superseded redesign PRs (#20, #21, #22) once #23 merges.
+- Close the superseded redesign PRs (#20, #21, #22); #23 has merged.

@@ -1,6 +1,6 @@
 ---
 type: flow
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Project lifecycle
@@ -16,7 +16,8 @@ How a project goes from idea to listed, and how it leaves. One source of facts:
    or tool page ([tool](../concepts/ignitr-tool-page.md)). It renders on previews only.
 3. **Preview.** Status `preview`: the page goes live with a "preview" badge, it appears on the
    [ignitr.dev index](../concepts/ignitr-index.md) and its subdomain short link starts working.
-4. **Live.** Status `live` once it has an install line that works and a tagged release.
+4. **Live.** Status `live` once it has an install line that works and a tagged release, or, for a hosted
+   product, a public site.
 5. **Story on zuendorf.me (optional).** Write the story (why, what was learned, role) in both
    languages and set it to published. The [switch](work-night-switch.md) now links story and product.
    Decision: [story here, product there](../decisions/story-here-product-there.md).

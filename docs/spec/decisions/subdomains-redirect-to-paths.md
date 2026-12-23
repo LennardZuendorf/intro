@@ -1,12 +1,12 @@
 ---
 type: decision
-updated: 2026-12-21
+updated: 2026-12-23
 ---
 
 # Subdomains redirect to paths
 
 **Decision:** project pages live at paths on ignitr.dev. Subdomains are short links that redirect
-there (308 for a live project; 307 for an unknown subdomain or a draft, so a name can still be claimed): `vibe.ignitr.dev` → `/vibe`, `shards.ignitr.dev` → `/shards`,
+there (308 for a published project; 307 for an unknown subdomain or a draft, so a name can still be claimed): `vibe.ignitr.dev` → `/vibe`, `shards.ignitr.dev` → `/shards`,
 `mesh.ignitr.dev` → `/tools/mesh`, `proxy.ignitr.dev` → `/tools/proxy`; an unknown subdomain → `/`.
 The redirect map comes from the project catalogue.
 **Why:** one app and one sitemap, no per-project deploy; subdomains still work on a slide or a README badge.

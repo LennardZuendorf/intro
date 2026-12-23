@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # Vite+ toolchain
@@ -15,7 +15,7 @@ import { defineConfig } from 'vite-plus';
 export default defineConfig({
   test: { projects: ['packages/*', 'apps/*'] }, // Vitest; verify in M0
   lint: { ignorePatterns: ['**/.next/**', '**/.next-prod/**'] }, // Oxlint + react/next plugins
-  fmt: { singleQuote: true, printWidth: 120, trailingComma: 'none' }, // match today's Prettier
+  fmt: { singleQuote: true, jsxSingleQuote: true, printWidth: 100, trailingComma: 'none' }, // match today's Prettier
   staged: { '*': 'vp check --fix' },
   run: { tasks: { readme: README, 'readme:check': README_CHECK, 'content:check': CONTENT_GATE } }
 });
@@ -23,7 +23,7 @@ export default defineConfig({
 
 Per-app `package.json` keeps `dev`, `build` (`next build`), `start`, `test:e2e`; `vp run build` runs them in
 dependency order with caching. Packages ship TS source and have no build step. `readme` runs
-`scripts/profile-readme.mjs` (cache inputs: catalogue source, `scripts/readme/**`); `content:check` runs the intro gate.
+`scripts/profile-readme.mjs` (cache inputs: catalogue source, `apps/intro/content/home.ts`, `scripts/readme/**`); `content:check` runs the intro gate.
 
 ## Task graph
 

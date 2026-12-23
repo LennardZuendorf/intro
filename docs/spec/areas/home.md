@@ -1,6 +1,6 @@
 ---
 type: area
-updated: 2026-12-19
+updated: 2026-12-23
 code:
   - app/[lang]/page.tsx
   - components/hero-grid.tsx
@@ -35,11 +35,12 @@ The one-column home page of zuendorf.me at `/` and `/de`.
 - `hasLinkableProjects` decides whether the projects section exists at all; `homeSections()`
   drops "projects" from navbar and command menu when nothing is linkable. Today no project is
   published, so production shows no project surface at all.
-- Unpublished names never reach client data in production (only `linkable` ones are passed down).
+- Navbar and command menu get only `linkable` projects. The home grid gets all of them once any is linkable,
+  so unpublished names then show as "soon" cards.
 
 ## Gotchas
 
 - Tiles size with container query units: padding and layout go on an inner box (lessons: container query units).
 - Home copy is not covered by the content gate (lessons: content gate misses home placeholders).
 
-In the target: `apps/intro`; hero, tiles and navbar shell move to `packages/ui`, project facts to `packages/catalogue`.
+In the target: `apps/intro`; hero and tiles stay there, the navbar shell moves to `packages/ui`, project facts to `packages/catalogue`.

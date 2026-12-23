@@ -1,16 +1,16 @@
-# zuendorf.me (and soon ignitr.dev)
+# zuendorf.me
 
 Source of [zuendorf.me](https://zuendorf.me), Lennard Zündorf's personal site: Next.js 16, React 19, Tailwind 4,
 hand-written neobrutalist primitives, English and German.
 
 ## Where this is going
 
-This repo is becoming one monorepo that serves two sites from one design system:
+This is a concept, not built yet: one monorepo that serves two sites from one design system.
 
-| Site            | For                                                                                                                           | Look                                                | Changes |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
-| **zuendorf.me** | recruiters, peers: personal site and CV                                                                                       | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
-| **ignitr.dev**  | developers: landing pages for Vibe Kit, Shards, indexed and Shiplog, small pages for proxy, mesh, pytest-bench-action, remote | neobrutalist **Night** mode, terminal-dark, English | often   |
+| Site            | For                                                                                                                                     | Look                                                | Changes |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
+| **zuendorf.me** | recruiters, peers: personal site and CV                                                                                                 | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
+| **ignitr.dev**  | developers: landing pages for Vibe Kit, Shards, indexed and Shiplog, small pages for proxy, mesh and pytest-bench-action (remote later) | neobrutalist **Night** mode, terminal-dark, English | often   |
 
 A work ↔ night switch links the two. Product facts live once in a shared catalogue that also generates the
 GitHub profile README. The toolchain moves to [Vite+](https://viteplus.dev) (`vp`) while both apps stay on Next.js,
@@ -55,8 +55,10 @@ The spec root is [`docs/spec/`](docs/spec/README.md), managed with vibe. Check i
 
 ## Releasing
 
-`main` is staging: every merge builds a Vercel preview, and production does not change.
+Today every merge to `main` deploys production. The release flow below is set up in the repo but not active: it
+needs the one-time setting, after which `main` is staging and only a release changes production.
+
 To release, publish a GitHub Release on a tag (`gh release create v2.1.0 --generate-notes`, or the Releases page). The
 `Release` workflow then moves the `production` branch to that tag, and Vercel deploys it.
-One-time setting: Vercel project, Settings, Environments, Production, Branch Tracking = `production`.
+One-time setting (not done yet): create the `production` branch, then in the Vercel project: Settings, Environments, Production, Branch Tracking = `production`.
 Roll back by publishing a release on an older tag, or promote an earlier deployment in Vercel.

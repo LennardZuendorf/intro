@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # CV page
@@ -30,4 +30,4 @@ LinkedIn. Part of [two sites](two-sites.md), Work mode.
 - A4 portrait, at most two pages in both languages; a check fails the build if it grows past two.
 - Print hides navbar, switch, command menu, motion, grid and shadows; black on white, no palette.
 - Links print as text with their URL; no page break inside an experience entry.
-- The screen version keeps the Work look with the visitor's palette and theme.
+- The screen version keeps the Work look with the visitor's palette; light/dark follows the system from M7.
