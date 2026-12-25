@@ -13,7 +13,7 @@ export const homeDe: Home = {
   intro: {
     before: 'Ich bin ',
     term: 'Fullstack Product Manager',
-    tip: 'Ein Fullstack Product Manager ist drei PMs in einem: einer für die Delivery, eng an den Entwicklern, einer fürs Business, vom Vertrieb bis zum Pricing, und einer für die Strategie, nah an Kunden und Markt. Und ich schreibe zusätzlich selbst Code.',
+    tip: 'Ein Fullstack Product Manager verbindet strategisches, umsetzungs- und wachstumsorientiertes Produktmanagement und verantwortet den Produktzyklus von Anfang bis Ende. Die Stärke liegt darin, Kunden, Business, Technik und Design zusammenzubringen und bei Bedarf selbst anzupacken, statt jede Spezialaufgabe selbst zu übernehmen.',
     after:
       '. Ich arbeite im gesamten Produktentwicklungszyklus und darüber hinaus, zusammen mit Business und Engineering, um Produkte und Unternehmen voranzubringen.',
     more: 'Nachts und am Wochenende baue ich die Agenten-Tools, die Infrastruktur und die kleinen Helfer, die ich im Alltag brauche.'
