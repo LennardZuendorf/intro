@@ -48,7 +48,7 @@ export function TermTip({ term, tip }: { term: string; tip: string }) {
         <span
           id={id}
           role='tooltip'
-          className='block rounded-xl border-2 border-border bg-card px-4 py-3.5 text-[15px] leading-normal text-card-foreground shadow-md'
+          className='block rounded-xl border-2 border-border bg-card px-3.5 py-2.5 text-[13px] leading-normal text-card-foreground shadow-md'
         >
           {tip}
         </span>
