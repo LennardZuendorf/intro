@@ -13,7 +13,7 @@ export const homeDe: Home = {
   intro: {
     before: 'Ich bin ',
     term: 'Fullstack Product Manager',
-    tip: 'Ein Fullstack Product Manager verbindet strategisches, umsetzungs- und wachstumsorientiertes Produktmanagement und verantwortet den Produktzyklus von Anfang bis Ende. Die Stärke liegt darin, Kunden, Business, Technik und Design zusammenzubringen und bei Bedarf selbst anzupacken, statt jede Spezialaufgabe selbst zu übernehmen.',
+    tip: 'Ein Fullstack Product Manager vereint Strategie, Delivery und Wachstum, verantwortet das Produkt von Anfang bis Ende und packt bei Bedarf selbst an.',
     after:
       '. Ich arbeite im gesamten Produktentwicklungszyklus und darüber hinaus, zusammen mit Business und Engineering, um Produkte und Unternehmen voranzubringen.',
     more: 'Nachts und am Wochenende baue ich die Agenten-Tools, die Infrastruktur und die kleinen Helfer, die ich im Alltag brauche.'

@@ -34,7 +34,7 @@ export const home = {
   intro: {
     before: 'I’m a ',
     term: 'Fullstack Product Manager',
-    tip: 'A Fullstack Product Manager combines strategic, delivery and growth-oriented product management and owns the product lifecycle end to end. Their strength is connecting customers, business, technology and design, and getting hands-on where needed, rather than doing every specialist’s job themselves.',
+    tip: 'A Fullstack Product Manager combines strategy, delivery and growth, owns the product end to end and gets hands-on where needed.',
     after:
       '. I work across and beyond the full product development lifecycle, working with the business and with engineering to push products and companies ahead.',
     more: 'I spend nights and weekends building the agentic tools, infrastructure and helpers I need in my day-to-day.'
