@@ -135,8 +135,8 @@ export default async function Home({ params }: Props) {
                     className='lift flex flex-col gap-3 rounded-xl bg-card px-5 py-[18px] text-card-foreground no-underline'
                   >
                     <span className='flex items-center gap-3 text-[17px] font-semibold'>
-                      <span className='inline-flex size-11 flex-none items-center justify-center rounded-lg border-2 border-border bg-card shadow-sm'>
-                        <ProjectMark tile={e.tile} size={30} />
+                      <span className='inline-flex size-11 flex-none overflow-hidden rounded-lg border-2 border-border bg-border shadow-sm'>
+                        <ProjectMark tile={e.tile} size={40} bleed />
                       </span>
                       {e.name} ↗
                     </span>

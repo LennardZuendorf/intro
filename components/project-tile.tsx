@@ -4,9 +4,14 @@ import { cn } from '@/lib/utils';
 
 type TileKind = Frontmatter['tile'];
 
-const VibeMark = () => (
-  <svg viewBox='0 0 96 96' width='1.1em' height='1.1em' aria-hidden='true'>
-    <rect width='96' height='96' rx='14' fill='#D4FF00' />
+const VibeMark = ({ bleed = false }: { bleed?: boolean }) => (
+  <svg
+    viewBox='0 0 96 96'
+    width={bleed ? '1em' : '1.1em'}
+    height={bleed ? '1em' : '1.1em'}
+    aria-hidden='true'
+  >
+    <rect width='96' height='96' rx={bleed ? 0 : 14} fill='#D4FF00' />
     <polygon points='16,26 32,26 40,48 48,26 64,26 48,70 32,70' fill='#0A0A0C' />
     <rect x='68' y='58' width='14' height='12' fill='#0A0A0C' />
   </svg>
@@ -51,8 +56,20 @@ const ShipMark = ({ size }: { size: number }) => (
   </svg>
 );
 
-/** Small square mark: navbar, command menu, cards, facts card and the "Why I built it" callout. */
-export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number }) {
+/**
+ * Small square mark: navbar, command menu, cards, facts card and the "Why I built it" callout.
+ * `bleed` drops the rounded corners, for a frame that the mark fills edge to edge.
+ */
+export function ProjectMark({
+  tile,
+  size = 40,
+  bleed = false
+}: {
+  tile: TileKind;
+  size?: number;
+  bleed?: boolean;
+}) {
+  const borderRadius = bleed ? 0 : 6;
   if (tile === 'indexed')
     return (
       <svg
@@ -61,7 +78,7 @@ export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number
         viewBox='0 0 32 32'
         shapeRendering='crispEdges'
         aria-hidden='true'
-        style={{ borderRadius: 6, flex: 'none' }}
+        style={{ borderRadius, flex: 'none' }}
       >
         <rect width='32' height='32' fill='#0B0D10' />
         <path d='M6 6h9v2h-9zM6 8h2v7h-2zM17 24h9v2h-9zM24 17h2v7h-2z' fill='#F2F4F6' />
@@ -72,12 +89,18 @@ export function ProjectMark({ tile, size = 40 }: { tile: TileKind; size?: number
   if (tile === 'vibe-kit')
     return (
       <span style={{ fontSize: size, display: 'inline-flex' }}>
-        <VibeMark />
+        <VibeMark bleed={bleed} />
       </span>
     );
   return (
     <span
-      style={{ width: size, height: size, background: '#0F0E0D', borderRadius: 6, padding: 4 }}
+      style={{
+        width: size,
+        height: size,
+        background: '#0F0E0D',
+        borderRadius,
+        padding: bleed ? 7 : 4
+      }}
       className='inline-flex'
     >
       <ShardsMark />
