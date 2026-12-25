@@ -1,62 +1,102 @@
-# zuendorf.me (and soon ignitr.dev)
+<div align="center">
 
-Source of [zuendorf.me](https://zuendorf.me), Lennard Zündorf's personal site: Next.js 16, React 19, Tailwind 4,
-hand-written neobrutalist primitives, English and German.
+<img src="public/img/logo.png" alt="" width="72" height="72">
 
-## Where this is going
+# zuendorf.me
 
-This repo is becoming one monorepo that serves two sites from one design system:
+**The personal site of Lennard Zündorf, in English and German.**
 
-| Site            | For                                                                                                     | Look                                                | Changes |
-| --------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------- |
-| **zuendorf.me** | recruiters, peers: personal site and CV                                                                 | neobrutalist **Work** mode, paper, palettes, EN/DE  | rarely  |
-| **ignitr.dev**  | developers: landing pages for vibe and shards, small pages for proxy, mesh, python-bench-action, remote | neobrutalist **Night** mode, terminal-dark, English | often   |
+[Site](https://zuendorf.me) · [Develop](#develop) · [Content](#content) · [Release](#release) · [Spec](docs/spec/README.md)
 
-A work ↔ night switch links the two. Product facts live once in a shared catalogue that also generates the
-GitHub profile README. The toolchain moves to [Vite+](https://viteplus.dev) (`vp`) while both apps stay on Next.js,
-and the whole repo then moves into [`LennardZuendorf/LennardZuendorf`](https://github.com/LennardZuendorf/LennardZuendorf),
-where the root README becomes the profile README.
+</div>
 
-- Concept and decisions: [`docs/spec/product.md`](docs/spec/product.md), [`docs/spec/concepts/`](docs/spec/concepts/), [`docs/spec/decisions/`](docs/spec/decisions/)
-- Milestones M0–M8: [`docs/spec/plan.md`](docs/spec/plan.md)
-- Tracking issue: ISSUE_EPIC
+This is the source of [zuendorf.me](https://zuendorf.me): a home page, project articles and a legal page, each in
+English at `/` and German at `/de`. It runs on Next.js, React and Tailwind, with hand-written neobrutalist components.
+Visitors choose a colour palette and a light or dark theme, and ⌘K opens a command menu.
 
-Target layout:
+There is no database and no CMS. All text lives in this repository, and Vercel hosts the site.
 
-```
-apps/intro/            zuendorf.me
-apps/ignitr/           ignitr.dev
-packages/ui/           tokens (Work + Night), primitives
-packages/catalogue/    project facts for both sites and the profile README
-docs/                  development guide and spec
-```
+## Develop
 
-## Develop (today)
+You need Node.js 22 or 24 and [pnpm](https://pnpm.io). No environment variables are required.
 
 ```bash
 pnpm install
-pnpm dev            # unpublished project pages render here
-pnpm build          # fails if a published project still has a [placeholder]
-pnpm test           # vitest
-pnpm test:e2e       # Playwright, builds with SHOW_UNPUBLISHED=1
-pnpm lint && pnpm format:check && pnpm exec tsc --noEmit
+pnpm dev
 ```
+
+Open <http://localhost:3000>. The dev server also shows project articles that are not published.
+
+Before you open a pull request, run what CI runs, then the type check and the unit tests:
+
+```bash
+pnpm lint
+pnpm format:check
+pnpm build
+pnpm exec tsc --noEmit
+pnpm test
+```
+
+The browser tests build the site twice, once with and once without unpublished projects:
+
+```bash
+pnpm exec playwright install chromium   # once
+pnpm test:e2e
+```
+
+Git hooks install with the dependencies. A commit formats the staged files; a push runs the linter and a build.
 
 ## Content
 
-- Home copy: `content/home.ts` (English), `content/home.de.ts` (German); UI strings in `content/ui.*.ts`.
-- Projects: `content/projects/<slug>[.de].mdx`, front matter checked by zod (`lib/projects.ts`).
-  Set `published: true` once every `[…]` placeholder is replaced; until then it shows only in `pnpm dev` or a build with `SHOW_UNPUBLISHED=1`.
-- Tokens, palettes (`.p-*`) and motion live once in `app/globals.css`.
+| What                                    | Where                                                             |
+| --------------------------------------- | ----------------------------------------------------------------- |
+| Home page text                          | `content/home.ts` (English), `content/home.de.ts` (German)        |
+| Labels and other interface text         | `content/ui.en.ts`, `content/ui.de.ts`                            |
+| Project articles                        | `content/projects/<slug>.mdx` (English), `<slug>.de.mdx` (German) |
+| Colours, palettes and motion            | `app/globals.css`; the palette list is in `lib/palettes.ts`       |
+| Short links such as `/github` and `/cv` | `next.config.mjs`                                                 |
+| Language routing                        | `proxy.ts`                                                        |
 
-## Spec
+### Publish a project
 
-The spec root is [`docs/spec/`](docs/spec/README.md), managed with vibe. Check it with `vibe-spec validate --strict`.
+1. Write `content/projects/<slug>.mdx`, and `<slug>.de.mdx` for German. Without the German file, `/de` shows the English
+   article. `lib/projects.ts` checks the front matter and lists every field.
+2. Replace every `[…]` placeholder.
+3. Set `published: true` in both files.
 
-## Releasing
+Until then the article appears only in `pnpm dev`, or in a build with `SHOW_UNPUBLISHED=1`. While no project is
+published, the site hides its projects section and the menu entries for it.
 
-`main` is staging: every merge builds a Vercel preview, and production does not change.
-To release, publish a GitHub Release on a tag (`gh release create v2.1.0 --generate-notes`, or the Releases page). The
-`Release` workflow then moves the `production` branch to that tag, and Vercel deploys it.
-One-time setting: Vercel project, Settings, Environments, Production, Branch Tracking = `production`.
-Roll back by publishing a release on an older tag, or promote an earlier deployment in Vercel.
+`pnpm build` fails if a published article still has a placeholder. It does not check `content/home*.ts`, so read those
+yourself.
+
+## Release
+
+Vercel builds a preview for every branch. To put `main` live, publish a GitHub release:
+
+```bash
+gh release create <tag> --generate-notes
+```
+
+The [`Release`](.github/workflows/release.yml) workflow checks that the tag is on `main`, then moves the `production`
+branch to it. Vercel deploys that branch.
+
+**This depends on one Vercel setting:** Settings → Environments → Production → Branch Tracking must be `production`.
+If it is `main`, every merge goes live at once.
+
+To roll back, move `production` to an older tag, or promote an earlier deployment in Vercel:
+
+```bash
+gh workflow run release.yml -f ref=<older tag>
+```
+
+## Documentation
+
+- [Spec](docs/spec/README.md): what the site is for, how it is built and why. Check it with `vibe-spec validate --strict`.
+- [Design](docs/spec/design.md): tokens, type, layout, motion and accessibility rules.
+- [Tech](docs/spec/tech.md): routing, metadata and the content check.
+
+## Contributing
+
+Found a mistake or a broken page? [Open an issue](https://github.com/LennardZuendorf/intro/issues). Pull requests go to
+`main`.
