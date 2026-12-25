@@ -1,3 +1,5 @@
+import type { ProjectLink } from '@/lib/projects';
+
 export const site = {
   name: 'Lennard Zündorf',
   url: 'https://zuendorf.me',
@@ -18,7 +20,7 @@ export type WorkEntry = {
   line?: string;
 };
 
-export type BuildingEntry = { name: string; href: string; line: string };
+export type BuildingEntry = { name: string; tile: ProjectLink['tile']; href: string; line: string };
 
 export const home = {
   // Role line under the name: "Fullstack Product Manager who {phrase}".
@@ -68,16 +70,19 @@ export const home = {
     entries: [
       {
         name: 'Indexed',
+        tile: 'indexed',
         href: 'https://indexed.sh',
         line: 'Index code, docs, tickets and wikis on your own machine, and let agents search them all for just the context they need.'
       },
       {
         name: 'Shards',
+        tile: 'shards',
         href: 'https://github.com/LennardZuendorf/shards',
         line: 'Shared tasks, memories, scratchpads and notes for humans and agents, backed by a Markdown vault. Not another Markdown editor (it can’t even edit).'
       },
       {
         name: 'Vibe Kit',
+        tile: 'vibe-kit',
         href: 'https://github.com/LennardZuendorf/vibe',
         line: 'Simple, effective vibe coding, powered by spec and flow frameworks, config tooling and more, as skills, CLI and MCP.'
       }

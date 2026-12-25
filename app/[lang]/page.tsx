@@ -6,6 +6,7 @@ import { RotatingPhrases } from '@/components/rotating-phrases';
 import { TermTip } from '@/components/term-tip';
 import { SectionHeading } from '@/components/section-heading';
 import { ProjectGrid } from '@/components/project-grid';
+import { ProjectMark } from '@/components/project-tile';
 import { CopyButton } from '@/components/copy-button';
 import { site } from '@/content/home';
 import { getAllProjects, toSummary } from '@/lib/projects';
@@ -131,9 +132,14 @@ export default async function Home({ params }: Props) {
                     href={e.href}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='lift flex flex-col gap-1.5 rounded-xl bg-card px-5 py-[18px] text-card-foreground no-underline'
+                    className='lift flex flex-col gap-3 rounded-xl bg-card px-5 py-[18px] text-card-foreground no-underline'
                   >
-                    <span className='text-[17px] font-semibold'>{e.name} ↗</span>
+                    <span className='flex items-center gap-3 text-[17px] font-semibold'>
+                      <span className='inline-flex size-11 flex-none items-center justify-center rounded-lg border-2 border-border bg-card shadow-sm'>
+                        <ProjectMark tile={e.tile} size={30} />
+                      </span>
+                      {e.name} ↗
+                    </span>
                     <span className='text-base leading-normal'>{e.line}</span>
                   </a>
                 </li>

@@ -47,16 +47,19 @@ export const homeDe: Home = {
     entries: [
       {
         name: 'Indexed',
+        tile: 'indexed',
         href: 'https://indexed.sh',
         line: 'Indexiert Code, Doku, Tickets und Wikis auf dem eigenen Rechner und lässt Agenten darin genau den Kontext finden, den sie brauchen.'
       },
       {
         name: 'Shards',
+        tile: 'shards',
         href: 'https://github.com/LennardZuendorf/shards',
         line: 'Gemeinsame Aufgaben, Memories, Scratchpads und Notizen für Menschen und Agenten, auf Basis eines Markdown-Vaults. Nicht noch ein Markdown-Editor (es kann nicht mal editieren).'
       },
       {
         name: 'Vibe Kit',
+        tile: 'vibe-kit',
         href: 'https://github.com/LennardZuendorf/vibe',
         line: 'Einfaches, effektives Vibe Coding mit Spec- und Flow-Frameworks, Config-Tools und mehr, als Skills, CLI und MCP.'
       }

@@ -22,7 +22,8 @@ export function CopyButton({ value, label }: { value: string; label?: string }) 
     <Button
       variant='accent'
       size='sm'
-      className='max-[619px]:h-11 max-[619px]:min-w-16'
+      // drawn at 32px, but 44px tall to tap
+      className="relative after:absolute after:-inset-2 after:content-['']"
       onClick={copy}
       aria-label={label ?? ui.aria.copyEmail}
     >
