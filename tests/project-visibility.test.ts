@@ -13,11 +13,8 @@ describe('hasLinkableProjects', () => {
 });
 
 describe('homeSections', () => {
-  it('drops "projects" while nothing is published', () => {
-    expect(homeSections(false)).toEqual(['about', 'work', 'contact']);
-  });
-  it('brings "projects" back once something is', () => {
-    expect(homeSections(true)).toEqual(['about', 'projects', 'work', 'contact']);
+  it('always lists "building", with or without published projects', () => {
+    expect(homeSections).toEqual(['about', 'building', 'work', 'contact']);
   });
 });
 

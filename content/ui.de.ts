@@ -2,11 +2,11 @@ import type { UI } from './ui.en';
 
 /** Deutsche UI-Texte. Gleiche Keys wie in ui.en.ts. */
 export const uiDe: UI = {
-  nav: { about: 'Über mich', projects: 'Projekte', work: 'Lebenslauf', contact: 'Kontakt' },
+  nav: { about: 'Über mich', building: 'Projekte', work: 'Lebenslauf', contact: 'Kontakt' },
   sections: {
-    about: 'Über mich',
     now: 'Aktuell',
-    projects: 'Projekte',
+    about: 'Über mich',
+    building: 'Projekte',
     work: 'Lebenslauf',
     contact: 'Kontakt'
   },
@@ -59,6 +59,8 @@ export const uiDe: UI = {
   home: {
     rolePrefix: 'Fullstack Product Manager, der',
     alsoOnMyMind: 'Was mich sonst beschäftigt',
+    alsoTinkering: 'Woran ich sonst noch bastle',
+    everythingElse: 'Alles andere auf GitHub',
     fullHistory: 'Ganzer Lebenslauf auf LinkedIn'
   },
   project: {

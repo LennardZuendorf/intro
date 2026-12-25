@@ -44,7 +44,7 @@ export async function generateMetadata({
     keywords: [
       'Lennard Zündorf',
       'Fullstack Product Manager',
-      'Uppsala',
+      'Sweden',
       'Developer Tooling',
       'Agentic AI'
     ],

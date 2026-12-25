@@ -47,7 +47,7 @@ export function Navbar({ projects }: { projects: ProjectLink[] }) {
           href: href(`/projects/${p.slug}`),
           on: pathname === `/projects/${p.slug}`
         }))
-      : homeSections(projects.length > 0).map((id) => ({
+      : homeSections.map((id) => ({
           label: ui.nav[id],
           href: href(`/#${id}`),
           on: false

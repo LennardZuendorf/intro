@@ -30,7 +30,7 @@ export const metaText: Record<Locale, { title: string; description: string; ogLo
   de: {
     title: site.title,
     description:
-      'Persönliche Website von Lennard Zündorf, Fullstack Product Manager in Uppsala. Hauptberuflich bei DIB Travel, nebenbei Developer-Tools.',
+      'Persönliche Website von Lennard Zündorf, Fullstack Product Manager in Schweden. Tagsüber bei DIB Travel, nachts und am Wochenende baut er Agenten-Tools, Infrastruktur und kleine Helfer.',
     ogLocale: 'de_DE'
   }
 };

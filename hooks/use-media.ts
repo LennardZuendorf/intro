@@ -18,3 +18,4 @@ function useMedia(query: string): boolean {
 }
 
 export const usePhone = () => useMedia('(max-width: 619px)');
+export const useReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');

@@ -1,6 +1,6 @@
 ---
 type: concept
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # Project catalogue
@@ -32,6 +32,7 @@ Decision: [story here, product there](../decisions/story-here-product-there.md).
 
 ## Profile README
 
+Today it is written by hand; only its banner follows the site (`/readme.svg`). Target:
 The GitHub profile README is generated from the catalogue and the site's about text.
 A check fails when the committed README is out of date.
 Decision: [monorepo in the profile repo](../decisions/monorepo-in-profile-repo.md).

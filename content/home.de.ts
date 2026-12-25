@@ -2,32 +2,97 @@ import type { Home } from './home';
 
 export const homeDe: Home = {
   // Rollenzeile unter dem Namen: "Fullstack Product Manager, der {phrase}".
-  typing: ['baut', 'schreibt Dinge auf', 'liefert aus', 'öffnet trotzdem selbst den Editor'],
-  intro:
-    'Ich bin der erste Product Manager bei DIB Travel. Nebenbei baue ich kleine Tools, meistens für meine Notizen und fürs Programmieren mit Agenten.',
-  status: 'Uppsala · Produkt bei DIB Travel',
-  about: [
-    '2025 bin ich als erster Product Manager zu DIB Travel gekommen und dafür von Berlin nach Schweden gezogen. Ich arbeite mit rund 15 Entwicklern zusammen und mit den Leuten, die die Reisen am Ende wirklich buchen. Den Editor mache ich trotzdem gern noch selbst auf.'
+  roles: [
+    'mit Nutzern spricht',
+    'den Business Case durchrechnet',
+    'die Spec schreibt',
+    'Code schreibt',
+    'ausliefert',
+    'die Zahlen prüft'
   ],
-  beliefs: [
-    'Erst den Prozess klären, dann automatisieren. Ein Tool rettet keinen Ablauf, den noch niemand verstanden hat.',
-    'Ich schreibe Dinge auf, um herauszufinden, was ich denke. Die meisten Entscheidungen fallen bei mir in den Notizen.',
-    'Lieber ein paar kleine Tools, die gut zusammenspielen, als ein großes, das alles kann.'
+  intro: {
+    before: 'Ich bin ',
+    term: 'Fullstack Product Manager',
+    tip: 'Ich gehe in beide Richtungen über die klassische Produktrolle hinaus: weiter ins Geschäft, bis zu der Frage, womit die Firma ihr Geld verdient, und weiter in den Code, wo ich selbst Dinge baue.',
+    after:
+      '. Ich arbeite im gesamten Produktentwicklungszyklus und darüber hinaus, zusammen mit Business und Engineering, um Produkte und Unternehmen voranzubringen.',
+    more: 'Nachts und am Wochenende baue ich die Agenten-Tools, die Infrastruktur und die kleinen Helfer, die ich im Alltag brauche.'
+  },
+  status: 'Zuhause in Schweden, Arbeit in Stockholm',
+  now: {
+    date: 'Dezember 2026',
+    text: [
+      'Ich bin Senior Product Manager bei DIB Travel, einem schnell wachsenden TravelTech aus Schweden für Geschäftsreisen, Meetings und Events.',
+      'Ich arbeite quer durch die ganze Organisation daran, dass wir skalieren können. Vor allem professionalisiere ich unsere Produkt- und Engineering-Teams und baue unsere Reiseplattform aus.'
+    ],
+    topics: [
+      'Product Engineering',
+      'KI für Wissensarbeit',
+      'der optimale persönliche KI-Stack',
+      'lang laufende Agenten',
+      'Schwedisch lernen',
+      'die skandinavische Natur entdecken'
+    ]
+  },
+  about:
+    'Ich denke in Frameworks, packe gern direkt an und arbeite jenseits klassischer PM/PO-Klischees und Organisationsstrukturen. Ein paar Prinzipien prägen, wie ich arbeite:',
+  principles: [
+    'Produktmanagement ist ein Handwerk, und man sollte es wirklich verstehen. Ich lerne ständig dazu und bringe jeden Tag eine klare, fundierte Meinung mit zur Arbeit.',
+    'Erst der Prozess, dann die Tools. Ich mache klar, was jetzt dran ist und was später kommt, und woran ich arbeite, muss skalieren und etwas bewirken.',
+    'Ich führe mit Klarheit und Dringlichkeit. Steht ein Silo im Weg, gehe ich hindurch und tue, was getan werden muss. Ehrlichkeit und Nachdruck sind Stärken, solange wir respektvoll bleiben.',
+    'Über wichtige Entscheidungen und Strukturen denke ich lange und gründlich nach. Ich schreibe Dinge auf, recherchiere, hinterfrage mich und vertraue dabei immer auf mein Bauchgefühl.'
   ],
-  now: ['Flüge und NDC bei DIB Travel', 'Mein Agenten-Setup auf OpenCode umziehen'],
-  ticker: ['Airline Distribution', 'NDC', 'Model Routing', 'selbst gehostete Agenten', 'Kochen'],
+  building: {
+    text: 'Ich bin ausgebildeter Softwareentwickler und technischer PM. Wenn ich die Zeit finde, (vibe-)code ich immer noch gern. Meistens arbeite ich an meinen eigenen Tools und baue Produkte und Projekte mit klarer Haltung fürs Programmieren und für Wissensarbeit.',
+    entries: [
+      {
+        name: 'Indexed',
+        href: 'https://indexed.sh',
+        line: 'Indexiert Code, Doku, Tickets und Wikis auf dem eigenen Rechner und lässt Agenten darin genau den Kontext finden, den sie brauchen.'
+      },
+      {
+        name: 'Shards',
+        href: 'https://github.com/LennardZuendorf/shards',
+        line: 'Gemeinsame Aufgaben, Memories, Scratchpads und Notizen für Menschen und Agenten, auf Basis eines Markdown-Vaults. Nicht noch ein Markdown-Editor (es kann nicht mal editieren).'
+      },
+      {
+        name: 'Vibe Kit',
+        href: 'https://github.com/LennardZuendorf/vibe',
+        line: 'Einfaches, effektives Vibe Coding mit Spec- und Flow-Frameworks, Config-Tools und mehr, als Skills, CLI und MCP.'
+      }
+    ],
+    tinkering: [
+      'das richtige KI-Modell für jede Anfrage',
+      'Dateien per Git synchron halten',
+      'langsamer Code in Pull Requests',
+      'selbst gehostete Agenten im Dauerbetrieb'
+    ]
+  },
+  workText: [
+    'Bei DIB Travel tue ich, was immer nötig ist, um unser Produkt und die Teams dahinter zu unterstützen, während die Firma wächst.',
+    'Ich komme vor allem aus der TravelTech- und FinTech-Innovation. Ich habe fast mein ganzes Studium über gearbeitet und hatte schon vor dem Abschluss Jahre an Erfahrung.'
+  ],
   work: [
     {
-      dates: '2025 – heute',
-      role: 'Product Manager, DIB Travel',
-      line: 'Erster PM. B2B-Geschäftsreisen.'
+      dates: '2026 – heute',
+      role: 'Senior Product Manager, DIB Travel',
+      company: 'Eine Plattform zum Buchen und Verwalten von Geschäftsreisen, Meetings & Events.'
     },
     {
-      dates: '2023',
-      role: 'Product Manager Payment, CHECK24 Flug',
-      line: 'Zahlungen und Backend für Flüge, in Berlin.'
+      dates: '2024 – 2025',
+      role: '(Senior) Product Manager, CHECK24 Flug',
+      company: 'Flugbuchung bei einem deutschen Vergleichsportal.',
+      line: 'Ich habe an der Infrastruktur hinter dem Flug-Checkout gearbeitet, inklusive Zahlungen, und das Team der zentralen Buchungsplattform mitgeleitet (4 PMs, 9 Entwickler).'
+    },
+    {
+      dates: 'Davor',
+      role: 'Praktikum und Traineeship, Hypoport InsurTech und Step Innovation Hub',
+      line: 'Hier habe ich die Business-Seite gelernt: mit Kunden sprechen, neue Ideen für FinTech und InsurTech testen und herausfinden, ob ein Business Case dahintersteckt.'
+    },
+    {
+      dates: 'Studium',
+      line: 'B.Sc. in Business Computing, HTW Berlin und Universität Oslo'
     }
   ],
-  contact:
-    'Schreib mir, wenn du über Produkt, Agenten-Tools oder darüber reden willst, wie Airlines ihre Sitze verkaufen.'
+  contact: 'Hier findest du mich.'
 };
