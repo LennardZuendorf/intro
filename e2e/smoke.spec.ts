@@ -115,3 +115,15 @@ test('profile README banners are served as SVG', async ({ request }) => {
     expect(res.headers()['content-type']).toContain('image/svg+xml');
   }
 });
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  test('a card does not stay lifted after a tap', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('#building .lift').first();
+    await card.evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+    await card.tap();
+    await page.waitForTimeout(300);
+    await expect(card).toHaveCSS('transform', 'none');
+  });
+});

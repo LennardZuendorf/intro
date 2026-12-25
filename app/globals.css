@@ -120,7 +120,8 @@
   }
 }
 
-/* One rule for objects: rest (shadow) -> hover (lift) -> press (into the shadow). */
+/* One rule for objects: rest (shadow) -> hover (lift) -> press (into the shadow).
+   The lift needs a real pointer: on touch screens :hover sticks after a tap. */
 @layer components {
   .lift {
     border: 2px solid var(--border);
@@ -129,9 +130,11 @@
       transform 0.15s ease,
       box-shadow 0.15s ease;
   }
-  .lift:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 0 var(--border);
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 0 var(--border);
+    }
   }
   .lift:active {
     transform: translate(4px, 4px);
@@ -140,9 +143,11 @@
   .lift-sm {
     box-shadow: var(--shadow-sm);
   }
-  .lift-sm:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 0 var(--border);
+  @media (hover: hover) and (pointer: fine) {
+    .lift-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 0 var(--border);
+    }
   }
   .lift-sm:active {
     transform: translate(3px, 3px);
