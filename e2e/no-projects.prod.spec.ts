@@ -84,3 +84,9 @@ test('404 page renders in the layout', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('footer')).toBeVisible();
 });
+
+test('building cards link out and the nav reaches the section', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('nav a[href="/#building"]')).toHaveCount(1);
+  await expect(page.locator('#building li a')).toHaveCount(3);
+});

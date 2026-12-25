@@ -98,3 +98,20 @@ test('German legal page has German title and canonical', async ({ page }) => {
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/de\/legal$/);
   expect(await page.title()).not.toBe('Legal & Privacy');
 });
+
+test('the role term explains itself on focus and closes with Escape', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.locator('#top button').focus();
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('tooltip')).toBeHidden();
+});
+
+test('profile README banners are served as SVG', async ({ request }) => {
+  for (const p of ['/readme.svg', '/readme-dark.svg']) {
+    const res = await request.get(p);
+    expect(res.status(), p).toBe(200);
+    expect(res.headers()['content-type']).toContain('image/svg+xml');
+  }
+});

@@ -2,42 +2,120 @@ export const site = {
   name: 'Lennard Zündorf',
   url: 'https://zuendorf.me',
   email: 'lennard@zuendorf.me',
-  github: 'https://github.com/lennardzuendorf',
+  github: 'https://github.com/LennardZuendorf',
   linkedin: 'https://www.linkedin.com/in/lennard-zuendorf/',
   title: 'Lennard Zündorf — Fullstack Product Manager',
   description:
-    'Personal site of Lennard Zündorf, a Fullstack Product Manager in Uppsala. Day job at DIB Travel, developer tools on the side.'
+    'Personal site of Lennard Zündorf, a Fullstack Product Manager in Sweden. By day at DIB Travel, on nights and weekends building agentic tools, infrastructure and helpers.'
 };
 
+export type WorkEntry = {
+  dates: string;
+  /** Bold first line. */
+  role?: string;
+  /** What the company is, in small mono type. */
+  company?: string;
+  line?: string;
+};
+
+export type BuildingEntry = { name: string; href: string; line: string };
+
 export const home = {
-  // Role line under the name: "Fullstack Product Manager who {phrase}". Drafts, edit freely.
-  typing: ['builds', 'writes things down', 'ships', 'still opens the editor'],
-  intro:
-    'I’m the first product manager at DIB Travel. Outside of work I build small tools, mostly for my notes and for coding with agents.',
-  status: 'Uppsala · product at DIB Travel',
-  about: [
-    'I joined DIB Travel in 2025 as its first product manager and moved from Berlin to Sweden for the job. I work with about 15 engineers and with the people who actually book the trips. I still like opening the editor myself.'
+  // Role line under the name: "Fullstack Product Manager who {phrase}".
+  // The GitHub profile banner (/readme.svg) shows the same list.
+  roles: [
+    'talks to users',
+    'works out the business case',
+    'writes the spec',
+    'writes code',
+    'ships',
+    'checks the numbers'
   ],
-  beliefs: [
-    'Sort out the process before you automate it. A tool won’t fix a workflow nobody understands yet.',
-    'I write things down to figure out what I think. Most of my decisions get made in my notes.',
-    'I’d rather have a few small tools that work together than one big one that does everything.'
+  intro: {
+    before: 'I’m a ',
+    term: 'Fullstack Product Manager',
+    tip: 'A Fullstack Product Manager combines strategy, delivery and growth, owns the product end to end and gets hands-on where needed.',
+    after:
+      '. I work across and beyond the full product development lifecycle, working with the business and with engineering to push products and companies ahead.',
+    more: 'I spend nights and weekends building the agentic tools, infrastructure and helpers I need in my day-to-day.'
+  },
+  status: 'Living in Sweden, working in Stockholm',
+  now: {
+    date: 'December 2026',
+    text: [
+      'I’m a Senior Product Manager at DIB Travel, a rapidly growing TravelTech from Sweden for business travel, meetings and events.',
+      'I work across the entire organization to help us scale, mainly by professionalizing our product & engineering teams and building out our travel platform.'
+    ],
+    topics: [
+      'product engineering',
+      'AI for knowledge work',
+      'optimizing personal AI stacks',
+      'long-running agents',
+      'learning Swedish',
+      'discovering Scandinavian nature'
+    ]
+  },
+  about:
+    'I bring a framework-focused mindset and a bias for action to whatever I do, and I work beyond classic PM/PO tropes and organizational structures. A few principles shape how I work:',
+  principles: [
+    'Product management is a craft, and it’s important to fully understand it. I keep learning, and I bring a strong, informed opinion on it to work every day.',
+    'Process first, then tools. I’m clear about what’s for now and what’s for later, and whatever I work on needs to scale and drive impact.',
+    'I lead with clarity and urgency. If a silo is in the way, I go through it and do what needs to be done. Honesty and forcefulness are assets, as long as we stay respectful.',
+    'I think long and hard about important decisions and structure. I write things down, do the research and challenge myself, and I trust my gut throughout.'
   ],
-  now: ['Working on flights and NDC at DIB Travel', 'Moving my agent setup over to OpenCode'],
-  ticker: ['airline distribution', 'NDC', 'model routing', 'self-hosted agents', 'cooking'],
+  building: {
+    text: 'I’m trained as a software developer and technical PM. When I find the time, I still like to (vibe) code. I mainly work on my own tools and build opinionated products and projects for coding and knowledge work.',
+    entries: [
+      {
+        name: 'Indexed',
+        href: 'https://indexed.sh',
+        line: 'Index code, docs, tickets and wikis on your own machine, and let agents search them all for just the context they need.'
+      },
+      {
+        name: 'Shards',
+        href: 'https://github.com/LennardZuendorf/shards',
+        line: 'Shared tasks, memories, scratchpads and notes for humans and agents, backed by a Markdown vault. Not another Markdown editor (it can’t even edit).'
+      },
+      {
+        name: 'Vibe Kit',
+        href: 'https://github.com/LennardZuendorf/vibe',
+        line: 'Simple, effective vibe coding, powered by spec and flow frameworks, config tooling and more, as skills, CLI and MCP.'
+      }
+    ] as BuildingEntry[],
+    tinkering: [
+      'picking the right AI model for each request',
+      'keeping files in sync through Git',
+      'catching slowdowns in pull requests',
+      'self-hosted, always-on agents'
+    ]
+  },
+  workText: [
+    'At DIB Travel, I do whatever is necessary to support our product and the teams behind it as the company scales.',
+    'My background is largely in TravelTech and FinTech innovation. I worked through most of my studies and had years of experience before I even graduated.'
+  ],
   work: [
     {
-      dates: '2025 – now',
-      role: 'Product Manager, DIB Travel',
-      line: 'First PM. B2B corporate travel.'
+      dates: '2026 – now',
+      role: 'Senior Product Manager, DIB Travel',
+      company: 'A platform for booking and managing business travel, meetings & events.'
     },
     {
-      dates: '2023',
-      role: 'Product Manager Payment, CHECK24 Flug',
-      line: 'Payments and backend for flights, in Berlin.'
+      dates: '2024 – 2025',
+      role: '(Senior) Product Manager, CHECK24 Flug',
+      company: 'Flight booking at a German comparison portal.',
+      line: 'I worked on the infrastructure behind flight checkout, including payments, and co-led the core booking platform team (4 PMs, 9 engineers).'
+    },
+    {
+      dates: 'Before that',
+      role: 'Internship and traineeship, Hypoport InsurTech and Step Innovation Hub',
+      line: 'This is where I learned the business side: talking to customers, testing new ideas for FinTech and InsurTech, and working out whether there was a business case behind them.'
+    },
+    {
+      dates: 'Studies',
+      line: 'B.Sc. in Business Computing, HTW Berlin and University of Oslo'
     }
-  ],
-  contact: 'Write me if you want to talk about product, agent tooling or how airlines sell seats.'
+  ] as WorkEntry[],
+  contact: 'Here’s where to find me.'
 };
 
 export type Home = typeof home;

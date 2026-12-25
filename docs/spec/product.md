@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # Product
@@ -19,11 +19,12 @@ What the product is for and who uses it.
 
 ## zuendorf.me today
 
-- Lennard Zündorf's personal site. Pitch: a product manager who builds. Readers are recruiters, peers and collaborators.
-- Pages: home `/` (about, beliefs, now, projects, ticker, work, contact), `/projects/<slug>` articles, `/legal`, 404.
+- Lennard Zündorf's personal site. Pitch: a Fullstack Product Manager, who goes further into the business and further into the code. Readers are recruiters, peers and collaborators.
+- Pages: home `/` (now, about with principles, building, work, contact), `/projects/<slug>` articles, `/legal`, 404.
 - Languages: English at `/`, German at `/de`. Every page exists in both, with its own title, description and canonical.
 - Projects: indexed, Vibe Kit, Shards, Shiplog. A project appears only when its MDX sets `published: true`;
-  with none published, every project surface (section, menu entries) is hidden. Launch is without projects.
+  with none published, the building section shows cards that link out (indexed.sh, GitHub)
+  instead of the project grid, and the project menu entries are hidden. Launch is without projects.
 - Visitors pick a colour palette (Mono default) and light or dark theme; both persist.
 - ⌘K command menu (bottom sheet on phones) for navigation, projects, palette and links.
 - ignitr.dev points at this same site today; nothing checks the host.

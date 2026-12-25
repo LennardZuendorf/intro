@@ -98,8 +98,8 @@ function Menu({
     const heads = Array.from(document.querySelectorAll<HTMLElement>('article h2[id]'));
     return heads.length
       ? heads.map((h) => ({ id: h.id, label: h.textContent ?? h.id }))
-      : homeSections(projects.length > 0).map((id) => ({ id, label: ui.nav[id] }));
-  }, [open, ui, projects]);
+      : homeSections.map((id) => ({ id, label: ui.nav[id] }));
+  }, [open, ui]);
 
   const reset = () => {
     setPage('root');

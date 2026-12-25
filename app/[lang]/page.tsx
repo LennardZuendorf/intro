@@ -2,10 +2,10 @@ import * as React from 'react';
 import Link from 'next/link';
 import { HeroGrid } from '@/components/hero-grid';
 import { NameDecode } from '@/components/name-decode';
-import { TypingLine } from '@/components/typing-line';
+import { RotatingPhrases } from '@/components/rotating-phrases';
+import { TermTip } from '@/components/term-tip';
 import { SectionHeading } from '@/components/section-heading';
 import { ProjectGrid } from '@/components/project-grid';
-import { Ticker } from '@/components/ticker';
 import { CopyButton } from '@/components/copy-button';
 import { site } from '@/content/home';
 import { getAllProjects, toSummary } from '@/lib/projects';
@@ -15,6 +15,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
 const roman = ['i.', 'ii.', 'iii.', 'iv.', 'v.'];
+const para = 'm-0 text-[17px] leading-[1.75] text-pretty';
+const aside = 'm-0 font-mono text-sm leading-[1.7] text-muted-foreground';
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -37,7 +39,6 @@ export default async function Home({ params }: Props) {
   const ui = getUI(lang);
   const projects = (await getAllProjects(lang)).map(toSummary);
   const showProjects = hasLinkableProjects(projects);
-  const ticker = <Ticker items={home.ticker} label={ui.home.alsoOnMyMind} />;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -48,7 +49,7 @@ export default async function Home({ params }: Props) {
     description: metaText[lang].description,
     inLanguage: lang,
     worksFor: { '@type': 'Organization', name: 'DIB Travel' },
-    address: { '@type': 'PostalAddress', addressLocality: 'Uppsala', addressCountry: 'SE' },
+    address: { '@type': 'PostalAddress', addressCountry: 'SE' },
     sameAs: [site.linkedin, site.github]
   };
 
@@ -64,9 +65,19 @@ export default async function Home({ params }: Props) {
         <header id='top' className='flex flex-col gap-6'>
           <div className='ld [--d:.15s] flex flex-col gap-2.5'>
             <NameDecode name={site.name} />
-            <TypingLine phrases={home.typing} />
+            <p className='m-0 font-mono text-sm leading-[1.6] text-muted-foreground'>
+              {ui.home.rolePrefix} <RotatingPhrases phrases={home.roles} />
+            </p>
           </div>
-          <p className='ld [--d:.35s] m-0 text-[19px] leading-[1.6] text-pretty'>{home.intro}</p>
+          {/* above the later .ld siblings, so the tooltip is not covered */}
+          <div className='ld [--d:.35s] relative z-10 flex flex-col gap-4 text-[19px] leading-[1.6]'>
+            <p className='m-0'>
+              {home.intro.before}
+              <TermTip term={home.intro.term} tip={home.intro.tip} />
+              {home.intro.after}
+            </p>
+            <p className='m-0'>{home.intro.more}</p>
+          </div>
           <div className='ld [--d:.5s] flex items-center gap-3 font-mono text-[13px] text-muted-foreground'>
             <span
               aria-hidden='true'
@@ -76,25 +87,26 @@ export default async function Home({ params }: Props) {
           </div>
         </header>
 
-        <section id='about' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>{ui.sections.about}</SectionHeading>
-          {home.about.map((p, i) => (
-            <p
-              key={p}
-              className={`m-0 text-[17px] leading-[1.75] text-pretty ${
-                i > 0 ? 'text-muted-foreground' : ''
-              }`}
-            >
+        <section id='now' className='reveal flex scroll-mt-28 flex-col gap-5'>
+          <SectionHeading note={home.now.date}>{ui.sections.now}</SectionHeading>
+          {home.now.text.map((p) => (
+            <p key={p} className={para}>
               {p}
             </p>
           ))}
+          <p className={aside}>
+            {ui.home.alsoOnMyMind}: {home.now.topics.join(' / ')}.
+          </p>
+        </section>
+
+        <section id='about' className='reveal flex scroll-mt-28 flex-col gap-5'>
+          <SectionHeading>{ui.sections.about}</SectionHeading>
+          <p className={para}>{home.about}</p>
           <ol className='m-0 mt-1 flex list-none flex-col p-0'>
-            {home.beliefs.map((b, i) => (
+            {home.principles.map((b, i) => (
               <li
                 key={b}
-                className={`flex items-baseline gap-4 border-t border-line py-3.5 ${
-                  i === home.beliefs.length - 1 ? 'border-b' : ''
-                }`}
+                className='flex items-baseline gap-4 border-t border-line py-3.5 last:border-b'
               >
                 <span className='w-6 flex-none font-mono text-xs text-muted-foreground'>
                   {roman[i]}
@@ -105,46 +117,66 @@ export default async function Home({ params }: Props) {
           </ol>
         </section>
 
-        <section id='now' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>{ui.sections.now}</SectionHeading>
-          <ul className='m-0 flex list-none flex-col gap-2.5 p-0 text-base leading-[1.6]'>
-            {home.now.map((n) => (
-              <li key={n} className='flex gap-3.5'>
-                <span className='font-mono text-muted-foreground'>—</span>
-                <span>{n}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {showProjects ? (
-          <section id='projects' className='reveal flex scroll-mt-28 flex-col gap-5'>
-            <SectionHeading>{ui.sections.projects}</SectionHeading>
+        <section id='building' className='reveal flex scroll-mt-28 flex-col gap-5'>
+          <SectionHeading>{ui.sections.building}</SectionHeading>
+          <p className={para}>{home.building.text}</p>
+          {/* published projects have their own pages; until then the cards link out */}
+          {showProjects ? (
             <ProjectGrid projects={projects} />
-            <div className='mt-2'>{ticker}</div>
-          </section>
-        ) : (
-          <div className='reveal'>{ticker}</div>
-        )}
+          ) : (
+            <ul className='m-0 flex list-none flex-col gap-3.5 p-0'>
+              {home.building.entries.map((e) => (
+                <li key={e.name}>
+                  <a
+                    href={e.href}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='lift flex flex-col gap-1.5 rounded-xl bg-card px-5 py-[18px] text-card-foreground no-underline'
+                  >
+                    <span className='text-[17px] font-semibold'>{e.name} ↗</span>
+                    <span className='text-base leading-normal'>{e.line}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className={aside}>
+            {ui.home.alsoTinkering}: <RotatingPhrases phrases={home.building.tinkering} />
+          </p>
+          <a
+            href={site.github}
+            target='_blank'
+            rel='noopener noreferrer'
+            className='inline-flex min-h-11 items-center self-start text-[15px]'
+          >
+            {ui.home.everythingElse} ↗
+          </a>
+        </section>
 
         <section id='work' className='reveal flex scroll-mt-28 flex-col gap-5'>
           <SectionHeading>{ui.sections.work}</SectionHeading>
+          {home.workText.map((p) => (
+            <p key={p} className={para}>
+              {p}
+            </p>
+          ))}
           <div className='flex flex-col'>
             {home.work.map((w) => (
               <div
-                key={w.role}
+                key={w.dates}
                 className='flex flex-wrap gap-x-6 gap-y-2 border-b border-line py-4'
               >
                 <span className='w-[120px] flex-none pt-1 font-mono text-xs text-muted-foreground max-[619px]:w-full'>
                   {w.dates}
                 </span>
-                <div className='flex min-w-[min(300px,100%)] flex-1 flex-col gap-0.5'>
-                  <span className='text-base font-bold'>{w.role}</span>
-                  {w.line ? (
-                    <span className='text-[15px] leading-normal text-muted-foreground'>
-                      {w.line}
+                <div className='flex min-w-[min(300px,100%)] flex-1 flex-col gap-1 text-base leading-[1.55]'>
+                  {w.role ? <span className='font-bold'>{w.role}</span> : null}
+                  {w.company ? (
+                    <span className='font-mono text-[13px] leading-[1.6] text-muted-foreground'>
+                      {w.company}
                     </span>
                   ) : null}
+                  {w.line ? <span>{w.line}</span> : null}
                 </div>
               </div>
             ))}
@@ -159,7 +191,7 @@ export default async function Home({ params }: Props) {
 
         <section id='contact' className='reveal flex scroll-mt-28 flex-col gap-5'>
           <SectionHeading>{ui.sections.contact}</SectionHeading>
-          <p className='m-0 text-[17px] leading-[1.75] text-pretty'>{home.contact}</p>
+          <p className={para}>{home.contact}</p>
           <div className='flex flex-wrap items-center gap-4'>
             <a
               href={`mailto:${site.email}`}
@@ -168,6 +200,14 @@ export default async function Home({ params }: Props) {
               {site.email}
             </a>
             <CopyButton value={site.email} />
+            <a
+              href={site.linkedin}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='inline-flex min-h-11 items-center text-[22px] font-medium tracking-[-0.01em]'
+            >
+              LinkedIn ↗
+            </a>
           </div>
         </section>
       </div>

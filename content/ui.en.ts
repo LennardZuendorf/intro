@@ -1,7 +1,7 @@
 /** English UI strings. The German set in ui.de.ts must have exactly the same keys. */
 export const uiEn = {
-  nav: { about: 'About', projects: 'Projects', work: 'Work', contact: 'Contact' },
-  sections: { about: 'About', now: 'Now', projects: 'Projects', work: 'Work', contact: 'Contact' },
+  nav: { about: 'About', building: 'Building', work: 'Work', contact: 'Contact' },
+  sections: { now: 'Now', about: 'About', building: 'Building', work: 'Work', contact: 'Contact' },
   menu: {
     open: 'Open menu',
     button: 'Menu',
@@ -51,6 +51,8 @@ export const uiEn = {
   home: {
     rolePrefix: 'Fullstack Product Manager who',
     alsoOnMyMind: 'Also on my mind',
+    alsoTinkering: 'Also tinkering with',
+    everythingElse: 'Everything else on GitHub',
     fullHistory: 'Full history on LinkedIn'
   },
   project: {
