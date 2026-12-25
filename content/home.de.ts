@@ -13,7 +13,7 @@ export const homeDe: Home = {
   intro: {
     before: 'Ich bin ',
     term: 'Fullstack Product Manager',
-    tip: 'Ein Fullstack Product Manager verantwortet den ganzen Produktzyklus, von Discovery und Strategie bis Delivery und Go-to-Market, und ist im Business genauso zu Hause wie in der Technik. Bei mir reicht das von der Frage, womit die Firma ihr Geld verdient, bis zum Code, den ich selbst schreibe.',
+    tip: 'Ein Fullstack Product Manager ist drei PMs in einem: einer für die Delivery, eng an den Entwicklern, einer fürs Business, vom Vertrieb bis zum Pricing, und einer für die Strategie, nah an Kunden und Markt. Und ich schreibe zusätzlich selbst Code.',
     after:
       '. Ich arbeite im gesamten Produktentwicklungszyklus und darüber hinaus, zusammen mit Business und Engineering, um Produkte und Unternehmen voranzubringen.',
     more: 'Nachts und am Wochenende baue ich die Agenten-Tools, die Infrastruktur und die kleinen Helfer, die ich im Alltag brauche.'

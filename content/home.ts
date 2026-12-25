@@ -34,7 +34,7 @@ export const home = {
   intro: {
     before: 'I’m a ',
     term: 'Fullstack Product Manager',
-    tip: 'A Fullstack Product Manager is a PM who owns the whole product lifecycle, from discovery and strategy to delivery and go-to-market, and is at home in both the business and the technology. For me, that runs from how the company makes its money to writing the code myself.',
+    tip: 'A Fullstack Product Manager is three PMs in one: one for delivery, working closely with engineers, one for the business, from sales to pricing, and one for strategy, close to customers and the market. On top of that, I write code myself.',
     after:
       '. I work across and beyond the full product development lifecycle, working with the business and with engineering to push products and companies ahead.',
     more: 'I spend nights and weekends building the agentic tools, infrastructure and helpers I need in my day-to-day.'
