@@ -13,7 +13,7 @@ export const homeDe: Home = {
   intro: {
     before: 'Ich bin ',
     term: 'Fullstack Product Manager',
-    tip: 'Ich gehe in beide Richtungen über die klassische Produktrolle hinaus: weiter ins Geschäft, bis zu der Frage, womit die Firma ihr Geld verdient, und weiter in den Code, wo ich selbst Dinge baue.',
+    tip: 'Ein Fullstack Product Manager verantwortet den ganzen Produktzyklus, von Discovery und Strategie bis Delivery und Go-to-Market, und ist im Business genauso zu Hause wie in der Technik. Bei mir reicht das von der Frage, womit die Firma ihr Geld verdient, bis zum Code, den ich selbst schreibe.',
     after:
       '. Ich arbeite im gesamten Produktentwicklungszyklus und darüber hinaus, zusammen mit Business und Engineering, um Produkte und Unternehmen voranzubringen.',
     more: 'Nachts und am Wochenende baue ich die Agenten-Tools, die Infrastruktur und die kleinen Helfer, die ich im Alltag brauche.'
