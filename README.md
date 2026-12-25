@@ -57,6 +57,6 @@ The spec root is [`docs/spec/`](docs/spec/README.md), managed with vibe. Check i
 
 `main` is staging: every merge builds a Vercel preview, and production does not change.
 To release, publish a GitHub Release on a tag (`gh release create v2.1.0 --generate-notes`, or the Releases page). The
-`Release` workflow then moves the `production` branch to that tag, and Vercel deploys it.
+`Release` workflow then moves the `production` branch to that tag, and Vercel deploys it. Pre-releases do not deploy.
 One-time setting: Vercel project, Settings, Environments, Production, Branch Tracking = `production`.
 Roll back by publishing a release on an older tag, or promote an earlier deployment in Vercel.

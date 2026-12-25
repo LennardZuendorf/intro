@@ -1,10 +1,11 @@
 name: Release
 
 # Main is staging (Vercel preview). Publishing a GitHub Release moves the `production` branch
-# to the release tag, and Vercel deploys that branch to production.
+# to the release tag, and Vercel deploys that branch to production. Pre-releases are ignored
+# until they are promoted to a full release.
 on:
   release:
-    types: [published]
+    types: [released]
   workflow_dispatch:
     inputs:
       ref:
