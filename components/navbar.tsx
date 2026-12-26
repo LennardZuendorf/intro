@@ -1,7 +1,6 @@
 'use client';
 
 import * as React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
@@ -60,28 +59,14 @@ export function Navbar({ projects }: { projects: ProjectLink[] }) {
         aria-label={ui.aria.main}
         className='ld [--d:.05s] pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-xl border-2 border-border bg-card p-1 shadow-sm max-[619px]:gap-0.5 max-[619px]:p-1 max-[619px]:whitespace-nowrap'
       >
-        <Link
-          href={href('/')}
-          aria-label={onProject ? `← ${site.name}` : ui.aria.home}
-          className='inline-flex h-9 shrink-0 items-center gap-2 rounded-md px-1.5 text-sm text-muted-foreground no-underline hover:bg-muted hover:text-foreground max-[619px]:h-11 max-[619px]:px-2.5 max-[349px]:hidden'
-        >
-          {/* the icon follows the site's theme toggle, not the system theme */}
-          <Image
-            src='/img/zuendorf-icon-light.svg'
-            alt=''
-            width={24}
-            height={24}
-            className='dark:hidden'
-          />
-          <Image
-            src='/img/zuendorf-icon-dark.svg'
-            alt=''
-            width={24}
-            height={24}
-            className='hidden dark:block'
-          />
-          {onProject ? <span className='max-[619px]:hidden'>← {site.name}</span> : null}
-        </Link>
+        {onProject ? (
+          <Link
+            href={href('/')}
+            className='inline-flex h-9 items-center rounded-md px-2.5 text-sm text-muted-foreground no-underline hover:bg-muted hover:text-foreground max-[619px]:hidden'
+          >
+            ← {site.name}
+          </Link>
+        ) : null}
         <div className='relative flex items-center max-[619px]:hidden' onMouseLeave={hlOff}>
           <span
             ref={hl}

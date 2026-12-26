@@ -7,7 +7,6 @@ export const uiDe: UI = {
     now: 'Aktuell',
     about: 'Über mich',
     building: 'Projekte',
-    tools: 'Tools',
     work: 'Lebenslauf',
     contact: 'Kontakt'
   },
@@ -48,7 +47,6 @@ export const uiDe: UI = {
     linkedin: 'LinkedIn',
     theme: 'Hell/Dunkel umschalten',
     main: 'Hauptnavigation',
-    home: 'Startseite',
     projects: 'Projekte',
     close: 'Schließen',
     copyEmail: 'E-Mail-Adresse kopieren'

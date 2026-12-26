@@ -71,35 +71,6 @@ export const homeDe: Home = {
       'selbst gehostete Agenten im Dauerbetrieb'
     ]
   },
-  tools: [
-    {
-      name: 'pytest-bench-action',
-      icon: '/img/tools/pytest-bench-action.svg',
-      line: 'Vergleicht pytest-benchmark-Läufe mit einer Baseline pro Branch und kommentiert im PR',
-      tags: ['Python', 'GitHub Action'],
-      href: 'https://github.com/LennardZuendorf/pytest-bench-action'
-    },
-    {
-      name: 'meshed',
-      icon: '/img/tools/meshed.svg',
-      line: 'Hält einen Git-Arbeitsordner mit zwei Remotes synchron',
-      tags: ['Rust', 'Git'],
-      href: 'https://github.com/LennardZuendorf/mesh'
-    },
-    {
-      name: 'rproxy',
-      icon: '/img/tools/rproxy.svg',
-      line: 'Startet OpenCode auf Headroom und Meridian in der richtigen Reihenfolge',
-      tags: ['TypeScript', 'macOS'],
-      href: 'https://github.com/LennardZuendorf/proxy'
-    },
-    {
-      name: 'remote',
-      icon: '/img/tools/remote.svg',
-      line: 'Ein Heimserver: eine Lima-VM auf einem Mac, erreichbar über Tailscale',
-      tags: ['Shell', 'Lima']
-    }
-  ],
   workText: [
     'Bei DIB Travel tue ich, was immer nötig ist, um unser Produkt und die Teams dahinter zu unterstützen, während die Firma wächst.',
     'Ich komme vor allem aus der TravelTech- und FinTech-Innovation. Ich habe fast mein ganzes Studium über gearbeitet und hatte schon vor dem Abschluss Jahre an Erfahrung.'

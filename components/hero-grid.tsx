@@ -21,23 +21,9 @@ const PULSES_V = [
   { x: 640, dur: 14000, delay: -4000 }
 ];
 
-/** The three lit cells of the site icon, as [col, row] in its 3x3 grid. */
-const ICON_CELLS = [
-  [2, 0],
-  [0, 1],
-  [1, 2]
-];
-
-/** Top-left cell of the icon block: right of the name, or above it on phones (navbar is below). */
-const iconOrigin = (w: number) => {
-  const right = Math.floor((w + Math.min(w, 680)) / 2 - 20);
-  return { col: Math.floor(right / CELL) - 3, row: w < 620 ? 0 : 3 };
-};
-
 /**
  * Full-width animated grid behind navbar + hero: 32px lines (stronger every 4th), random lit cells
  * (~1 in 5 at full strength), 3 vertical pulses and an outlined cell that snaps under the cursor.
- * Three cells next to the name stay lit: they are the site icon.
  * One canvas, ~30fps, paused off-screen; reduced motion paints one static frame.
  */
 export function HeroGrid() {
@@ -72,11 +58,8 @@ export function HeroGrid() {
       const cols = Math.ceil(w / CELL);
       const rows = Math.ceil(h / CELL);
       lit = [];
-      const icon = iconOrigin(w);
       for (let r = 0; r < rows; r += 1) {
         for (let c = 0; c < cols; c += 1) {
-          // keep the icon's 3x3 block and its neighbours free, so it reads
-          if (Math.abs(c - icon.col - 1) <= 2 && Math.abs(r - icon.row - 1) <= 2) continue;
           if (Math.random() < 0.11) {
             lit.push({
               col: c,
@@ -132,15 +115,8 @@ export function HeroGrid() {
       }
       ctx.stroke();
 
-      // the site icon: always on
-      ctx.fillStyle = grid;
-      ctx.globalAlpha = 0.85;
-      const icon = iconOrigin(w);
-      for (const [c, r] of ICON_CELLS) {
-        ctx.fillRect((icon.col + c) * CELL, (icon.row + r) * CELL, CELL, CELL);
-      }
-
       // lit cells: hard steps, no easing
+      ctx.fillStyle = grid;
       for (const cell of lit) {
         const a = still ? 0.2 : level(((now + cell.phase) % CYCLE) / CYCLE, cell.strong);
         if (a <= 0) continue;

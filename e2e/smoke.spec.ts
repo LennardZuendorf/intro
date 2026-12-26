@@ -131,24 +131,6 @@ test('the site icon files are linked and served', async ({ page, request }) => {
   for (const p of [...hrefs, ...icons]) expect((await request.get(p)).status(), p).toBe(200);
 });
 
-test('the navbar icon links home', async ({ page }) => {
-  await page.goto('/de/legal');
-  await page.locator('nav a[href="/de"]').first().click();
-  await expect(page).toHaveURL(/\/de$/);
-});
-
-test('every tool card shows its icon', async ({ page }) => {
-  await page.goto('/');
-  const icons = page.locator('#tools img');
-  await expect(icons).toHaveCount(4);
-  await page.locator('#tools').scrollIntoViewIfNeeded();
-  for (const icon of await icons.all()) {
-    await expect
-      .poll(() => icon.evaluate((el: HTMLImageElement) => el.naturalWidth))
-      .toBeGreaterThan(0);
-  }
-});
-
 test.describe('on a touch screen', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   test('a card does not stay lifted after a tap', async ({ page }) => {

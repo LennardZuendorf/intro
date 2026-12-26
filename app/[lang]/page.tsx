@@ -4,7 +4,6 @@ import { HeroGrid } from '@/components/hero-grid';
 import { NameDecode } from '@/components/name-decode';
 import { RotatingPhrases } from '@/components/rotating-phrases';
 import { TermTip } from '@/components/term-tip';
-import { ToolGrid } from '@/components/tool-grid';
 import { SectionHeading } from '@/components/section-heading';
 import { ProjectGrid } from '@/components/project-grid';
 import { ProjectMark } from '@/components/project-tile';
@@ -158,11 +157,6 @@ export default async function Home({ params }: Props) {
           >
             {ui.home.everythingElse} ↗
           </a>
-        </section>
-
-        <section id='tools' className='reveal flex scroll-mt-28 flex-col gap-5'>
-          <SectionHeading>{ui.sections.tools}</SectionHeading>
-          <ToolGrid tools={home.tools} linkLabel={ui.project.github} />
         </section>
 
         <section id='work' className='reveal flex scroll-mt-28 flex-col gap-5'>
