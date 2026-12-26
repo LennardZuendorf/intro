@@ -412,8 +412,8 @@
   color: #d4ff00;
 }
 .t-shards {
-  background: #0f0e0d;
-  color: #ece9e3;
+  background: #0c0b0a;
+  color: #d9d4ca;
 }
 /* cqw only resolves against an ancestor container, so layout lives on an inner box */
 .t-shards .t-in {
