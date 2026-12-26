@@ -44,7 +44,7 @@ export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
   return (
     <>
       {/* breaks out of the 680px column: one row of four on wide screens */}
-      <div className='relative left-1/2 grid w-[min(1080px,calc(100vw-40px))] -translate-x-1/2 grid-cols-4 gap-[18px] max-[1020px]:grid-cols-2 max-[619px]:grid-cols-1'>
+      <div className='relative left-1/2 grid w-[min(1080px,calc(100vw-48px))] -translate-x-1/2 grid-cols-4 gap-6 max-[1020px]:grid-cols-2 max-[619px]:grid-cols-1'>
         {projects.map((p) => {
           const label = p.linkable ? p.kind : ui.card.soon;
           const body = (

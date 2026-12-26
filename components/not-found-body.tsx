@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 export function NotFoundBody() {
   const { ui, href } = useLocale();
   return (
-    <section className='mx-auto flex w-full max-w-[680px] flex-col items-start gap-5 px-5 py-28'>
+    <section className='mx-auto flex w-full max-w-[680px] flex-col items-start gap-5 px-6 py-28'>
       <span className='mono-label'>404</span>
       <h1 className='m-0 text-[40px] leading-tight font-semibold tracking-[-0.04em]'>
         {ui.notFound.title}
