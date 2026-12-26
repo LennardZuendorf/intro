@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="public/img/logo.png" alt="" width="72" height="72">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/zuendorf-icon-dark.svg">
+  <img src="docs/assets/zuendorf-icon-light.svg" width="72" height="72" alt="">
+</picture>
 
 # zuendorf.me
 
