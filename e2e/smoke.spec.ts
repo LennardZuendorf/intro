@@ -115,3 +115,30 @@ test('profile README banners are served as SVG', async ({ request }) => {
     expect(res.headers()['content-type']).toContain('image/svg+xml');
   }
 });
+
+test('the site icon files are linked and served', async ({ page, request }) => {
+  await page.goto('/');
+  const hrefs = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href')!.split('?')[0]));
+  expect(hrefs).toEqual(
+    expect.arrayContaining(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
+  );
+  const manifest = hrefs.find((h) => h.endsWith('.webmanifest'))!;
+  const icons = (await (await request.get(manifest)).json()).icons.map(
+    (i: { src: string }) => i.src
+  );
+  for (const p of [...hrefs, ...icons]) expect((await request.get(p)).status(), p).toBe(200);
+});
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  test('a card does not stay lifted after a tap', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('#building .lift').first();
+    await card.evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+    await card.tap();
+    await page.waitForTimeout(300);
+    await expect(card).toHaveCSS('transform', 'none');
+  });
+});

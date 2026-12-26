@@ -250,7 +250,7 @@ function Menu({
         }
       }}
     >
-      <div className='flex items-center gap-2 border-b-2 border-border px-4'>
+      <div className='flex items-center gap-2 border-b-2 border-border px-7'>
         {page !== 'root' ? (
           <button type='button' onClick={reset} className={chip}>
             ← {ui.menu.back}
@@ -267,7 +267,7 @@ function Menu({
           {phone ? ui.menu.close : ui.menu.esc}
         </button>
       </div>
-      <Command.List className='flex max-h-[360px] flex-col overflow-y-auto p-2'>
+      <Command.List className='flex max-h-[400px] flex-col overflow-y-auto px-4 py-3'>
         <Command.Empty className='px-3 py-6 text-center text-sm text-muted-foreground'>
           {ui.menu.empty}
         </Command.Empty>
@@ -275,7 +275,7 @@ function Menu({
           <Command.Group
             key={g}
             heading={g}
-            className='[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:text-muted-foreground'
+            className='[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:text-muted-foreground'
           >
             {items
               .filter((i) => i.group === g)

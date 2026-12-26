@@ -66,7 +66,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   ];
 
   return (
-    <div className='mx-auto flex w-full max-w-[1080px] flex-col gap-10 px-5 pt-28 pb-20'>
+    <div className='mx-auto flex w-full max-w-[1080px] flex-col gap-10 px-6 pt-28 pb-20'>
       <header id='top' className='flex max-w-[780px] flex-col gap-4'>
         <div className='ld [--d:.05s] mono-label'>
           <Link href={href('/#projects')} className='inline-flex min-h-11 items-center'>
