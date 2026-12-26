@@ -1,7 +1,14 @@
 /** English UI strings. The German set in ui.de.ts must have exactly the same keys. */
 export const uiEn = {
   nav: { about: 'About', building: 'Building', work: 'Work', contact: 'Contact' },
-  sections: { now: 'Now', about: 'About', building: 'Building', work: 'Work', contact: 'Contact' },
+  sections: {
+    now: 'Now',
+    about: 'About',
+    building: 'Building',
+    tools: 'Tools',
+    work: 'Work',
+    contact: 'Contact'
+  },
   menu: {
     open: 'Open menu',
     button: 'Menu',
@@ -39,6 +46,7 @@ export const uiEn = {
     linkedin: 'LinkedIn',
     theme: 'Toggle theme',
     main: 'Main',
+    home: 'Home',
     projects: 'Projects',
     close: 'Close',
     copyEmail: 'Copy email address'

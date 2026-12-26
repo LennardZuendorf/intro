@@ -22,6 +22,15 @@ export type WorkEntry = {
 
 export type BuildingEntry = { name: string; tile: ProjectLink['tile']; href: string; line: string };
 
+export type ToolEntry = {
+  name: string;
+  icon: string;
+  line: string;
+  tags: string[];
+  /** Left out for a private repo: the card then has no link. */
+  href?: string;
+};
+
 export const home = {
   // Role line under the name: "Fullstack Product Manager who {phrase}".
   // The GitHub profile banner (/readme.svg) shows the same list.
@@ -94,6 +103,35 @@ export const home = {
       'self-hosted, always-on agents'
     ]
   },
+  tools: [
+    {
+      name: 'pytest-bench-action',
+      icon: '/img/tools/pytest-bench-action.svg',
+      line: 'Runs pytest-benchmark against per-branch baselines and comments on the PR',
+      tags: ['Python', 'GitHub Action'],
+      href: 'https://github.com/LennardZuendorf/pytest-bench-action'
+    },
+    {
+      name: 'meshed',
+      icon: '/img/tools/meshed.svg',
+      line: 'Keeps one Git working folder in sync with two remotes',
+      tags: ['Rust', 'Git'],
+      href: 'https://github.com/LennardZuendorf/mesh'
+    },
+    {
+      name: 'rproxy',
+      icon: '/img/tools/rproxy.svg',
+      line: 'Starts OpenCode on Headroom and Meridian in the right order',
+      tags: ['TypeScript', 'macOS'],
+      href: 'https://github.com/LennardZuendorf/proxy'
+    },
+    {
+      name: 'remote',
+      icon: '/img/tools/remote.svg',
+      line: 'A home server: one Lima VM on a Mac, reachable over Tailscale',
+      tags: ['Shell', 'Lima']
+    }
+  ] as ToolEntry[],
   workText: [
     'At DIB Travel, I do whatever is necessary to support our product and the teams behind it as the company scales.',
     'My background is largely in TravelTech and FinTech innovation. I worked through most of my studies and had years of experience before I even graduated.'

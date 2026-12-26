@@ -60,7 +60,14 @@ export async function generateMetadata({
     },
     twitter: { card: 'summary_large_image', title: m.title, description: m.description },
     robots: { index: true, follow: true },
-    icons: { icon: '/favicon.ico', apple: '/img/logo.png' }
+    // .ico first, with sizes: browsers that support SVG still pick the SVG
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/favicon.svg', type: 'image/svg+xml' }
+      ],
+      apple: '/apple-touch-icon.png'
+    }
   };
 }
 

@@ -116,6 +116,39 @@ test('profile README banners are served as SVG', async ({ request }) => {
   }
 });
 
+test('the site icon files are linked and served', async ({ page, request }) => {
+  await page.goto('/');
+  const hrefs = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href')!.split('?')[0]));
+  expect(hrefs).toEqual(
+    expect.arrayContaining(['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'])
+  );
+  const manifest = hrefs.find((h) => h.endsWith('.webmanifest'))!;
+  const icons = (await (await request.get(manifest)).json()).icons.map(
+    (i: { src: string }) => i.src
+  );
+  for (const p of [...hrefs, ...icons]) expect((await request.get(p)).status(), p).toBe(200);
+});
+
+test('the navbar icon links home', async ({ page }) => {
+  await page.goto('/de/legal');
+  await page.locator('nav a[href="/de"]').first().click();
+  await expect(page).toHaveURL(/\/de$/);
+});
+
+test('every tool card shows its icon', async ({ page }) => {
+  await page.goto('/');
+  const icons = page.locator('#tools img');
+  await expect(icons).toHaveCount(4);
+  await page.locator('#tools').scrollIntoViewIfNeeded();
+  for (const icon of await icons.all()) {
+    await expect
+      .poll(() => icon.evaluate((el: HTMLImageElement) => el.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
 test.describe('on a touch screen', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
   test('a card does not stay lifted after a tap', async ({ page }) => {
