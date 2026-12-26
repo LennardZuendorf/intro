@@ -56,6 +56,10 @@ Git hooks install with the dependencies. A commit formats the staged files; a pu
 | Colours, palettes and motion            | `app/globals.css`; the palette list is in `lib/palettes.ts`       |
 | Short links such as `/github` and `/cv` | `next.config.mjs`                                                 |
 | Language routing                        | `proxy.ts`                                                        |
+| GitHub profile banner                   | `lib/readme-banner.ts`                                            |
+
+The site serves the banner of the GitHub profile README at `/readme.svg` and `/readme-dark.svg`. It takes the name and
+the role list from `content/home.ts`.
 
 ### Publish a project
 
@@ -65,7 +69,7 @@ Git hooks install with the dependencies. A commit formats the staged files; a pu
 3. Set `published: true` in both files.
 
 Until then the article appears only in `pnpm dev`, or in a build with `SHOW_UNPUBLISHED=1`. While no project is
-published, the site hides its projects section and the menu entries for it.
+published, the building section on the home page shows cards that link out, and the menu has no project entries.
 
 `pnpm build` fails if a published article still has a placeholder. It does not check `content/home*.ts`, so read those
 yourself.
