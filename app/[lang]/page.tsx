@@ -96,7 +96,7 @@ export default async function Home({ params }: Props) {
             </p>
           ))}
           <p className={aside}>
-            {ui.home.alsoOnMyMind}: {home.now.topics.join(' / ')}.
+            {ui.home.alsoOnMyMind}: <RotatingPhrases phrases={home.now.topics} />
           </p>
         </section>
 
