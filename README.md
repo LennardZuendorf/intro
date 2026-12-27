@@ -1,17 +1,13 @@
-<div align="center">
+# zuendorf.me
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/zuendorf-icon-dark.svg">
-  <img src="docs/assets/zuendorf-icon-light.svg" width="72" height="72" alt="">
+  <img src="docs/assets/zuendorf-icon-light.svg" alt="" width="96" align="right">
 </picture>
-
-# zuendorf.me
 
 **The personal site of Lennard Zündorf, in English and German.**
 
 [Site](https://zuendorf.me) · [Develop](#develop) · [Content](#content) · [Release](#release) · [Spec](docs/spec/README.md)
-
-</div>
 
 This is the source of [zuendorf.me](https://zuendorf.me): a home page, project articles and a legal page, each in
 English at `/` and German at `/de`. It runs on Next.js, React and Tailwind, with hand-written neobrutalist components.
