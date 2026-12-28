@@ -54,7 +54,7 @@ export function Navbar({ projects }: { projects: ProjectLink[] }) {
         }));
 
   return (
-    <header className='pointer-events-none sticky top-4 z-30 flex h-0 items-start justify-center px-3 max-[619px]:fixed max-[619px]:h-auto max-[619px]:top-auto max-[619px]:right-0 max-[619px]:bottom-3 max-[619px]:left-0'>
+    <header className='pointer-events-none sticky top-4 z-30 flex h-0 items-start justify-center px-3 max-[619px]:fixed max-[619px]:h-auto max-[619px]:top-auto max-[619px]:right-0 max-[619px]:bottom-[calc(12px+env(safe-area-inset-bottom))] max-[619px]:left-0'>
       <nav
         aria-label={ui.aria.main}
         className='ld [--d:.05s] pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-xl border-2 border-border bg-card px-2.5 py-1 shadow-sm max-[619px]:gap-0.5 max-[619px]:whitespace-nowrap'

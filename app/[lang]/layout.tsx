@@ -22,7 +22,9 @@ export const viewport: Viewport = {
     { media: '(prefers-color-scheme: dark)', color: '#0c0c0c' }
   ],
   width: 'device-width',
-  initialScale: 1
+  initialScale: 1,
+  // without it iOS stops the page above Safari's toolbar and draws a solid strip there
+  viewportFit: 'cover'
 };
 
 export function generateStaticParams() {
@@ -106,7 +108,7 @@ export default async function RootLayout({
           <Provider>
             <CommandMenuProvider projects={links}>
               {/* 92px bottom padding on phones keeps the fixed navbar off the footer */}
-              <div className='relative flex min-h-screen flex-col max-[619px]:pb-[92px]'>
+              <div className='relative flex min-h-screen flex-col max-[619px]:pb-[calc(92px+env(safe-area-inset-bottom))]'>
                 <Navbar projects={links} />
                 <div className='relative z-10 flex-1'>{children}</div>
                 <Footer />

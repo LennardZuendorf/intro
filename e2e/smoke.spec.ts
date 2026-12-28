@@ -131,6 +131,14 @@ test('the site icon files are linked and served', async ({ page, request }) => {
   for (const p of [...hrefs, ...icons]) expect((await request.get(p)).status(), p).toBe(200);
 });
 
+test('the page draws edge to edge on phones', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content',
+    /viewport-fit=cover/
+  );
+});
+
 test.describe('with a dark system and the site switched to light', () => {
   test.use({ colorScheme: 'dark' });
   // Safari paints the area around its toolbar with theme-color

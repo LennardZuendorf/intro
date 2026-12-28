@@ -316,7 +316,7 @@ function Menu({
           <Drawer.Content
             // no keyboard pops up on open: the field is not focused on phones
             onOpenAutoFocus={(e) => e.preventDefault()}
-            className='fixed right-0 bottom-0 left-0 z-[70] rounded-t-xl border-2 border-b-0 border-border bg-card outline-none'
+            className='fixed right-0 bottom-0 left-0 z-[70] rounded-t-xl border-2 border-b-0 border-border bg-card pb-[env(safe-area-inset-bottom)] outline-none'
           >
             <Drawer.Title className='sr-only'>{ui.menu.button}</Drawer.Title>
             <Drawer.Description className='sr-only'>{ui.menu.description}</Drawer.Description>
