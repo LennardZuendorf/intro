@@ -108,7 +108,8 @@ export default async function RootLayout({
           <Provider>
             <CommandMenuProvider projects={links}>
               {/* 92px bottom padding on phones keeps the fixed navbar off the footer */}
-              <div className='relative flex min-h-screen flex-col max-[619px]:pb-[calc(92px+env(safe-area-inset-bottom))]'>
+              {/* side insets keep text off the notch; not on body, the dialog scroll lock resets that */}
+              <div className='relative flex min-h-screen flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] max-[619px]:pb-[calc(92px+env(safe-area-inset-bottom))]'>
                 <Navbar projects={links} />
                 <div className='relative z-10 flex-1'>{children}</div>
                 <Footer />

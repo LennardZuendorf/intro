@@ -17,6 +17,7 @@ import { homeSections } from '@/lib/project-visibility';
 import { site } from '@/content/home';
 import type { ProjectLink } from '@/lib/projects';
 import { Copy, Languages, Palette, SunMoon } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type Page = 'root' | 'palette' | 'language';
 const chip =
@@ -250,10 +251,15 @@ function Menu({
         }
       }}
     >
-      <div className='flex items-center gap-2 border-b-2 border-border px-7'>
+      <div className='flex items-center gap-2 border-b-2 border-border pr-4 pl-7'>
         {page !== 'root' ? (
-          <button type='button' onClick={reset} className={chip}>
-            ← {ui.menu.back}
+          <button
+            type='button'
+            onClick={reset}
+            className={cn(chip, phone && 'h-9 min-w-9')}
+            aria-label={ui.menu.back}
+          >
+            {phone ? '←' : `← ${ui.menu.back}`}
           </button>
         ) : null}
         <Command.Input
@@ -261,10 +267,15 @@ function Menu({
           onValueChange={setSearch}
           placeholder={ui.menu.placeholder}
           aria-label={ui.menu.searchLabel}
-          className='h-[52px] min-w-0 flex-1 border-0 bg-transparent text-base outline-none'
+          className='h-[52px] min-w-0 flex-1 border-0 bg-transparent text-base text-ellipsis outline-none'
         />
-        <button type='button' onClick={close} className={chip}>
-          {phone ? ui.menu.close : ui.menu.esc}
+        <button
+          type='button'
+          onClick={close}
+          className={cn(chip, phone && 'h-9 min-w-9')}
+          aria-label={phone ? ui.menu.close : undefined}
+        >
+          {phone ? '✕' : ui.menu.esc}
         </button>
       </div>
       <Command.List className='flex max-h-[400px] flex-col overflow-y-auto px-4 py-3'>
@@ -297,7 +308,7 @@ function Menu({
                     ) : null}
                     {i.label}
                   </span>
-                  {i.hint ? (
+                  {i.hint && !(phone && i.id === 'copy') ? (
                     <span className='font-mono text-[11px] text-muted-foreground'>{i.hint}</span>
                   ) : null}
                 </Command.Item>
@@ -316,7 +327,8 @@ function Menu({
           <Drawer.Content
             // no keyboard pops up on open: the field is not focused on phones
             onOpenAutoFocus={(e) => e.preventDefault()}
-            className='fixed right-0 bottom-0 left-0 z-[70] rounded-t-xl border-2 border-b-0 border-border bg-card pb-[env(safe-area-inset-bottom)] outline-none'
+            // floats where the navbar pill sits; vaul's ::after would fill the gap below it
+            className='fixed inset-x-0 bottom-0 z-[70] mx-auto mb-[calc(12px+env(safe-area-inset-bottom))] w-(--pill-width) overflow-hidden rounded-xl border-2 border-border bg-card shadow-sm outline-none [--initial-transform:calc(100%+48px)] after:!hidden'
           >
             <Drawer.Title className='sr-only'>{ui.menu.button}</Drawer.Title>
             <Drawer.Description className='sr-only'>{ui.menu.description}</Drawer.Description>

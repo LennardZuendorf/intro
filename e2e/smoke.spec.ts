@@ -163,6 +163,18 @@ test.describe('with a dark system and the site switched to light', () => {
 
 test.describe('on a touch screen', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  test('the menu pill is evenly padded and the menu is as wide', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const nav = page.locator('header nav');
+    const button = nav.locator('button').first();
+    const [n, b] = [(await nav.boundingBox())!, (await button.boundingBox())!];
+    expect(Math.round(b.x - n.x)).toBe(Math.round(b.y - n.y));
+    await button.click();
+    const drawer = page.locator('[data-vaul-drawer]');
+    await expect.poll(async () => (await drawer.boundingBox())?.width).toBe(n.width);
+  });
+
   test('a card does not stay lifted after a tap', async ({ page }) => {
     await page.goto('/');
     const card = page.locator('#building .lift').first();

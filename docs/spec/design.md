@@ -15,7 +15,7 @@ Palettes stay on zuendorf.me only: [decision](decisions/palettes-stay-on-zuendor
 - Shape: radius 10/6/12, hard shadows 3/4/6px, 2px foreground borders, 1px `--line` separators.
 - Type: Geist and Geist Mono via `next/font` (self-hosted); Newsreader italic for tile accents.
 - Layout: home is one 680px column with a full-width hero grid; project pages are 1080 wide: header 780, banner full width, article 680 + sticky aside.
-- Navbar floats 16px from the top; below 620px it becomes a fixed bottom bar and pages get 92px bottom padding.
+- Navbar floats 16px from the top; below 620px it becomes a fixed bottom bar and pages get 92px bottom padding. The pill and the menu it opens share one width.
 - Hero: decoding name (real `<h1>` text), role line that fades through its phrases (pauses on hover, full list under reduced motion), animated grid that pauses off-screen.
 - Site icon: a 3×3 cell grid with three lit cells, black and white only. Used only as the favicon set, not in the page; the SVG follows the system theme.
 - Motion: rise/stagger load-in, scroll reveals, 150ms lift/press; all of it off under `prefers-reduced-motion`.
