@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { usePathname } from 'next/navigation';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import { DEFAULT_PALETTE, PALETTES, PALETTE_KEY, type PaletteId } from '@/lib/palettes';
 
@@ -24,6 +25,29 @@ function subscribe(cb: () => void) {
   return () => mo.disconnect();
 }
 
+/**
+ * The viewport export picks theme-color by system scheme, the site theme can differ.
+ * Safari paints the area around its toolbar with it, so keep it on the page background.
+ */
+function useThemeColor() {
+  const pathname = usePathname();
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => {
+      const color = getComputedStyle(root).getPropertyValue('--background').trim();
+      document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((m) => m.getAttribute('content') !== color && m.setAttribute('content', color));
+    };
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    // navigation re-renders the metadata, which brings the server values back
+    mo.observe(document.head, { childList: true });
+    return () => mo.disconnect();
+  }, [pathname]);
+}
+
 export function Provider({ children }: { children: React.ReactNode }) {
   const palette = React.useSyncExternalStore(subscribe, readPalette, () => DEFAULT_PALETTE);
 
@@ -35,6 +59,8 @@ export function Provider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(PALETTE_KEY, id);
     } catch {}
   }, []);
+
+  useThemeColor();
 
   return (
     <NextThemesProvider attribute='class' defaultTheme='system' enableSystem>

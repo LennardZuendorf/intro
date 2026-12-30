@@ -54,10 +54,10 @@ export function Navbar({ projects }: { projects: ProjectLink[] }) {
         }));
 
   return (
-    <header className='pointer-events-none sticky top-4 z-30 flex h-0 items-start justify-center px-3 max-[619px]:fixed max-[619px]:h-auto max-[619px]:top-auto max-[619px]:right-0 max-[619px]:bottom-3 max-[619px]:left-0'>
+    <header className='pointer-events-none sticky top-4 z-30 flex h-0 items-start justify-center px-3 max-[619px]:fixed max-[619px]:h-auto max-[619px]:top-auto max-[619px]:right-0 max-[619px]:bottom-[calc(12px+env(safe-area-inset-bottom))] max-[619px]:left-0'>
       <nav
         aria-label={ui.aria.main}
-        className='ld [--d:.05s] pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-xl border-2 border-border bg-card px-2.5 py-1 shadow-sm max-[619px]:gap-0.5 max-[619px]:whitespace-nowrap'
+        className='ld [--d:.05s] pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-xl border-2 border-border bg-card px-2.5 py-1 shadow-sm max-[619px]:w-(--pill-width) max-[619px]:gap-0.5 max-[619px]:px-1 max-[619px]:whitespace-nowrap'
       >
         {onProject ? (
           <Link
@@ -94,7 +94,7 @@ export function Navbar({ projects }: { projects: ProjectLink[] }) {
           type='button'
           onClick={() => setOpen(true)}
           aria-label={ui.menu.open}
-          className='mx-0.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border-2 border-border bg-background px-2.5 font-mono text-xs hover:bg-muted max-[619px]:h-11 max-[619px]:px-4 max-[619px]:text-sm'
+          className='mx-0.5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-md border-2 border-border bg-background px-2.5 font-mono text-xs hover:bg-muted max-[619px]:mx-0 max-[619px]:h-11 max-[619px]:flex-1 max-[619px]:justify-center max-[619px]:text-sm'
         >
           <span className='max-[619px]:hidden'>⌘K</span>
           <span className='hidden max-[619px]:inline'>{ui.menu.button}</span>

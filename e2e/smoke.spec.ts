@@ -131,8 +131,50 @@ test('the site icon files are linked and served', async ({ page, request }) => {
   for (const p of [...hrefs, ...icons]) expect((await request.get(p)).status(), p).toBe(200);
 });
 
+test('the page draws edge to edge on phones', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    'content',
+    /viewport-fit=cover/
+  );
+});
+
+test.describe('with a dark system and the site switched to light', () => {
+  test.use({ colorScheme: 'dark' });
+  // Safari paints the area around its toolbar with theme-color
+  test('theme-color follows the site theme, not the system', async ({ page }) => {
+    const colors = () =>
+      page
+        .locator('meta[name="theme-color"]')
+        .evaluateAll((els) => [...new Set(els.map((el) => el.getAttribute('content')))]);
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await expect.poll(colors).toEqual(['#0c0c0c']);
+    await page.locator('header button[aria-label]').last().click();
+    await expect.poll(colors).toEqual(['#fafaf9']);
+    await page.reload();
+    await expect.poll(colors).toEqual(['#fafaf9']);
+    await page.locator('footer a[href="/de"]').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await page.waitForLoadState('networkidle');
+    await expect.poll(colors).toEqual(['#fafaf9']);
+  });
+});
+
 test.describe('on a touch screen', () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 800 } });
+  test('the menu pill is evenly padded and the menu is as wide', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const nav = page.locator('header nav');
+    const button = nav.locator('button').first();
+    const [n, b] = [(await nav.boundingBox())!, (await button.boundingBox())!];
+    expect(Math.round(b.x - n.x)).toBe(Math.round(b.y - n.y));
+    await button.click();
+    const drawer = page.locator('[data-vaul-drawer]');
+    await expect.poll(async () => (await drawer.boundingBox())?.width).toBe(n.width);
+  });
+
   test('a card does not stay lifted after a tap', async ({ page }) => {
     await page.goto('/');
     const card = page.locator('#building .lift').first();

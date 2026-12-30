@@ -16,6 +16,7 @@
   --accent-foreground: #171717;
   --grid: #7a7a76;
   --overlay: rgb(10 10 10 / 0.22);
+  --pill-width: min(320px, calc(100vw - 32px)); /* phone navbar and the menu it opens */
 }
 
 .dark {
@@ -98,6 +99,7 @@
   }
   html {
     scroll-behavior: smooth;
+    background-color: var(--background);
   }
   body {
     background-color: var(--background);

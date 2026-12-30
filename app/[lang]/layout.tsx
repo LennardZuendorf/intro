@@ -22,7 +22,9 @@ export const viewport: Viewport = {
     { media: '(prefers-color-scheme: dark)', color: '#0c0c0c' }
   ],
   width: 'device-width',
-  initialScale: 1
+  initialScale: 1,
+  // without it iOS stops the page above Safari's toolbar and draws a solid strip there
+  viewportFit: 'cover'
 };
 
 export function generateStaticParams() {
@@ -60,13 +62,14 @@ export async function generateMetadata({
     },
     twitter: { card: 'summary_large_image', title: m.title, description: m.description },
     robots: { index: true, follow: true },
+    // bump ?v= when the icon changes, Safari holds on to the old one otherwise
     // .ico first, with sizes: browsers that support SVG still pick the SVG
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: '48x48' },
-        { url: '/favicon.svg', type: 'image/svg+xml' }
+        { url: '/favicon.ico?v=2', sizes: '48x48' },
+        { url: '/favicon.svg?v=2', type: 'image/svg+xml' }
       ],
-      apple: '/apple-touch-icon.png'
+      apple: '/apple-touch-icon.png?v=2'
     }
   };
 }
@@ -105,7 +108,8 @@ export default async function RootLayout({
           <Provider>
             <CommandMenuProvider projects={links}>
               {/* 92px bottom padding on phones keeps the fixed navbar off the footer */}
-              <div className='relative flex min-h-screen flex-col max-[619px]:pb-[92px]'>
+              {/* side insets keep text off the notch; not on body, the dialog scroll lock resets that */}
+              <div className='relative flex min-h-screen flex-col pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] max-[619px]:pb-[calc(92px+env(safe-area-inset-bottom))]'>
                 <Navbar projects={links} />
                 <div className='relative z-10 flex-1'>{children}</div>
                 <Footer />
