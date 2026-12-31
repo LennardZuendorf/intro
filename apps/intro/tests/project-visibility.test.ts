@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { hasLinkableProjects, homeSections } from '@/lib/project-visibility';
 import { isDev, toSummary, type Project } from '@/lib/projects';
 

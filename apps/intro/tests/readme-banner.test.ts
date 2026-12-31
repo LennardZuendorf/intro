@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { home, site } from '@/content/home';
 import { homeDe } from '@/content/home.de';
 import { renderBanner } from '@/lib/readme-banner';

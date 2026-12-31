@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import { LOCALES, getHome, getUI, isLocale, localHref, stripLocale } from '@/lib/i18n';
 
 describe('isLocale', () => {

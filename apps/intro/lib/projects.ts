@@ -90,9 +90,7 @@ export const isDev = () =>
   process.env.NODE_ENV !== 'production' || process.env.SHOW_UNPUBLISHED === '1';
 
 export const toSummary = (project: Project): ProjectSummary => {
-  const { Body, headings, ...rest } = project;
-  void Body;
-  void headings;
+  const { Body: _Body, headings: _headings, ...rest } = project;
   return { ...rest, linkable: rest.published || isDev() };
 };
 

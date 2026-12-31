@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 import {
   allSlugs,
   articleFile,
@@ -107,6 +107,7 @@ describe('content/projects', () => {
         if (!fs.existsSync(p)) continue;
         const m = /export const frontmatter = (\{[\s\S]*?\n\});/.exec(fs.readFileSync(p, 'utf8'));
         expect(m, `${file} has a frontmatter export`).not.toBeNull();
+        // oxlint-disable-next-line typescript/no-implied-eval -- our own frontmatter object literal
         const data = new Function(`return ${m![1]}`)();
         const res = frontmatterSchema.safeParse(data);
         expect(res.success, `${file}: ${res.success ? '' : res.error.message}`).toBe(true);

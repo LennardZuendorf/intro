@@ -3,35 +3,18 @@
   "private": true,
   "packageManager": "pnpm@10.24.0",
   "scripts": {
-    "dev": "pnpm --filter intro dev",
-    "build": "pnpm --filter intro build",
-    "start": "pnpm --filter intro start",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "prepare": "husky",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "check:content": "pnpm --filter intro check:content",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "test:e2e": "pnpm --filter intro test:e2e"
+    "dev": "vp run --filter intro dev",
+    "build": "vp run --filter intro build",
+    "start": "vp run --filter intro start",
+    "lint": "vp check",
+    "format": "vp check --fix",
+    "check:content": "vp run --filter intro check:content",
+    "test": "vp test run",
+    "test:e2e": "vp run --filter intro test:e2e",
+    "prepare": "vp config --no-agent"
   },
   "devDependencies": {
-    "eslint": "^9.39.1",
-    "eslint-config-next": "^16.5.0",
-    "eslint-config-prettier": "^10.1.9",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.2",
-    "typescript": "^5.9.3"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs}": [
-      "eslint --fix",
-      "prettier --write --ignore-unknown"
-    ],
-    "*.{json,md,mdx,css,html,yml,yaml}": [
-      "prettier --write --ignore-unknown"
-    ]
+    "typescript": "^5.9.3",
+    "vite-plus": "catalog:"
   }
 }

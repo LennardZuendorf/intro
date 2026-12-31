@@ -4,7 +4,8 @@ import { isShell, languageOf, splitComment, textOf } from '../lib/code';
 /** Fenced code in articles: shell blocks look like a terminal, the rest like a code window. */
 export function CodeBlock({ children }: { children?: React.ReactNode }) {
   const code = React.Children.toArray(children).find((c) => React.isValidElement(c)) as
-    React.ReactElement<{ className?: string; children?: React.ReactNode }> | undefined;
+    | React.ReactElement<{ className?: string; children?: React.ReactNode }>
+    | undefined;
   const lang = languageOf(code?.props.className);
   const source = textOf(code?.props.children ?? children).replace(/\n$/, '');
   const shell = isShell(lang);
