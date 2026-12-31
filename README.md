@@ -28,7 +28,8 @@ There is no database and no CMS. All text lives in this repository, and Vercel h
 
 ## Develop
 
-You need Node.js 22 or 24 and [pnpm](https://pnpm.io). No environment variables are required.
+You need Node.js 22.18+ or 24.11+ and [pnpm](https://pnpm.io). [Vite+](https://viteplus.dev) comes with the dependencies, so a
+global `vp` is optional. No environment variables are required.
 
 ```bash
 pnpm install
@@ -37,14 +38,12 @@ pnpm dev
 
 Open <http://localhost:3000>. The dev server also shows project articles that are not published.
 
-Before you open a pull request, run what CI runs, then the type check and the unit tests:
+Before you open a pull request, run what CI runs:
 
 ```bash
-pnpm lint
-pnpm format:check
+pnpm lint      # format, lint and type check (vp check); `pnpm format` fixes what it can
+pnpm test      # unit tests (vp test)
 pnpm build
-pnpm typecheck
-pnpm test
 ```
 
 The browser tests build the site twice, once with and once without unpublished projects:
@@ -54,7 +53,8 @@ pnpm --filter intro exec playwright install chromium   # once
 pnpm test:e2e
 ```
 
-Git hooks install with the dependencies. A commit formats the staged files; a push runs the linter and a build.
+Git hooks (`.vite-hooks/`) install with the dependencies. A commit fixes format and lint on the staged files (`vp staged`);
+a push runs `vp check` and a build. One file, `vite.config.ts`, configures format, lint, tests and the staged check.
 
 ## Content
 

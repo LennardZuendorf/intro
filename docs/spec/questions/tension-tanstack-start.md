@@ -18,4 +18,4 @@ Lennard's direction on 2026-12-31 differs from three notes in this spec. They st
 - Which framework does ignitr.dev use? VitePress runs on Vue, so it could take the styles from `@zuendorf/ui` but none of
   the React components.
 - Does each project get its own website?
-- Does Vite+ still make sense as the toolchain once the site runs on Vite?
+- Vite+ is in place (2026-12-31). After the move it should also build the site instead of `next build`.

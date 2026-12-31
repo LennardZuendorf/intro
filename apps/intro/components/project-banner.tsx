@@ -20,7 +20,7 @@ export function ProjectBanner({ tile }: { tile: TileKind }) {
   if (!banner) return <ProjectTile tile={tile} wide className={frame} style={{ fontSize: 10 }} />;
   return (
     <div className={frame}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* oxlint-disable-next-line nextjs/no-img-element */}
       <img
         src={banner.src}
         alt={banner.alt}
