@@ -1,0 +1,189 @@
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  a {
+    text-underline-offset: 4px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* One rule for objects: rest (shadow) -> hover (lift) -> press (into the shadow).
+   The lift needs a real pointer: on touch screens :hover sticks after a tap. */
+@layer components {
+  .lift {
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow-md);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 0 var(--border);
+    }
+  }
+  .lift:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+  .lift-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lift-sm:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 0 var(--border);
+    }
+  }
+  .lift-sm:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+  .mono-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  to {
+    background-position: 20px 20px;
+  }
+}
+@keyframes peekin {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--foreground);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+/* Hover-only effects need a real pointer, not just a wide screen. */
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover .peekbar {
+    transform: scaleX(1);
+    transition: transform 0.65s linear;
+  }
+  .card-link:hover .gfx-drift {
+    animation: drift 2s linear infinite;
+  }
+}
+.peekbar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.12s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ld {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .section-badge-line::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+  .peek-in {
+    animation: peekin 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .peek-bd {
+    animation: fadein 0.18s ease both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peekbar {
+    display: none;
+  }
+  .lift,
+  .lift-sm,
+  body {
+    transition: none;
+  }
+}
+
+.section-badge-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--input);
+  transform-origin: left;
+}

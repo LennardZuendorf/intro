@@ -1,0 +1,10 @@
+/* Everything a Tailwind 4 site needs. Import it right after 'tailwindcss'. */
+@import './tokens.css';
+@import './theme.css';
+@import './base.css';
+@import './tiles.css';
+@import './article.css';
+@import './tag.css';
+
+/* Tailwind skips linked packages, so point it at the components' class names. */
+@source '../components';

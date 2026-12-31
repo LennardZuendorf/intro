@@ -1,21 +1,21 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 .yarn/install-state.gz
 
 # testing
-/coverage
+coverage/
 
 # next.js
-/.next/
-/.next-prod/
-/out/
+.next/
+.next-prod/
+out/
 
 # production
-/build
+build/
 
 # misc
 .DS_Store
@@ -44,5 +44,5 @@ next-env.d.ts
 .vibe/
 
 # tests
-/test-results/
-/playwright-report/
+test-results/
+playwright-report/

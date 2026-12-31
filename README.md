@@ -17,6 +17,13 @@ This is the source of [zuendorf.me](https://zuendorf.me): a home page, project a
 English at `/` and German at `/de`. It runs on Next.js, React and Tailwind, with hand-written neobrutalist components.
 Visitors choose a colour palette and a light or dark theme, and ⌘K opens a command menu.
 
+The repository is a pnpm workspace:
+
+| Folder        | What it holds                                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `apps/intro`  | zuendorf.me: pages, content, languages and everything tied to Next.js                                            |
+| `packages/ui` | `@zuendorf/ui`: colours, styles, components and small helpers for more than one site. It must not import Next.js |
+
 There is no database and no CMS. All text lives in this repository, and Vercel hosts the site.
 
 ## Develop
@@ -36,14 +43,14 @@ Before you open a pull request, run what CI runs, then the type check and the un
 pnpm lint
 pnpm format:check
 pnpm build
-pnpm exec tsc --noEmit
+pnpm typecheck
 pnpm test
 ```
 
 The browser tests build the site twice, once with and once without unpublished projects:
 
 ```bash
-pnpm exec playwright install chromium   # once
+pnpm --filter intro exec playwright install chromium   # once
 pnpm test:e2e
 ```
 
@@ -51,15 +58,17 @@ Git hooks install with the dependencies. A commit formats the staged files; a pu
 
 ## Content
 
-| What                                    | Where                                                             |
-| --------------------------------------- | ----------------------------------------------------------------- |
-| Home page text                          | `content/home.ts` (English), `content/home.de.ts` (German)        |
-| Labels and other interface text         | `content/ui.en.ts`, `content/ui.de.ts`                            |
-| Project articles                        | `content/projects/<slug>.mdx` (English), `<slug>.de.mdx` (German) |
-| Colours, palettes and motion            | `app/globals.css`; the palette list is in `lib/palettes.ts`       |
-| Short links such as `/github` and `/cv` | `next.config.mjs`                                                 |
-| Language routing                        | `proxy.ts`                                                        |
-| GitHub profile banner                   | `lib/readme-banner.ts`                                            |
+Paths are relative to `apps/intro` unless they start with `packages/`.
+
+| What                                    | Where                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| Home page text                          | `content/home.ts` (English), `content/home.de.ts` (German)                         |
+| Labels and other interface text         | `content/ui.en.ts`, `content/ui.de.ts`                                             |
+| Project articles                        | `content/projects/<slug>.mdx` (English), `<slug>.de.mdx` (German)                  |
+| Colours, palettes and motion            | `packages/ui/src/styles`; the palette list is in `packages/ui/src/lib/palettes.ts` |
+| Short links such as `/github` and `/cv` | `next.config.mjs`                                                                  |
+| Language routing                        | `proxy.ts`                                                                         |
+| GitHub profile banner                   | `lib/readme-banner.ts`                                                             |
 
 The site serves the banner of the GitHub profile README at `/readme.svg` and `/readme-dark.svg`. It takes the name and
 the role list from `content/home.ts`.
@@ -88,7 +97,8 @@ gh release create <tag> --generate-notes
 The [`Release`](.github/workflows/release.yml) workflow checks that the tag is on `main`, then moves the `production`
 branch to it. Vercel deploys that branch.
 
-**This depends on one Vercel setting:** Settings → Environments → Production → Branch Tracking must be `production`.
+**This depends on two Vercel settings.** Settings → Build and Deployment → Root Directory must be `apps/intro`, with
+files outside it included. Settings → Environments → Production → Branch Tracking must be `production`.
 If it is `main`, every merge goes live at once.
 
 To roll back, move `production` to an older tag, or promote an earlier deployment in Vercel:

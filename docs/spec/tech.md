@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # Tech
@@ -10,6 +10,10 @@ the target shape is in [monorepo](concepts/monorepo.md) and arrives through [the
 
 ## Today
 
+- pnpm workspace: `apps/intro` is zuendorf.me, `packages/ui` (`@zuendorf/ui`) is the look and the parts a second site can use.
+  Paths below are relative to `apps/intro`.
+- `@zuendorf/ui` ships TypeScript source and never imports Next.js: a component that needs a link, a path or a text gets it as a prop.
+  `tokens.css` is plain CSS, so a site without React or Tailwind can still use the colours. `palettes.css` is a separate import.
 - Next.js 16 (App Router), React 19, Tailwind 4, TypeScript 5.9 (held back by eslint-config-next peers), pnpm.
 - Routing: pages live under `app/[lang]`. `proxy.ts` rewrites English URLs to an internal `/en` segment, lets `/de` through,
   and 308-redirects a literal `/en` away. `lib/i18n.ts` (`stripLocale`, `localHref`) maps between public and internal paths.
@@ -19,6 +23,6 @@ the target shape is in [monorepo](concepts/monorepo.md) and arrives through [the
   It does not scan `content/home*.ts`.
 - Profile README banner: `/readme.svg` and `/readme-dark.svg` (`lib/readme-banner.ts`) draw the hero from `content/home.ts` with embedded fonts;
   the GitHub profile README loads them, so renaming these routes breaks it.
-- Theme via next-themes (class, follows the system by default). Palette class on `<html>` set by an inline pre-paint script (`lib/palettes.ts`).
-- UI primitives are hand-written in RetroUI/Neobrutalism style (registry unreachable from the sandbox); cmdk + vaul for the command menu.
-- Tests: `pnpm test` (vitest, `tests/`), `pnpm test:e2e` (Playwright, `e2e/`, builds with SHOW_UNPUBLISHED=1; set it on Vercel previews to see unpublished projects), `pnpm lint`, `pnpm format:check`, `tsc --noEmit`.
+- Theme via next-themes (class, follows the system by default). Palette class on `<html>` set by an inline pre-paint script (`packages/ui/src/lib/palettes.ts`).
+- UI primitives (`packages/ui/src/components`) are hand-written in RetroUI/Neobrutalism style (registry unreachable from the sandbox); cmdk + vaul for the command menu.
+- Tests: `pnpm test` (vitest, `tests/` in each workspace folder), `pnpm test:e2e` (Playwright, `e2e/`, builds with SHOW_UNPUBLISHED=1; set it on Vercel previews to see unpublished projects), `pnpm lint`, `pnpm format:check`, `pnpm typecheck`.
