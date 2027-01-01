@@ -1,12 +1,13 @@
 ---
 type: concept
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Monorepo (target)
 
-The target layout. Today the repo is a single Next.js app at the root (see the tech hub);
-[the plan](../plan.md) moves it here step by step.
+The target layout. `apps/intro` and `packages/ui` exist (see the [tech hub](../tech.md)); the rest does not yet.
+[The plan](../plan.md) moves it here step by step. The framework is open again:
+[TanStack Start question](../questions/tension-tanstack-start.md).
 
 ```
 README.md              GitHub profile README (generated, see catalogue)

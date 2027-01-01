@@ -11,40 +11,46 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [20.x, 22.x, 24.x]
+        node-version: [22.x, 24.x]
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v4
+      - name: Setup Vite+ and Node.js ${{ matrix.node-version }}
+        uses: voidzero-dev/setup-vp@v1.23.3
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'pnpm'
+          cache: true
+          run-install: false
 
       - name: Cache Next.js build
         uses: actions/cache@v4
         with:
           path: |
-            .next/cache
+            apps/intro/.next/cache
           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
 
-      - name: Run linter
-        run: pnpm run lint
+      - name: Check format, lint and types
+        run: vp check
 
-      - name: Check formatting
-        run: pnpm run format:check
+      - name: Unit tests
+        run: vp test run
 
       - name: Build with Next.js
-        run: pnpm run build
+        run: vp run build
         env:
           NODE_ENV: production
+
+      - name: Install the e2e browser
+        if: matrix.node-version == '24.x'
+        run: pnpm --filter intro exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        if: matrix.node-version == '24.x'
+        run: vp run test:e2e

@@ -1,0 +1,147 @@
+/* ---- article (project pages) ---- */
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.article h2 {
+  margin: 28px 0 0;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 96px;
+}
+.article h2:first-child {
+  margin-top: 0;
+}
+.article h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.article p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.article ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.article ul > li {
+  position: relative;
+  padding-left: 28px;
+}
+.article ul > li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  color: var(--muted-foreground);
+}
+.article h2:nth-of-type(2) + ul {
+  gap: 0;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+.article h2:nth-of-type(2) + ul > li {
+  padding: 16px 20px;
+}
+.article h2:nth-of-type(2) + ul > li + li {
+  border-top: 2px solid var(--border);
+}
+.article h2:nth-of-type(2) + ul > li::before {
+  content: none;
+}
+.article .term {
+  margin: 4px 0;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0c0c0c;
+  color: #e8e8e4;
+  box-shadow: var(--shadow-sm);
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2c2c2c;
+}
+.term-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff5f56;
+}
+.term-bar span:nth-child(2) {
+  background: #ffbd2e;
+}
+.term-bar span:nth-child(3) {
+  background: #27c93f;
+}
+.term-bar b {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #8a8a85;
+}
+.article .term pre {
+  margin: 0;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre;
+}
+.term .p {
+  color: #2bb673;
+  user-select: none;
+}
+.term .c {
+  color: #7a7a75;
+}
+.article a {
+  text-decoration-color: var(--muted-foreground);
+}
+.callout {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow-md);
+}
+.callout .mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  border-right: 2px solid var(--border);
+}
+.callout .body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.callout .body span {
+  color: var(--muted-foreground);
+  font-size: 16px;
+  line-height: 1.6;
+}

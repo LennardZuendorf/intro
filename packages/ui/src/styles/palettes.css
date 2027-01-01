@@ -1,0 +1,31 @@
+/* Optional accent colours. Import after styles.css: `.p-*` has to win over `.dark`. */
+.p-paper {
+  --accent: #ffd84d;
+  --accent-foreground: #171717;
+  --grid: #d99a00;
+}
+.p-mint {
+  --accent: #7be0a6;
+  --accent-foreground: #171717;
+  --grid: #1fa971;
+}
+.p-blueprint {
+  --accent: #8fb8ff;
+  --accent-foreground: #171717;
+  --grid: #2f6bff;
+}
+.dark.p-paper {
+  --accent: #ffd84d;
+  --accent-foreground: #0c0c0c;
+  --grid: #ffd84d;
+}
+.dark.p-mint {
+  --accent: #5fd39a;
+  --accent-foreground: #0c0c0c;
+  --grid: #5fd39a;
+}
+.dark.p-blueprint {
+  --accent: #6ea0ff;
+  --accent-foreground: #0c0c0c;
+  --grid: #6ea0ff;
+}

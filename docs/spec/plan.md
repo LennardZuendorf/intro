@@ -1,6 +1,6 @@
 ---
 type: hub
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Plan
@@ -10,7 +10,9 @@ Current direction and milestones. Tasks live in the GitHub issues linked per mil
 
 - Done: site redesign (branch `claude/ecstatic-wozniak-u66g1n`, verified 2026-12-10): new tokens and palettes, navbar,
   command menu, hero, home sections, project pages, English/German, legal, OG images, cleanup.
-- Now: merge the redesign PR (launch without projects, 2026-12-15 changes); publish projects later one by one.
+- Now: `apps/intro` and `packages/ui` split out and running on Vite+, ahead of M0 to M2.
+- Next, per Lennard on 2026-12-31: move zuendorf.me from Next.js to TanStack Start, then add ignitr.dev
+  ([open question](questions/tension-tanstack-start.md)). Publish projects one by one.
 
 ## Milestones: two sites, one repo
 
