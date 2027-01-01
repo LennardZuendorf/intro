@@ -1,6 +1,6 @@
 # TanStack Start and Base UI plan
 
-**Spec:** ../specs/2027-01-01-tanstack-start-design.md
+**Spec:** [design](../specs/2027-01-01-tanstack-start-design.md)
 Mode: inline, no subagents.
 
 - [x] 1. Base UI in packages/ui; remove Radix, vaul, cmdk. Check: types, e2e menu, dialog and tip tests pass.
@@ -10,4 +10,4 @@ Mode: inline, no subagents.
 - [x] 5. Vercel build (Nitro) and Cloudflare build (wrangler). Check: e2e passes on both builds; `wrangler deploy --dry-run`.
 - [x] 6. Compare screenshots and head tags with the Next.js build. Check: no unexplained difference.
 - [x] 7. README, docs/spec, lessons. Check: `vibe-spec validate --strict`.
-- [ ] 8. Pull request with green checks and a working Vercel preview.
+- [x] 8. Pull request with green checks and a working Vercel preview.
