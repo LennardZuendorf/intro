@@ -7,8 +7,6 @@ export const LOCALES = ['en', 'de'] as const;
 export type Locale = (typeof LOCALES)[number];
 const DEFAULT_LOCALE: Locale = 'en';
 
-export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[]).includes(v);
-
 export const getUI = (lang: Locale): UI => (lang === 'de' ? uiDe : uiEn);
 export const getHome = (lang: Locale): Home => (lang === 'de' ? homeDe : homeEn);
 
@@ -19,11 +17,25 @@ export function localHref(lang: Locale, path: string): string {
   return `/de${path}`;
 }
 
-/** Remove a leading "/en" or "/de" segment (usePathname sees the internal "/en" rewrite). */
+/** The language of a public path. */
+export const localeOf = (pathname: string): Locale =>
+  /^\/de(?=\/|$)/.test(pathname) ? 'de' : DEFAULT_LOCALE;
+
+/** Remove a leading "/en" or "/de" segment. */
 export function stripLocale(pathname: string): string {
   const stripped = pathname.replace(/^\/(?:en|de)(?=\/|$)/, '');
   return stripped === '' ? '/' : stripped;
 }
+
+/** Canonical and hreflang links of a page that exists in every language. */
+export const languageLinks = (lang: Locale, path: string) => {
+  const url = (l: Locale) => `${site.url}${localHref(l, path)}`.replace(/\/$/, '');
+  return [
+    { rel: 'canonical', href: url(lang) },
+    ...LOCALES.map((l) => ({ rel: 'alternate', hrefLang: l, href: url(l) })),
+    { rel: 'alternate', hrefLang: 'x-default', href: url(DEFAULT_LOCALE) }
+  ];
+};
 
 export const metaText: Record<Locale, { title: string; description: string; ogLocale: string }> = {
   en: { title: site.title, description: site.description, ogLocale: 'en_US' },

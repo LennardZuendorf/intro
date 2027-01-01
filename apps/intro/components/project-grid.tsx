@@ -1,9 +1,7 @@
-'use client';
-
 import * as React from 'react';
-import Link from 'next/link';
+import { Link } from '@/components/link';
 import { ArrowRight, X } from 'lucide-react';
-import type { ProjectSummary } from '@/lib/projects';
+import type { Project } from '@/lib/projects.server';
 import { useLocale } from '@/components/locale-provider';
 import { Tag } from '@zuendorf/ui/components/tag';
 import { ProjectMark, ProjectTile } from '@zuendorf/ui/components/project-tile';
@@ -18,7 +16,7 @@ import {
 const PEEK_DELAY = 650;
 
 /** Cards in one row on wide screens (breaking out of the text column), 2 or 1 columns below. Resting a real pointer on a card for 650ms opens the quick peek. */
-export function ProjectGrid({ projects }: { projects: ProjectSummary[] }) {
+export function ProjectGrid({ projects }: { projects: Project[] }) {
   const { ui, href } = useLocale();
   const [peek, setPeek] = React.useState<string | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);

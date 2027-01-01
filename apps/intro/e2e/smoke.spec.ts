@@ -15,6 +15,17 @@ test('/de renders German home', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
 });
 
+test('pages start in the browser without errors', async ({ page }) => {
+  // React reports it here when the browser renders something else than the server did
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(`${page.url()} ${e.message}`));
+  for (const p of ['/', '/de/legal', '/projects/shards', '/nope']) {
+    await page.goto(p);
+    await page.waitForLoadState('networkidle');
+  }
+  expect(errors).toEqual([]);
+});
+
 test('/en redirects to /', async ({ page }) => {
   await page.goto('/en');
   expect(new URL(page.url()).pathname).toBe('/');

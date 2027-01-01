@@ -1,7 +1,5 @@
-'use client';
-
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@tanstack/react-router';
 import { CommandMenu, type CommandItem } from '@zuendorf/ui/components/command-menu';
 import { usePalette, useTheme } from '@zuendorf/ui/components/theme-provider';
 import { useLocale } from '@/components/locale-provider';
@@ -11,7 +9,7 @@ import { PALETTES } from '@zuendorf/ui/lib/palettes';
 import { LOCALES } from '@/lib/i18n';
 import { homeSections } from '@/lib/project-visibility';
 import { site } from '@/content/home';
-import type { ProjectLink } from '@/lib/projects';
+import type { ProjectLink } from '@/lib/projects.server';
 import { Copy, Languages, Palette, SunMoon } from 'lucide-react';
 
 type Page = 'root' | 'palette' | 'language';
@@ -101,7 +99,7 @@ function Menu({
     close();
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
-    else router.push(href(`/#${id}`));
+    else void router.navigate({ href: href(`/#${id}`) });
   };
   const external = (url: string) => {
     close();
@@ -123,7 +121,7 @@ function Menu({
       icon: <ProjectMark tile={p.tile} size={20} />,
       run: () => {
         close();
-        router.push(href(`/projects/${p.slug}`));
+        void router.navigate({ href: href(`/projects/${p.slug}`) });
       }
     })),
     {
@@ -216,7 +214,7 @@ function Menu({
     ),
     run: () => {
       close();
-      if (l !== lang) router.push(otherHref(l));
+      if (l !== lang) void router.navigate({ href: otherHref(l) });
     }
   }));
 

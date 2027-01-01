@@ -1,0 +1,35 @@
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+
+/* System fonts stretched to the web fonts' metrics, so the text does not jump when those load. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local(Arial);
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local(Arial);
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Times New Roman');
+  ascent-override: 69.68%;
+  descent-override: 25.12%;
+  line-gap-override: 0%;
+  size-adjust: 105.48%;
+}
+
+:root {
+  --font-geist: 'Geist Variable', 'Geist Fallback';
+  --font-geist-mono: 'Geist Mono Variable', 'Geist Mono Fallback';
+  --font-serif: 'Newsreader Variable', 'Newsreader Fallback';
+}

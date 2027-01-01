@@ -4,10 +4,9 @@
 
 ### Active Rules
 
-- 📌 **usePathname returns the rewritten internal path** — Locale helpers strip both locales (`^/(?:en|de)(?=/|$)`). Cover language switching with an e2e test that clicks the link.
+- **Worker modules load with the clock at 1970** — Read the time inside a request (a server function), pass it to the page as data, and run the browser tests on the Worker build too.
+- **Draft articles end up in public scripts** — `plugins/hide-drafts.ts` empties them in the browser build. After changing how articles load, search the built assets for a draft's text.
 - **Container query units resolve against an ancestor** — Make the tile the container and put its padding and layout on an inner box.
 - **Content gate misses home placeholders** — Before launch, check home content by hand or extend the gate to `content/home*.ts`.
-- **E2E preview build overwrites .next** — Run `pnpm build` again before any local production check after e2e.
-- **Layout dynamicParams=false blocks child pages** — Set `dynamicParams` on the segment that owns the params, not on a shared layout.
 
 <!-- vibe:active-rules:end -->

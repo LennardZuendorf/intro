@@ -9,10 +9,12 @@ node_modules/
 # testing
 coverage/
 
-# next.js
-.next/
-.next-prod/
-out/
+# TanStack Start builds
+.output/
+.e2e/
+.cloudflare/
+.wrangler/
+.tanstack/
 
 # production
 build/
@@ -34,8 +36,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
-/.contentlayer/
 
 # cursor
 .history/

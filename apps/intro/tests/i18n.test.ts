@@ -1,10 +1,22 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { LOCALES, getHome, getUI, isLocale, localHref, stripLocale } from '@/lib/i18n';
+import { getHome, getUI, languageLinks, localHref, localeOf, stripLocale } from '@/lib/i18n';
 
-describe('isLocale', () => {
-  it('accepts supported locales only', () => {
-    for (const l of LOCALES) expect(isLocale(l)).toBe(true);
-    for (const v of ['', 'fr', 'EN', 'de-DE', 'en/']) expect(isLocale(v)).toBe(false);
+describe('localeOf', () => {
+  it('is German under /de and English everywhere else', () => {
+    for (const p of ['/de', '/de/', '/de/legal']) expect(localeOf(p), p).toBe('de');
+    for (const p of ['/', '/legal', '/deutsch', '/projects/de']) expect(localeOf(p), p).toBe('en');
+  });
+});
+
+describe('languageLinks', () => {
+  it('points to the page itself and to every language', () => {
+    expect(languageLinks('de', '/').map((l) => l.href)).toEqual([
+      'https://zuendorf.me/de',
+      'https://zuendorf.me',
+      'https://zuendorf.me/de',
+      'https://zuendorf.me'
+    ]);
+    expect(languageLinks('en', '/legal')[0].href).toBe('https://zuendorf.me/legal');
   });
 });
 
@@ -26,7 +38,7 @@ describe('stripLocale', () => {
     expect(stripLocale('/de/')).toBe('/');
     expect(stripLocale('/de/legal')).toBe('/legal');
   });
-  it('removes a leading /en segment (internal rewrite path)', () => {
+  it('removes a leading /en segment', () => {
     expect(stripLocale('/en')).toBe('/');
     expect(stripLocale('/en/')).toBe('/');
     expect(stripLocale('/en/legal')).toBe('/legal');

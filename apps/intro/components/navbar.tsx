@@ -1,8 +1,6 @@
-'use client';
-
 import * as React from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link } from '@/components/link';
+import { useLocation } from '@tanstack/react-router';
 import { Moon, Palette, Sun } from 'lucide-react';
 import { useCommandMenu } from '@/components/command-menu';
 import { useLocale } from '@/components/locale-provider';
@@ -19,13 +17,13 @@ import { useTheme } from '@zuendorf/ui/components/theme-provider';
 import { ProjectMark } from '@zuendorf/ui/components/project-tile';
 import { stripLocale } from '@/lib/i18n';
 import { homeSections } from '@/lib/project-visibility';
-import type { ProjectLink } from '@/lib/projects';
+import type { ProjectLink } from '@/lib/projects.server';
 import { site } from '@/content/home';
 import { cn } from '@zuendorf/ui/lib/utils';
 
 /** Links to the home sections, or to the other projects on a project page. */
 export function Navbar({ projects }: { projects: ProjectLink[] }) {
-  const pathname = stripLocale(usePathname());
+  const pathname = stripLocale(useLocation({ select: (l) => l.pathname }));
   const { ui, href } = useLocale();
   const onProject = pathname.startsWith('/projects/');
   const { setOpen, openAt } = useCommandMenu();

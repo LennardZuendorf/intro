@@ -14,48 +14,6 @@ Rules learned from failures. Add one entry per lesson.
 
 **Date:** 2026-12-10
 
-### usePathname returns the rewritten internal path
-
-**Pattern:** With `proxy.ts` rewriting English URLs to an internal `/en` segment, `usePathname()` returned `/en/...`. The locale helper stripped only `/de`, so the language link went to `/de/en` and 404'd in preview.
-
-**Rule:** Locale helpers strip both locales (`^/(?:en|de)(?=/|$)`). Cover language switching with an e2e test that clicks the link.
-
-**Tags:** i18n, nextjs, routing, proxy, e2e
-
-**Date:** 2026-12-10
-
-**Pinned-by:** shipped to preview as a broken language link (/de/en 404)
-
-### Layout dynamicParams=false blocks child pages
-
-**Pattern:** `dynamicParams = false` on the `[lang]` layout also applied to child segments, so unpublished project pages 404'd in preview where they should render on demand.
-
-**Rule:** Set `dynamicParams` on the segment that owns the params, not on a shared layout.
-
-**Tags:** nextjs, routing, static-params
-
-**Date:** 2026-12-10
-
-### Static metadata on a localized page
-
-**Pattern:** A static `metadata` export on `app/[lang]/legal` gave both locales the same title and canonical.
-
-**Rule:** Localized pages use `generateMetadata` and build title, description and canonical per locale.
-
-**Tags:** nextjs, i18n, metadata, seo
-
-**Date:** 2026-12-10
-
-### E2E preview build overwrites .next
-
-**Pattern:** Playwright builds the app in preview mode into `.next`, so a later `next start` served the preview build.
-
-**Rule:** Run `pnpm build` again before any local production check after e2e.
-
-**Tags:** testing, e2e, nextjs, build
-
-**Date:** 2026-12-10
-
 ### Content gate misses home placeholders
 
 **Pattern:** `scripts/check-content.mjs` scans only `content/projects/*.mdx`; `[…]` placeholders in `content/home*.ts` would ship. Open item.
@@ -65,3 +23,23 @@ Rules learned from failures. Add one entry per lesson.
 **Tags:** content, build, gate
 
 **Date:** 2026-12-10
+
+### Worker modules load with the clock at 1970
+
+**Pattern:** The footer read `new Date()` at module scope. Cloudflare Workers hold the clock at zero while modules load, so the server sent © 1970, the browser rendered the real year, and React threw the server's page away. The Node build looked fine.
+
+**Rule:** Read the time inside a request (a server function), pass it to the page as data, and run the browser tests on the Worker build too.
+
+**Tags:** cloudflare, workers, hydration, ssr
+
+**Date:** 2027-01-01
+
+### Draft articles end up in public scripts
+
+**Pattern:** MDX bodies load through `import.meta.glob` in the project page, so the text of unpublished articles would sit in a public script that no page links to.
+
+**Rule:** `plugins/hide-drafts.ts` empties them in the browser build. After changing how articles load, search the built assets for a draft's text.
+
+**Tags:** content, mdx, build, privacy
+
+**Date:** 2027-01-01
