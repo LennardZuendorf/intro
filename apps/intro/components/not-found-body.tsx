@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { useLocale } from '@/components/locale-provider';
-import { Button } from '@zuendorf/ui/components/button';
+import { buttonVariants } from '@zuendorf/ui/components/button';
 
 export function NotFoundBody() {
   const { ui, href } = useLocale();
@@ -15,12 +15,10 @@ export function NotFoundBody() {
         {ui.notFound.title}
       </h1>
       <p className='m-0 text-[17px] leading-relaxed'>{ui.notFound.text}</p>
-      <Button asChild variant='neutral'>
-        <Link href={href('/')}>
-          <ArrowLeft className='size-4' aria-hidden='true' />
-          {ui.notFound.home}
-        </Link>
-      </Button>
+      <Link href={href('/')} className={buttonVariants({ variant: 'neutral' })}>
+        <ArrowLeft className='size-4' aria-hidden='true' />
+        {ui.notFound.home}
+      </Link>
     </section>
   );
 }

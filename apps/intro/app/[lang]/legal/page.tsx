@@ -8,7 +8,7 @@ import {
 } from '@zuendorf/ui/components/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@zuendorf/ui/components/tabs';
 import { PageTitle, SectionTitle, SubTitle, M } from '@zuendorf/ui/components/typography';
-import { Button } from '@zuendorf/ui/components/button';
+import { buttonVariants } from '@zuendorf/ui/components/button';
 import Link from 'next/link';
 import { site } from '@/content/home';
 import { getUI, isLocale, localHref } from '@/lib/i18n';
@@ -66,8 +66,8 @@ export default async function Legal({ params }: { params: Promise<{ lang: string
     <div className='flex flex-col gap-2 sm:gap-4 md:gap-8 lg:gap-16 py-2 md:py-4 lg:py-8'>
       <div className='flex items-center justify-between'>
         <PageTitle>{ui.footer.legal}</PageTitle>
-        <Link href={localHref(lang, '/')}>
-          <Button variant='neutral'>{ui.notFound.home}</Button>
+        <Link href={localHref(lang, '/')} className={buttonVariants({ variant: 'neutral' })}>
+          {ui.notFound.home}
         </Link>
       </div>
       <Tabs defaultValue={lang === 'de' ? 'german' : 'english'} className='w-full'>

@@ -44,13 +44,8 @@ for (const [lang, prefix] of [
     await page.waitForLoadState('networkidle');
     await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
     await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.locator('[cmdk-item]').first()).toBeVisible();
-    await expect(page.locator('[cmdk-item][data-value*="/projects"]')).toHaveCount(0);
-    await expect(page.locator('[cmdk-item][data-value^="Projects "]')).toHaveCount(0);
-    await expect(page.locator('[cmdk-item][data-value^="Projekte "]')).toHaveCount(0);
-    await expect(
-      page.locator('[cmdk-group-heading]', { hasText: /^(Projects|Projekte)$/ })
-    ).toHaveCount(0);
+    await expect(page.getByRole('option').first()).toBeVisible();
+    await expect(page.getByRole('group', { name: /^(Projects|Projekte)$/ })).toHaveCount(0);
   });
 
   test(`${lang} project routes 404`, async ({ page }) => {

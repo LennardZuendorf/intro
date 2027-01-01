@@ -7,7 +7,7 @@ import { Toc } from '@zuendorf/ui/components/toc';
 import { Tag } from '@zuendorf/ui/components/tag';
 import { ProjectBanner } from '@/components/project-banner';
 import { ProjectMark } from '@zuendorf/ui/components/project-tile';
-import { Button } from '@zuendorf/ui/components/button';
+import { buttonVariants } from '@zuendorf/ui/components/button';
 import { allSlugs, getAllProjects, isDev, loadProject } from '@/lib/projects';
 import { site } from '@/content/home';
 
@@ -89,19 +89,19 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <p className='ld [--d:.25s] m-0 text-xl leading-[1.6] text-pretty'>{project.lede}</p>
         <div className='ld [--d:.35s] flex flex-wrap gap-3 pt-1'>
           {project.repo ? (
-            <Button asChild>
-              <a href={project.repo}>{ui.project.github}</a>
-            </Button>
+            <a href={project.repo} className={buttonVariants()}>
+              {ui.project.github}
+            </a>
           ) : null}
           {project.site ? (
-            <Button asChild variant='neutral'>
-              <a href={project.site}>{new URL(project.site).host} ↗</a>
-            </Button>
+            <a href={project.site} className={buttonVariants({ variant: 'neutral' })}>
+              {new URL(project.site).host} ↗
+            </a>
           ) : null}
           {project.extra.map((e) => (
-            <Button key={e.href} asChild variant='neutral'>
-              <a href={e.href}>{e.label} ↗</a>
-            </Button>
+            <a key={e.href} href={e.href} className={buttonVariants({ variant: 'neutral' })}>
+              {e.label} ↗
+            </a>
           ))}
         </div>
       </header>
