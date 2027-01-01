@@ -27,7 +27,7 @@ function subscribe(cb: () => void) {
 }
 
 /**
- * The viewport export picks theme-color by system scheme, the site theme can differ.
+ * The site's head picks theme-color by system scheme, the site theme can differ.
  * Safari paints the area around its toolbar with it, so keep it on the page background.
  */
 function useThemeColor(pathname: string) {

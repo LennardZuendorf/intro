@@ -1,21 +1,17 @@
-'use client';
-
-import Link from 'next/link';
+import { Link } from '@/components/link';
 import { useLocale } from '@/components/locale-provider';
 
 // 44px tap targets on phones
 const link =
   'max-[619px]:inline-flex max-[619px]:min-h-11 max-[619px]:min-w-11 max-[619px]:items-center max-[619px]:justify-center';
 
-const YEAR = new Date().getFullYear();
-
-export function Footer() {
+export function Footer({ year }: { year: number }) {
   const { ui, lang, href, otherHref } = useLocale();
   const other = lang === 'de' ? 'en' : 'de';
   return (
     <footer className='mt-8 border-t-2 border-border font-mono text-xs text-muted-foreground'>
       <div className='mx-auto flex w-full max-w-[680px] flex-wrap items-center justify-between gap-x-6 gap-y-0 px-6 pt-5 pb-14'>
-        <span>© {YEAR} Lennard Zündorf</span>
+        <span>© {year} Lennard Zündorf</span>
         <span className='flex items-center gap-5'>
           <Link href={otherHref(other)} hrefLang={other} lang={other} className={link}>
             {ui.languages[other]}

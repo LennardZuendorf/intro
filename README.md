@@ -14,17 +14,19 @@
 </div>
 
 This is the source of [zuendorf.me](https://zuendorf.me): a home page, project articles and a legal page, each in
-English at `/` and German at `/de`. It runs on Next.js, React and Tailwind, with hand-written neobrutalist components.
+English at `/` and German at `/de`. It runs on TanStack Start, React and Tailwind, with
+neobrutalist components on top of [Base UI](https://base-ui.com).
 Visitors choose a colour palette and a light or dark theme, and ⌘K opens a command menu.
 
 The repository is a pnpm workspace:
 
-| Folder        | What it holds                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `apps/intro`  | zuendorf.me: pages, content, languages and everything tied to Next.js                                            |
-| `packages/ui` | `@zuendorf/ui`: colours, styles, components and small helpers for more than one site. It must not import Next.js |
+| Folder        | What it holds                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `apps/intro`  | zuendorf.me: pages, content, languages and everything tied to the router                                          |
+| `packages/ui` | `@zuendorf/ui`: colours, styles, components and small helpers for more than one site. It must not import a router |
 
 There is no database and no CMS. All text lives in this repository, and Vercel hosts the site.
+Cloudflare Workers can run a second copy of it.
 
 ## Develop
 
@@ -46,7 +48,8 @@ pnpm test      # unit tests (vp test)
 pnpm build
 ```
 
-The browser tests build the site twice, once with and once without unpublished projects:
+The browser tests build the site twice, once with and once without unpublished projects. `E2E_TARGET=cloudflare` runs them
+against the Worker instead:
 
 ```bash
 pnpm --filter intro exec playwright install chromium   # once
@@ -66,8 +69,8 @@ Paths are relative to `apps/intro` unless they start with `packages/`.
 | Labels and other interface text         | `content/ui.en.ts`, `content/ui.de.ts`                                             |
 | Project articles                        | `content/projects/<slug>.mdx` (English), `<slug>.de.mdx` (German)                  |
 | Colours, palettes and motion            | `packages/ui/src/styles`; the palette list is in `packages/ui/src/lib/palettes.ts` |
-| Short links such as `/github` and `/cv` | `next.config.mjs`                                                                  |
-| Language routing                        | `proxy.ts`                                                                         |
+| Short links such as `/github` and `/cv` | `lib/redirects.ts`                                                                 |
+| Language routing                        | `app/routes/{-$locale}`, `lib/i18n.ts`                                             |
 | GitHub profile banner                   | `lib/readme-banner.ts`                                                             |
 
 The site serves the banner of the GitHub profile README at `/readme.svg` and `/readme-dark.svg`. It takes the name and
@@ -76,7 +79,7 @@ the role list from `content/home.ts`.
 ### Publish a project
 
 1. Write `content/projects/<slug>.mdx`, and `<slug>.de.mdx` for German. Without the German file, `/de` shows the English
-   article. `lib/projects.ts` checks the front matter and lists every field.
+   article. `lib/projects.server.ts` checks the front matter and lists every field.
 2. Replace every `[…]` placeholder.
 3. Set `published: true` in both files.
 
@@ -106,6 +109,30 @@ To roll back, move `production` to an older tag, or promote an earlier deploymen
 ```bash
 gh workflow run release.yml -f ref=<older tag>
 ```
+
+### Cloudflare Workers
+
+The same source also builds as a Cloudflare Worker, which serves a full copy at its own `workers.dev` address. The domain
+stays on Vercel, and every page names zuendorf.me as its canonical address. `apps/intro/cloudflare.config.ts` configures it.
+
+```bash
+cd apps/intro
+pnpm build:cloudflare
+pnpm start:cloudflare     # try it in the Workers runtime
+pnpm deploy:cloudflare    # needs `pnpm exec cf auth login` once
+```
+
+To deploy on every push, as Vercel does, connect the repository in the Cloudflare dashboard (Workers & Pages → Create →
+Import a repository) with these settings:
+
+| Setting         | Value                                     |
+| --------------- | ----------------------------------------- |
+| Worker name     | `zuendorf-me`                             |
+| Git branch      | the branch Vercel uses for production     |
+| Root directory  | `apps/intro`                              |
+| Build command   | `pnpm build:cloudflare`                   |
+| Deploy command  | `pnpm deploy:cloudflare`                  |
+| Preview command | `pnpm exec cf previews deploy --prebuilt` |
 
 ## Documentation
 

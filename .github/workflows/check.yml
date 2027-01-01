@@ -1,0 +1,58 @@
+name: Check
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22.x, 24.x]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Vite+ and Node.js ${{ matrix.node-version }}
+        uses: voidzero-dev/setup-vp@v1.23.3
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: true
+          run-install: false
+
+      - name: Install dependencies
+        run: vp install --frozen-lockfile
+
+      - name: Check format, lint and types
+        run: vp check
+
+      - name: Unit tests
+        run: vp test run
+
+      - name: Build for Vercel
+        run: vp run build
+
+      # no credentials: a dry run uploads nothing
+      - name: Build for Cloudflare Workers
+        working-directory: apps/intro
+        run: pnpm build:cloudflare && pnpm deploy:cloudflare --dry-run
+        env:
+          CF_SEND_TELEMETRY: 'false'
+
+      - name: Install the e2e browser
+        if: matrix.node-version == '24.x'
+        run: pnpm --filter intro exec playwright install --with-deps chromium
+
+      - name: End-to-end tests on Node.js
+        if: matrix.node-version == '24.x'
+        run: vp run test:e2e
+
+      - name: End-to-end tests in the Workers runtime
+        if: matrix.node-version == '24.x'
+        run: pnpm --filter intro test:e2e
+        env:
+          E2E_TARGET: cloudflare

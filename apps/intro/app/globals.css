@@ -1,3 +1,4 @@
 @import 'tailwindcss';
+@import './fonts.css';
 @import '@zuendorf/ui/styles.css';
 @import '@zuendorf/ui/palettes.css';

@@ -1,9 +1,11 @@
-import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib/utils';
 
-/** Neobrutalism button: 2px border, 3px hard shadow, lifts on hover, presses into the shadow. */
+/**
+ * Neobrutalism button: 2px border, 3px hard shadow, lifts on hover, presses into the shadow.
+ * A link that looks like a button stays a link: `<a className={buttonVariants()}>`.
+ */
 const buttonVariants = cva(
   'lift-sm inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border-2 border-border font-semibold no-underline transition-[transform,box-shadow] duration-150 disabled:pointer-events-none disabled:opacity-50',
   {
@@ -26,11 +28,12 @@ function Button({
   className,
   variant,
   size,
-  asChild = false,
   ...props
-}: React.ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
-  const Comp = asChild ? Slot : 'button';
-  return <Comp className={cn(buttonVariants({ variant, size, className }))} {...props} />;
+}: Omit<ButtonPrimitive.Props, 'className'> &
+  VariantProps<typeof buttonVariants> & { className?: string }) {
+  return (
+    <ButtonPrimitive className={cn(buttonVariants({ variant, size, className }))} {...props} />
+  );
 }
 
-export { Button };
+export { Button, buttonVariants };

@@ -1,7 +1,5 @@
-'use client';
-
 import * as React from 'react';
-import { usePathname } from 'next/navigation';
+import { useLocation } from '@tanstack/react-router';
 import { localHref, stripLocale, type Locale } from '@/lib/i18n';
 import type { UI } from '@/content/ui.en';
 
@@ -25,7 +23,7 @@ export function LocaleProvider({
   ui: UI;
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
+  const pathname = useLocation({ select: (l) => l.pathname });
   const value = React.useMemo<Ctx>(
     () => ({
       lang,

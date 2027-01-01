@@ -1,4 +1,4 @@
-import type { ProjectLink } from '@/lib/projects';
+import type { ProjectLink } from '@/lib/projects.server';
 
 export const site = {
   name: 'Lennard Zündorf',

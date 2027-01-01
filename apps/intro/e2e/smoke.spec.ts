@@ -15,6 +15,17 @@ test('/de renders German home', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
 });
 
+test('pages start in the browser without errors', async ({ page }) => {
+  // React reports it here when the browser renders something else than the server did
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(`${page.url()} ${e.message}`));
+  for (const p of ['/', '/de/legal', '/projects/shards', '/nope']) {
+    await page.goto(p);
+    await page.waitForLoadState('networkidle');
+  }
+  expect(errors).toEqual([]);
+});
+
 test('/en redirects to /', async ({ page }) => {
   await page.goto('/en');
   expect(new URL(page.url()).pathname).toBe('/');
@@ -61,9 +72,32 @@ test('command menu opens with the keyboard shortcut', async ({ page }) => {
   const combo = process.platform === 'darwin' ? 'Meta+k' : 'Control+k';
   await page.keyboard.press(combo);
   await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.locator('[cmdk-input]')).toBeFocused();
+  const input = page.getByRole('combobox');
+  await expect(input).toBeFocused();
+  await expect(page.getByRole('option').first()).toHaveAttribute('data-highlighted');
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('command menu filters, runs the first match and steps back', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+k' : 'Control+k');
+  const input = page.getByRole('combobox');
+  await expect(input).toBeFocused();
+  const rootCount = await page.getByRole('option').count();
+  await page.keyboard.type('zzz');
+  await expect(page.getByRole('option')).toHaveCount(0);
+  await input.fill('palette');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('option')).toHaveCount(4);
+  await expect(input).toHaveValue('');
+  await page.keyboard.press('Backspace');
+  await expect(page.getByRole('option')).toHaveCount(rootCount);
+  await input.fill('dark');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.locator('html')).toHaveClass(/dark/);
 });
 
 test('no horizontal scroll at phone width', async ({ page }) => {
@@ -99,13 +133,16 @@ test('German legal page has German title and canonical', async ({ page }) => {
   expect(await page.title()).not.toBe('Legal & Privacy');
 });
 
-test('the role term explains itself on focus and closes with Escape', async ({ page }) => {
+test('the role term explains itself on Enter and closes with Escape', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  await page.locator('#top button').focus();
-  await expect(page.getByRole('tooltip')).toBeVisible();
+  const term = page.locator('#top button');
+  await term.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('tooltip')).toBeHidden();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(term).toBeFocused();
 });
 
 test('profile README banners are served as SVG', async ({ request }) => {
@@ -171,7 +208,7 @@ test.describe('on a touch screen', () => {
     const [n, b] = [(await nav.boundingBox())!, (await button.boundingBox())!];
     expect(Math.round(b.x - n.x)).toBe(Math.round(b.y - n.y));
     await button.click();
-    const drawer = page.locator('[data-vaul-drawer]');
+    const drawer = page.getByRole('dialog');
     await expect.poll(async () => (await drawer.boundingBox())?.width).toBe(n.width);
   });
 

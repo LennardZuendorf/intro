@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 import { hasLinkableProjects, homeSections } from '@/lib/project-visibility';
-import { isDev, toSummary, type Project } from '@/lib/projects';
+import { findProject, getAllProjects, isDev, isLinkable } from '@/lib/projects.server';
 
 describe('hasLinkableProjects', () => {
   it('is false for no projects and for only unlinkable ones', () => {
@@ -19,8 +19,6 @@ describe('homeSections', () => {
 });
 
 describe('linkable follows the data and the environment', () => {
-  const project = (published: boolean) =>
-    ({ published, Body: () => null, headings: [] }) as unknown as Project;
   const env = { ...process.env };
   const restore = () => {
     process.env = { ...env };
@@ -30,12 +28,26 @@ describe('linkable follows the data and the environment', () => {
     e.NODE_ENV = 'production';
     delete e.SHOW_UNPUBLISHED;
     expect(isDev()).toBe(false);
-    expect(toSummary(project(false)).linkable).toBe(false);
-    expect(toSummary(project(true)).linkable).toBe(true);
+    expect(isLinkable({ published: false })).toBe(false);
+    expect(isLinkable({ published: true })).toBe(true);
     e.VERCEL_ENV = 'preview';
-    expect(toSummary(project(false)).linkable).toBe(false);
+    expect(isLinkable({ published: false })).toBe(false);
     e.SHOW_UNPUBLISHED = '1';
-    expect(toSummary(project(false)).linkable).toBe(true);
+    expect(isLinkable({ published: false })).toBe(true);
     restore();
+  });
+});
+
+describe('findProject', () => {
+  it('has the article, its German file and its neighbours in order', () => {
+    const slugs = getAllProjects().map((p) => p.slug);
+    const page = findProject(slugs[0], 'de')!;
+    expect(page.project.file).toBe(`${slugs[0]}.de`);
+    expect(page.project.headings.length).toBeGreaterThan(0);
+    expect(page.next.slug).toBe(slugs[1]);
+    expect(page.previous.slug).toBe(slugs[slugs.length - 1]);
+  });
+  it('is null for an unknown project', () => {
+    expect(findProject('nope', 'en')).toBeNull();
   });
 });
