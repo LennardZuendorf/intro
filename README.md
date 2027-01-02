@@ -127,7 +127,7 @@ Import a repository) with these settings:
 
 | Setting         | Value                                     |
 | --------------- | ----------------------------------------- |
-| Worker name     | `zuendorf-me`                             |
+| Worker name     | `intro`                                   |
 | Git branch      | the branch Vercel uses for production     |
 | Root directory  | `apps/intro`                              |
 | Build command   | `pnpm build:cloudflare`                   |
